@@ -41,9 +41,10 @@ FONT = WEBAPP / "src/assets/fonts/Inter-SemiBold.woff"
 UNTOUCHED = {"LICENSE", "NOTICE.md", "CHANGELOG.md"}
 
 # An open ring with a node in its opening, on a 100 x 100 canvas
+# Filled shapes only: the web app recolours the "fill" of its icons
 MARK = (
-    '<path d="M52.4 15.1A35 35 0 1 0 84.9 47.6" fill="none" stroke="{color}" stroke-width="15" '
-    'stroke-linecap="round"/><circle cx="78" cy="22" r="11" fill="{color}"/>'
+    '<path d="M52.9 7.6A42.5 42.5 0 1 0 92.4 47.1A7.5 7.5 0 0 0 77.4 48.1A27.5 27.5 0 1 1 51.9 22.6'
+    'A7.5 7.5 0 0 0 52.9 7.6Z" fill="{color}"/><circle cx="78" cy="22" r="11" fill="{color}"/>'
 )
 
 

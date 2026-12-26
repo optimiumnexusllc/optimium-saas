@@ -13,7 +13,7 @@ describe('SidebarLogo: Component', () => {
   it('should render full logo when not collapsed', async () => {
     render(
       <Routes>
-        <Route path="/" element={<SidebarLogo isCollapsed={false} logoColor="#000" to={homePath} />} />
+        <Route path="/" element={<SidebarLogo isCollapsed={false} isDark={false} to={homePath} />} />
         <Route path={homePath} element={<span>Home</span>} />
       </Routes>
     );
@@ -25,7 +25,7 @@ describe('SidebarLogo: Component', () => {
   it('should render signet when collapsed', async () => {
     render(
       <Routes>
-        <Route path="/" element={<SidebarLogo isCollapsed={true} logoColor="#000" to={homePath} />} />
+        <Route path="/" element={<SidebarLogo isCollapsed={true} isDark={false} to={homePath} />} />
         <Route path={homePath} element={<span>Home</span>} />
       </Routes>
     );
@@ -41,7 +41,7 @@ describe('SidebarLogo: Component', () => {
         <Route
           path="/"
           element={
-            <SidebarLogo isCollapsed={false} logoColor="#000" to={homePath} onLogoClick={onLogoClick} />
+            <SidebarLogo isCollapsed={false} isDark={false} to={homePath} onLogoClick={onLogoClick} />
           }
         />
         <Route path={homePath} element={<span>Home</span>} />

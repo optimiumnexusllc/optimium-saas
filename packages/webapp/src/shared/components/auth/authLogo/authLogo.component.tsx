@@ -2,11 +2,11 @@ import { useTheme } from '@optimium/webapp-core/hooks/useTheme/useTheme';
 import { Themes } from '@optimium/webapp-core/providers/themeProvider';
 import { useEffect, useRef } from 'react';
 
-import { LogoIcon } from '../../../../images/icons';
+import { HeaderLogoDarkIcon, HeaderLogoIcon } from '../../../../images/icons';
 
 export const AuthLogo = () => {
   const { theme } = useTheme();
-  const logoColor = theme === Themes.DARK ? 'white' : 'black';
+  const LogoIcon = theme === Themes.DARK ? HeaderLogoDarkIcon : HeaderLogoIcon;
   const containerRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -24,7 +24,6 @@ export const AuthLogo = () => {
   return (
     <div ref={containerRef} className="my-4 w-[150px]">
       <LogoIcon
-        color={logoColor}
         style={{ width: '100%', height: 'auto', maxWidth: '100%' }}
         className="[&>svg]:!h-auto [&>svg]:!w-full"
         preserveAspectRatio="xMidYMid meet"

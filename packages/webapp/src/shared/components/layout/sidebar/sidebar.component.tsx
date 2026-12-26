@@ -477,7 +477,7 @@ export const Sidebar = (props: HTMLAttributes<HTMLDivElement>) => {
             <div className="flex items-center justify-center">
               <SidebarLogo
                 isCollapsed={isSidebarCollapsed && isDesktop}
-                logoColor={theme === Themes.DARK ? 'white' : 'black'}
+                isDark={theme === Themes.DARK}
                 to={generateTenantPath(RoutesConfig.home)}
                 onLogoClick={closeSidebar}
               />
