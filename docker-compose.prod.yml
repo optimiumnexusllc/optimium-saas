@@ -12,6 +12,8 @@ x-service: &service
 x-backend: &backend
   <<: *service
   image: saas-backend:local
+  # deploy.sh builds this image on the server, no registry has it
+  pull_policy: never
   init: true
   # .env.prod is passed whole: a variable added there reaches Django without editing this file
   env_file: [.env.prod]
