@@ -5,7 +5,7 @@
 ##
 # Email Renderer Build Stage
 ##
-FROM node:22-slim AS email_builder
+FROM node:26-slim AS email_builder
 
 WORKDIR /build
 
