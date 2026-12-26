@@ -1,0 +1,15 @@
+{
+  "name": "@optimium/tools",
+  "version": "1.0.0",
+  "main": "src/index.js",
+  "generators": "./generators.json",
+  "executors": "./executors.json",
+  "scripts": {
+    "create-env": "nx exec -skip-nx-cache=true -- plop --plopfile src/plopfile.js createEnv",
+    "lint": "eslint . --max-warnings=0"
+  },
+  "devDependencies": {
+    "jsonc-eslint-parser": "^2.4.0"
+  },
+  "nx": {}
+}

@@ -1,0 +1,15 @@
+{
+  "name": "@optimium/backend",
+  "version": "1.0.0",
+  "scripts": {
+    "lint:js": "eslint . --max-warnings=0"
+  },
+  "devDependencies": {
+    "@optimium/core": "workspace:*",
+    "@optimium/infra-core": "workspace:*",
+    "@optimium/infra-shared": "workspace:*",
+    "@optimium/tools": "workspace:*",
+    "@optimium/webapp-emails": "workspace:*",
+    "fs-extra": "^11.2.0"
+  }
+}

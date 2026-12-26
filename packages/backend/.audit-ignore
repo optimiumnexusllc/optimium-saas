@@ -1,0 +1,2 @@
+# Vulnerabilities accepted by scripts/audit-python.sh: one id per line, followed by the reason.
+CVE-2026-137940 pillow: no fixed version yet

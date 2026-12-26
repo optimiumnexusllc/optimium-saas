@@ -1,0 +1,28 @@
+name: "Deploy to QA"
+
+concurrency: QA
+
+on:
+  workflow_dispatch:
+
+permissions:
+  id-token: write
+  contents: read
+
+jobs:
+  deployment:
+    runs-on: ubuntu-latest
+    environment: QA
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          fetch-tags: 'true'
+
+      - uses: ./.github/workflows/actions/deploy
+        with:
+          environment-name: 'saas-qa'
+          artifacts-s3-bucket: '${{ secrets.OPTIMIUM_CI_ARTIFACTS_BUCKET }}'
+          role-arn: '${{ secrets.OPTIMIUM_CI_ROLE_ARN }}'
+        env:
+          AWS_DEFAULT_REGION: ${{ secrets.AWS_DEFAULT_REGION }}

@@ -1,0 +1,17 @@
+{
+  "name": "@optimium/webapp-generative-ai",
+  "version": "1.0.0",
+  "type": "commonjs",
+  "scripts": {
+    "test": "jest",
+    "test:watch": "jest --watch",
+    "lint": "eslint . --max-warnings=0",
+    "type-check": "tsc --noEmit --project tsconfig.lib.json"
+  },
+  "dependencies": {
+    "@optimium/webapp-api-client": "workspace:*",
+    "@optimium/webapp-core": "workspace:*",
+    "lucide-react": "^0.378.0",
+    "typewriter-effect": "^2.21.0"
+  }
+}

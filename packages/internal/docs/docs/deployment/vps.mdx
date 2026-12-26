@@ -1,0 +1,99 @@
+---
+title: Deploy to VPS
+description: Deploy the Optimium SaaS to a single server with Docker Compose and Caddy
+---
+
+# Deploy to a VPS with Docker Compose
+
+Everything runs on one server, on one domain: the web app at `https://example.com` and the API under `/api`.
+Caddy is the only service open to the Internet and manages the HTTPS certificates.
+
+:::note
+`saas vps setup` can generate a different, Traefik-based `docker-compose.prod.yml`. Do not let it overwrite the file
+described here.
+:::
+
+## Prerequisites
+
+- A Debian or Ubuntu server: 4 GB of RAM at least, 8 GB recommended (building the web app uses most of it)
+- `A` records for `example.com` and `www.example.com` to its IP address
+- An SMTP account: sign-up sends a confirmation e-mail
+
+```bash
+curl -fsSL https://get.docker.com | sudo sh
+sudo ufw allow OpenSSH && sudo ufw allow 80/tcp && sudo ufw allow 443 && sudo ufw enable
+sudo apt install -y unattended-upgrades fail2ban
+```
+
+If SSH listens on another port, allow that port **before** `ufw enable`.
+
+## Deploy
+
+```bash
+./scripts/vps/init.sh example.com you@example.com   # writes .env.prod with random secrets
+nano .env.prod                                      # fill in the EMAIL_* lines
+./scripts/vps/deploy.sh
+```
+
+Keep a copy of `.env.prod` outside the server. Without its secrets, a restored database is partly unreadable.
+
+Then create the first administrator:
+
+```bash
+docker compose -f docker-compose.prod.yml --env-file .env.prod exec backend uv run python manage.py createsuperuser
+```
+
+## Django admin
+
+It is not reachable from the Internet. Open a tunnel, then go to http://localhost:8001/admin/:
+
+```bash
+ssh -L 8001:localhost:8001 user@server
+```
+
+## Update
+
+Pull the new code and run `./scripts/vps/deploy.sh` again. It dumps the database first, then migrates it.
+
+## Backups
+
+The `backup` service writes a dump to `./backups` every day and keeps 14 days. To restore one:
+
+```bash
+./scripts/vps/restore.sh backups/backend-20260101-030000.dump
+```
+
+These files are on the same disk as the database. For an encrypted copy of the dumps **and uploaded files** on
+another provider, set this in `.env.prod` and deploy again:
+
+```bash
+COMPOSE_PROFILES=offsite
+RESTIC_REPOSITORY=s3:https://s3.eu-central-003.backblazeb2.com/my-bucket
+RESTIC_ACCESS_KEY_ID=...
+RESTIC_SECRET_ACCESS_KEY=...
+```
+
+`RESTIC_PASSWORD` is already generated: the copy cannot be read without it.
+
+## Payments
+
+Set the Stripe keys, `VITE_STRIPE_PUBLISHABLE_KEY` and `STRIPE_CHECKS_ENABLED=True` together, then deploy. Declare
+`https://example.com/api/finances/stripe/webhook/` as a webhook in Stripe.
+
+## AI assistant
+
+Set `OPENAI_API_KEY`, `MCP_SERVER_URL=http://mcp-server:4000` and add `ai` to `COMPOSE_PROFILES`.
+
+## Troubleshooting
+
+```bash
+alias dc='docker compose -f docker-compose.prod.yml --env-file .env.prod'
+dc ps -a                      # "migrations" must be "Exited (0)"
+dc logs --tail=100 backend
+dc logs caddy                 # certificates: check the DNS records and ports 80 and 443
+dc logs celery_worker         # e-mails and webhooks
+```
+
+## Limits
+
+One server means that the service stops when it does. High availability needs several servers and a replicated database.

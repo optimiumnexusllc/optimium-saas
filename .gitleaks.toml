@@ -1,0 +1,11 @@
+[extend]
+useDefault = true
+
+[allowlist]
+description = "Placeholders in the documentation and fake values in the tests"
+paths = [
+  '''packages/backend/\.test\.env$''',
+  '''packages/internal/docs/docs/.*\.mdx$''',
+  '''__tests__/.*\.spec\.tsx?$''',
+  '''packages/backend/.*/migrations/.*\.py$''',
+]

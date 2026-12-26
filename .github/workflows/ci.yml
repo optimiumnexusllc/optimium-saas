@@ -1,0 +1,72 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  OPTIMIUM_BACKEND_BASE_IMAGE: python:3.11-slim-bookworm
+  NX_DAEMON: "false"
+
+jobs:
+  backend:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: ./.github/workflows/actions/setup
+        with:
+          filter: --filter=backend... --filter=webapp-emails...
+      - name: Lint and test
+        run: pnpm nx run backend:test
+
+  web:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: ./.github/workflows/actions/setup
+        with:
+          filter: --filter=webapp...
+      - name: Check that the generated GraphQL client is committed
+        run: |
+          pnpm nx run webapp-api-client:graphql:generate-types
+          git diff --exit-code -- packages/webapp-libs/webapp-api-client/src/graphql/__generated
+      - name: Type check
+        run: pnpm nx run-many --target=type-check --projects='webapp,webapp-*' --parallel=2
+      - name: Lint
+        run: pnpm nx run-many --target=lint --projects='webapp,webapp-*' --parallel=2
+      - name: Test
+        run: pnpm nx run-many --target=test --projects='webapp,webapp-*' --parallel=1 -- --watchAll=false --maxWorkers=50%
+      - name: Build
+        run: pnpm nx run webapp:build
+
+  workers:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: ./.github/workflows/actions/setup
+        with:
+          filter: --filter=workers... --filter=webapp-emails...
+      - run: pnpm nx run workers:lint
+      - run: pnpm nx run workers:test
+
+  tooling:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: ./.github/workflows/actions/setup
+        with:
+          filter: --filter=tools... --filter=cli... --filter=infra-core... --filter=infra-shared...
+      - run: pnpm nx run-many --target=lint --projects=tools,cli,infra-core,infra-shared
+      - run: pnpm nx run-many --target=build --projects=infra-core,infra-shared

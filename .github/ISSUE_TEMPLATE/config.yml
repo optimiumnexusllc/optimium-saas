@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Questions & Discussions
+    url: https://github.com/optimiumnexusllc/optimium-saas/discussions
+    about: Use GitHub discussions for questions and ideas.
+  - name: Security
+    url: https://github.com/optimiumnexusllc/optimium-saas/security/advisories/new
+    about: Report a vulnerability privately.

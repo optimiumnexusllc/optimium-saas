@@ -1,0 +1,15 @@
+{
+  "name": "@optimium/<%= projectName %>",
+  "version": "0.0.1",
+  "type": "commonjs",
+  "scripts": {
+    "test": "jest",
+    "test:watch": "jest --watch",
+    "lint": "eslint . --max-warnings=0",
+    "type-check": "tsc --noEmit --project tsconfig.lib.json"
+  },
+  "dependencies": {
+    "@optimium/webapp-api-client": "*",
+    "@optimium/webapp-core": "*"
+  }
+}

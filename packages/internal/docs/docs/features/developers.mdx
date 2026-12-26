@@ -1,0 +1,65 @@
+---
+title: API keys and webhooks
+description: Public REST API, API keys and signed webhooks for your customers' developers
+---
+
+# API keys and webhooks
+
+Organization owners and administrators manage them in **Organization settings → Developers**
+(permission `developers.manage`). Webhooks need `TASK_BACKEND=celery` with a worker and Celery Beat.
+
+## Public REST API
+
+```bash
+curl https://example.com/api/v1/items -H "Authorization: Bearer osk_..."
+```
+
+| Route | Scope |
+|---|---|
+| `GET /api/v1/organization` | `organization:read` |
+| `GET /api/v1/members` | `members:read` |
+| `GET /api/v1/items`, `GET /api/v1/items/{id}` | `items:read` |
+| `POST /api/v1/items`, `PATCH` and `DELETE /api/v1/items/{id}` | `items:write` |
+
+Lists take `limit` (200 at most) and `offset`. Each key is limited to 600 requests per minute
+(`RATE_LIMIT_PUBLIC_API`). A key belongs to the organization: it keeps working when its creator leaves.
+
+### Tenant isolation
+
+PostgreSQL enforces the separation of organizations with Row-Level Security (`common/rls.py`), in addition to the
+filters in the code:
+
+- The public API runs as the role `app_tenant`, which only reaches the tables and columns granted to it.
+- Every GraphQL field with a `tenantId` runs as the role `app_guard`, which reaches all tables but only sees the rows of
+  that organization. `TENANT_GUARD_ENABLED=False` turns it off, for connection poolers in transaction mode.
+
+Celery tasks, the Django admin and the fields without a `tenantId` are not restricted. Use `tenant_guard` there when a
+task works for one organization.
+
+A model with a foreign key to `Tenant` needs `EnableTenantIsolation("myapp_invoice")` in its migration. The test
+`test_every_tenant_table_is_isolated` fails without it. The database user of the migrations must be allowed to create
+roles.
+
+### Add a resource
+
+1. In a migration of your app, after `EnableTenantIsolation("myapp_invoice")`, grant its table to the API:
+
+```sql
+CREATE POLICY tenant_isolation ON myapp_invoice TO app_tenant USING (tenant_id = current_tenant_id());
+GRANT SELECT, INSERT, UPDATE, DELETE ON myapp_invoice TO app_tenant;
+```
+
+2. Add its scopes to `ApiScope`, a view based on `TenantApiView` in `apps/developers/api.py`, and its route.
+3. Add the scopes to `apiKeysCard.tsx`.
+
+## Webhooks
+
+Events: `member.added`, `member.role_updated`, `member.removed`, `item.created`, `item.updated`, `item.deleted`.
+To emit your own, add it to `WebhookEvent` and call `webhooks.emit(...)`, as in `apps/developers/signals.py`.
+
+Requests are signed according to [Standard Webhooks](https://www.standardwebhooks.com): use one of its libraries with
+the `whsec_...` secret. The receiver must answer with a 2xx status within 10 seconds. Otherwise the delivery is sent
+again 6 times over about 35 hours, with the same `webhook-id`: use it to ignore duplicates.
+
+URLs must use HTTPS and point to a public address, so that a customer cannot reach your internal network.
+Changing `WEBHOOK_ENCRYPTION_KEY` makes the existing signing secrets unreadable.

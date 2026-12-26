@@ -1,0 +1,17 @@
+{
+  "name": "infra-core",
+  "$schema": "../../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "packages/infra/infra-core/src",
+  "projectType": "library",
+  "targets": {
+    "lint": {
+      "executor": "nx:run-commands",
+      "options": {
+        "cwd": "packages/infra/infra-core",
+        "color": true,
+        "commands": ["eslint \"**/*.ts\" --max-warnings=0"]
+      }
+    }
+  },
+  "tags": []
+}

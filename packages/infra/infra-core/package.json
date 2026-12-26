@@ -1,0 +1,12 @@
+{
+  "name": "@optimium/infra-core",
+  "version": "1.0.0",
+  "type": "commonjs",
+  "scripts": {
+    "build": "tsc --project tsconfig.lib.json"
+  },
+  "devDependencies": {
+    "aws-sdk": "^2.1624.0",
+    "jszip": "^3.10.1"
+  }
+}

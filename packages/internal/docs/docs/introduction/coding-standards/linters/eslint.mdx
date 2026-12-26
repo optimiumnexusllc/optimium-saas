@@ -1,0 +1,166 @@
+---
+title: ESLint
+description: JavaScript/TypeScript linter
+---
+
+## What is ESLint?
+
+[ESLint](https://eslint.org/) is a powerful static analysis tool for JavaScript and TypeScript code. It identifies problematic patterns, enforces coding conventions, and helps prevent bugs before they reach production.
+
+### Key Benefits
+
+- **Bug prevention** — Catch common errors like undefined variables and unused imports
+- **Best practices** — Enforce React hooks rules, accessibility, and more
+- **Monorepo support** — NX integration enforces module boundaries
+- **Customizable** — Extend with plugins for specific frameworks and patterns
+
+## Configuration
+
+ESLint is configured using the new flat config format in `eslint.config.js` at the project root.
+
+### Extends and Plugins
+
+The configuration extends these rule sets:
+
+| Extension | Purpose |
+|-----------|---------|
+| `plugin:@nx/typescript` | NX monorepo TypeScript rules |
+| `plugin:@typescript-eslint/recommended` | TypeScript best practices |
+| `plugin:import/errors` | Import/export syntax checking |
+| `plugin:import/warnings` | Import-related warnings |
+| `prettier` | Disables rules that conflict with Prettier |
+
+### NX Module Boundaries
+
+The `@nx/enforce-module-boundaries` rule ensures packages only import from allowed dependencies:
+
+```javascript title="eslint.config.js"
+'@nx/enforce-module-boundaries': [
+  'error',
+  {
+    enforceBuildableLibDependency: true,
+    allow: [
+      '@optimium/webapp-core/**',
+      '@optimium/webapp-api-client/**',
+      '@optimium/webapp-tenants/**',
+      // ... other allowed packages
+    ],
+  },
+],
+```
+
+This prevents circular dependencies and enforces clean architecture in the monorepo.
+
+## Running ESLint
+
+### Lint Specific Package
+
+```bash
+pnpm nx run webapp:lint
+```
+
+### Lint All Packages
+
+```bash
+pnpm nx run-many --target=lint
+```
+
+### Lint with Auto-fix
+
+Run ESLint from the package directory:
+
+```bash
+cd packages/webapp-libs/webapp-core
+pnpm exec eslint . --fix
+pnpm exec eslint . --prune-suppressions
+```
+
+`--fix` can correct a violation that the package's baseline records. The second command removes that entry from the baseline. Without it, `lint` fails. See [Baseline of existing violations](#baseline-of-existing-violations).
+
+## Baseline of existing violations
+
+Each package that had lint violations when the rules were turned on has an `eslint-suppressions.json` file beside its `eslint.config.js`. The file records those violations by file, rule and count. ESLint does not report them, so `lint` checks only new code.
+
+`lint` fails when:
+
+- a file has a new violation, or more violations of a rule than its baseline count;
+- the baseline records a violation that is no longer in the file. The message is `There are suppressions left that do not occur anymore`.
+
+Run each command below from the package directory. Use the same files that the package's `lint` target checks: `.` for most packages.
+
+| Situation | Command |
+|-----------|---------|
+| You fixed a baselined violation, by hand or with `--fix` | `pnpm exec eslint . --prune-suppressions` |
+| You moved or renamed a file that has baselined violations | `pnpm exec eslint <new path> --suppress-rule <rule>`, once for each rule the old path lists, then `pnpm exec eslint . --prune-suppressions` |
+| You deleted a file that has baselined violations | `pnpm exec eslint . --prune-suppressions`. `lint` does not report the old entry, so remove it in the same change |
+
+The baseline holds only the violations that existed when the rules were turned on. Fix new ones instead of adding them to it. ESLint writes the baseline file, so do not edit it by hand.
+
+### Pre-commit hook
+
+The pre-commit hook runs `eslint --fix` on the staged files, from the package that holds each file, with that package's config and baseline. It passes `--pass-on-unpruned-suppressions`, so a commit whose `--fix` removed a baselined violation goes through. CI's `lint` still fails on that stale entry. Run `pnpm exec eslint . --prune-suppressions` in the package and commit the updated `eslint-suppressions.json`.
+
+## Additional Plugins Used
+
+The project uses these ESLint plugins across packages:
+
+| Plugin | Purpose |
+|--------|---------|
+| `eslint-plugin-react` | React-specific linting rules |
+| `eslint-plugin-react-hooks` | Enforce React Hooks rules |
+| `eslint-plugin-jsx-a11y` | Accessibility checks for JSX |
+| `eslint-plugin-testing-library` | Testing Library best practices |
+| `eslint-plugin-formatjs` | react-intl internationalization rules |
+
+## Editor Integration
+
+### VS Code
+
+Install the [ESLint extension](https://marketplace.visualstudio.com/items?itemName=dbaeumer.vscode-eslint) for real-time linting feedback.
+
+```json title=".vscode/settings.json"
+{
+  "eslint.validate": [
+    "javascript",
+    "javascriptreact",
+    "typescript",
+    "typescriptreact"
+  ]
+}
+```
+
+### WebStorm / IntelliJ
+
+ESLint is enabled by default. Go to **Preferences → Languages & Frameworks → JavaScript → Code Quality Tools → ESLint** to configure.
+
+## Ignoring Files
+
+Files that should not be linted can be excluded in the ESLint configuration or with `.eslintignore`:
+
+```text title=".eslintignore"
+# Build outputs
+dist/
+build/
+coverage/
+
+# Generated files
+*.generated.ts
+__generated__/
+```
+
+## Common Issues
+
+### Module Boundary Violations
+
+If you see `@nx/enforce-module-boundaries` errors, you're importing from a package that isn't in the allowed list. Either:
+1. Add the package to the `allow` array in `eslint.config.js`
+2. Re-architecture to avoid the cross-dependency
+
+### Conflicting with Prettier
+
+ESLint is configured with `eslint-config-prettier` which disables formatting rules. Prettier handles all formatting—ESLint handles code quality.
+
+:::tip
+Run `pnpm prettier --write . && pnpm nx run-many --target=lint` to format first, then lint.
+:::
+

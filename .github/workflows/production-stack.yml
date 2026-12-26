@@ -1,0 +1,58 @@
+name: Production stack
+
+# Builds the production images and starts them as ./scripts/vps/deploy.sh does on a server
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    paths:
+      - docker-compose.prod.yml
+      - .env.vps.example
+      - deploy/**
+      - scripts/vps/**
+      - packages/backend/**
+      - packages/webapp/Dockerfile.prod
+      - packages/webapp/nginx.conf
+      - pnpm-lock.yaml
+      - .github/workflows/production-stack.yml
+
+permissions:
+  contents: read
+
+concurrency:
+  group: production-stack-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Deploy
+        run: |
+          echo "127.0.0.1 optimium.test www.optimium.test" | sudo tee -a /etc/hosts
+          ./scripts/vps/init.sh optimium.test internal
+          ./scripts/vps/deploy.sh
+      - name: Check
+        run: |
+          get() { curl -ksS -o /dev/null -w '%{http_code}' "$@"; }
+          expect() { [ "$1" = "$2" ] && echo "ok   $3" || { echo "FAIL $3: $1 instead of $2"; exit 1; }; }
+          expect "$(get https://optimium.test/)" 200 "web app"
+          expect "$(get https://optimium.test/api/v1/items)" 401 "public API without a key"
+          expect "$(get https://www.optimium.test/)" 302 "www redirects"
+          expect "$(get http://localhost:8001/admin/login/)" 200 "admin, from the server"
+          curl -ksS https://optimium.test/admin/login/ | grep -q 'id="root"' && echo "ok   admin is not public"
+          curl -ksS https://optimium.test/api/graphql/ -H 'Content-Type: application/json' \
+            -d '{"query":"{ currentUser { id } }"}' | tee /dev/stderr | grep -q '"currentUser"'
+      - name: Back up and restore
+        run: |
+          docker compose -f docker-compose.prod.yml --env-file .env.prod exec -T backup sh /backup.sh once
+          sudo chown -R "$USER" backups
+          echo restore | ./scripts/vps/restore.sh "$(ls -t backups/*.dump | head -1)"
+      - name: Logs
+        if: failure()
+        run: |
+          docker compose -f docker-compose.prod.yml --env-file .env.prod ps -a
+          docker compose -f docker-compose.prod.yml --env-file .env.prod logs --tail=200

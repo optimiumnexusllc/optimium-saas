@@ -1,0 +1,18 @@
+{
+  "name": "@optimium/webapp-crud-demo",
+  "version": "1.0.0",
+  "type": "commonjs",
+  "scripts": {
+    "test": "jest",
+    "test:watch": "jest --watch",
+    "lint": "eslint . --max-warnings=0",
+    "type-check": "tsc --noEmit --project tsconfig.lib.json"
+  },
+  "dependencies": {
+    "@optimium/webapp-api-client": "workspace:*",
+    "@optimium/webapp-core": "workspace:*",
+    "@optimium/webapp-notifications": "workspace:*",
+    "lucide-react": "^0.378.0",
+    "react-click-away-listener": "^2.2.3"
+  }
+}

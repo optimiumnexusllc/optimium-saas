@@ -1,0 +1,20 @@
+{
+  "$schema": "https://ui.shadcn.com/schema.json",
+  "style": "default",
+  "rsc": false,
+  "tsx": true,
+  "tailwind": {
+    "config": "../../webapp/tailwind.config.js",
+    "css": "../../webapp/src/styles.css",
+    "baseColor": "gray",
+    "cssVariables": true
+  },
+  "aliases": {
+    "components": "@optimium/webapp-core/components",
+    "utils": "@optimium/webapp-core/lib/utils",
+    "ui": "@optimium/webapp-core/components/ui",
+    "lib": "@optimium/webapp-core/lib",
+    "hooks": "@optimium/webapp-core/hooks"
+  },
+  "iconLibrary": "lucide"
+}

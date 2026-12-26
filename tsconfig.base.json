@@ -1,0 +1,97 @@
+{
+  "compileOnSave": false,
+  "compilerOptions": {
+    "rootDir": ".",
+    "sourceMap": true,
+    "declaration": false,
+    "moduleResolution": "node",
+    "emitDecoratorMetadata": true,
+    "experimentalDecorators": true,
+    "importHelpers": true,
+    "target": "es2015",
+    "module": "esnext",
+    "lib": ["es2017", "dom"],
+    "skipLibCheck": true,
+    "skipDefaultLibCheck": true,
+    "strict": true,
+    "forceConsistentCasingInFileNames": true,
+    "resolveJsonModule": true,
+    "noEmit": true,
+    "noFallthroughCasesInSwitch": true,
+    "baseUrl": "./",
+    "types": ["@types/gtag.js"],
+    "paths": {
+      "@optimium/cli": ["packages/internal/cli"],
+      "@optimium/infra-core": ["packages/infra/infra-core/src/index.ts"],
+      "@optimium/infra-shared": ["packages/infra/infra-shared/src/index.ts"],
+      "@optimium/tools": ["packages/internal/tools/src/index.ts"],
+      "@optimium/webapp-api-client": [
+        "packages/webapp-libs/webapp-api-client/src/index.ts"
+      ],
+      "@optimium/webapp-api-client/*": [
+        "packages/webapp-libs/webapp-api-client/src/*"
+      ],
+      "@optimium/webapp-contentful": [
+        "packages/webapp-libs/webapp-contentful/src/index.ts"
+      ],
+      "@optimium/webapp-contentful/*": [
+        "packages/webapp-libs/webapp-contentful/src/*"
+      ],
+      "@optimium/webapp-core": [
+        "packages/webapp-libs/webapp-core/src/index.ts"
+      ],
+      "@optimium/webapp-core/*": ["packages/webapp-libs/webapp-core/src/*"],
+      "@optimium/webapp-crud-demo": [
+        "packages/webapp-libs/webapp-crud-demo/src/index.ts"
+      ],
+      "@optimium/webapp-crud-demo/*": [
+        "packages/webapp-libs/webapp-crud-demo/src/*"
+      ],
+      "@optimium/webapp-documents": [
+        "packages/webapp-libs/webapp-documents/src/routes/index.ts"
+      ],
+      "@optimium/webapp-documents/*": [
+        "packages/webapp-libs/webapp-documents/src/*"
+      ],
+      "@optimium/webapp-emails": [
+        "packages/webapp-libs/webapp-emails/src/index.ts"
+      ],
+      "@optimium/webapp-emails/*": ["packages/webapp-libs/webapp-emails/src/*"],
+      "@optimium/webapp-finances": [
+        "packages/webapp-libs/webapp-finances/src/index.ts"
+      ],
+      "@optimium/webapp-finances/*": [
+        "packages/webapp-libs/webapp-finances/src/*"
+      ],
+      "@optimium/webapp-generative-ai": [
+        "packages/webapp-libs/webapp-generative-ai/src/index.ts"
+      ],
+      "@optimium/webapp-generative-ai/*": [
+        "packages/webapp-libs/webapp-generative-ai/src/*"
+      ],
+      "@optimium/webapp-notifications": [
+        "packages/webapp-libs/webapp-notifications/src/index.ts"
+      ],
+      "@optimium/webapp-notifications/*": [
+        "packages/webapp-libs/webapp-notifications/src/*"
+      ],
+      "@optimium/webapp-tenants": [
+        "packages/webapp-libs/webapp-tenants/src/index.ts"
+      ],
+      "@optimium/webapp-tenants/*": [
+        "packages/webapp-libs/webapp-tenants/src/*"
+      ],
+      "@optimium/webapp-ai-assistant": [
+        "packages/webapp-libs/webapp-ai-assistant/src/index.ts"
+      ],
+      "@optimium/webapp-ai-assistant/*": [
+        "packages/webapp-libs/webapp-ai-assistant/src/*"
+      ],
+      "@optimium/webapp-backup": [
+        "packages/webapp-libs/webapp-backup/src/index.ts"
+      ],
+      "@optimium/webapp-backup/*": ["packages/webapp-libs/webapp-backup/src/*"]
+    }
+  },
+  "exclude": ["node_modules", "tmp"]
+}

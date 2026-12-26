@@ -1,0 +1,20 @@
+{$DOMAIN} {
+	tls {$ACME_EMAIL}
+	encode zstd gzip
+	header {
+		Strict-Transport-Security "max-age=31536000"
+		X-Content-Type-Options nosniff
+		-Server
+	}
+
+	# The Django admin and the internal API docs are not routed: reach them through an SSH tunnel.
+	@backend path /api/* /static/*
+	reverse_proxy @backend {$BACKEND_UPSTREAM}
+
+	reverse_proxy {$WEBAPP_UPSTREAM}
+}
+
+www.{$DOMAIN} {
+	tls {$ACME_EMAIL}
+	redir https://{$DOMAIN}{uri}
+}
