@@ -88,7 +88,7 @@ dependencies = [
     "django-extensions~=3.2",
     "django-hashid-field~=3.3",
     "django-hosts~=7.0",
-    "django-redis~=5.4",
+    "django-redis>=5.4,<8.0",
     "drf-access-policy~=1.1",
     "dj-stripe==2.8.1",
     "psycopg2-binary~=2.9.9",
