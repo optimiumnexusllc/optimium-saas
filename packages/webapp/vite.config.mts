@@ -35,6 +35,8 @@ const PROCESS_ENV_KEYS = [
   'VITE_ENABLE_SSO',
   'VITE_ENABLE_PASSKEYS',
   'VITE_ENABLE_SOCIAL_LOGIN',
+  'VITE_ENABLE_GOOGLE_LOGIN',
+  'VITE_ENABLE_FACEBOOK_LOGIN',
   'VITE_ENABLE_PASSWORD_LOGIN',
 ];
 
@@ -64,7 +66,6 @@ export default defineConfig(({ mode }): UserConfig => {
     server: {
       port: 3000,
       host: 'localhost',
-      allowedHosts: ['zechariah-untainting-unvolubly.ngrok-free.dev'],
       open: true,
       headers: {
         // Disable caching in development to prevent stale JavaScript

@@ -2510,12 +2510,6 @@
   "Dashboard / CRUD Items description": {
     "defaultMessage": "إجمالي العناصر في مؤسستك"
   },
-  "Dashboard / Data description": {
-    "defaultMessage": "تفصيل بياناتك المخزنة"
-  },
-  "Dashboard / Data title": {
-    "defaultMessage": "توزيع البيانات"
-  },
   "Dashboard / Documents": {
     "defaultMessage": "المستندات"
   },
@@ -2543,20 +2537,11 @@
   "Dashboard / KPI / Scenario": {
     "defaultMessage": "السيناريو: {threshold}%"
   },
-  "Dashboard / Manage CRUD": {
-    "defaultMessage": "إدارة عناصر CRUD"
-  },
   "Dashboard / Next Period": {
     "defaultMessage": "الفترة التالية"
   },
   "Dashboard / No activity": {
     "defaultMessage": "لا يوجد نشاط خلال آخر 7 أيام"
-  },
-  "Dashboard / No data": {
-    "defaultMessage": "لا توجد بيانات بعد. ابدأ بإنشاء عناصر!"
-  },
-  "Dashboard / No team data": {
-    "defaultMessage": "لا توجد بيانات للفريق"
   },
   "Dashboard / No tenant": {
     "defaultMessage": "يرجى اختيار مستأجر"
@@ -2569,12 +2554,6 @@
   },
   "Dashboard / Previous Period": {
     "defaultMessage": "الفترة السابقة"
-  },
-  "Dashboard / Quick Actions": {
-    "defaultMessage": "إجراءات سريعة"
-  },
-  "Dashboard / Quick Actions description": {
-    "defaultMessage": "مهام وموارد شائعة"
   },
   "Dashboard / Refresh": {
     "defaultMessage": "تحديث"
@@ -2596,9 +2575,6 @@
   },
   "Dashboard / Team Members": {
     "defaultMessage": "أعضاء الفريق"
-  },
-  "Dashboard / Team Settings": {
-    "defaultMessage": "إعدادات الفريق"
   },
   "Dashboard / Title": {
     "defaultMessage": "نظرة عامة"
@@ -3425,47 +3401,8 @@
   "Health / Healthy": {
     "defaultMessage": "سليم"
   },
-  "Home / Admin Panel / Credentials Location": {
-    "defaultMessage": "اعثر على هذه القيم في packages/backend/secrets.example.json أو في ملف ‎.env الخاص بك"
-  },
-  "Home / Admin Panel / Credentials Title": {
-    "defaultMessage": "بيانات تسجيل الدخول"
-  },
-  "Home / Admin Panel / Description": {
-    "defaultMessage": "الوصول إلى واجهة Django admin لإدارة البيانات وتنفيذ المهام الإدارية"
-  },
-  "Home / Admin Panel / Email Label": {
-    "defaultMessage": "البريد الإلكتروني"
-  },
-  "Home / Admin Panel / Password Label": {
-    "defaultMessage": "كلمة المرور"
-  },
-  "Home / Admin Panel / Security Warning": {
-    "defaultMessage": "القيم الافتراضية: admin@example.com / AvPZpabgj9Z8. في بيئة الإنتاج، عيّن قيماً مخصصة في متغيرات البيئة لديك."
-  },
-  "Home / Admin Panel / Title": {
-    "defaultMessage": "لوحة الإدارة"
-  },
-  "Home / Admin Panel / URL Label": {
-    "defaultMessage": "رابط الوصول"
-  },
-  "Home / Alert / Call to Action": {
-    "defaultMessage": "تذكّر أن Optimium SaaS هو نقطة الانطلاق لك — اجعله مناسباً لاحتياجاتك!"
-  },
-  "Home / Alert / Description": {
-    "defaultMessage": "كل ميزة تراها هنا هي وحدة توضح مدى مرونة وسهولة استخدام Optimium SaaS. يرجى تذكّر أن هذه الوحدات مجرد أمثلة، ويُشجَّع عليك تخصيصها وتعديلها وتكييف كل وحدة بما يلائم احتياجات تطبيقك."
-  },
-  "Home / Alert / Title": {
-    "defaultMessage": "تنبيه!"
-  },
-  "Home / CMD items / Subtitle": {
-    "defaultMessage": "عرض توضيحي لتكامل Contentful."
-  },
   "Home / CMD items / Title": {
     "defaultMessage": "عناصر المحتوى"
-  },
-  "Home / CRUD / Subtitle": {
-    "defaultMessage": "مثال لوحدة إنشاء–قراءة–تحديث–حذف يتم توليدها بواسطة المولّد المدمج."
   },
   "Home / CRUD / Title": {
     "defaultMessage": "CRUD"
@@ -3473,53 +3410,17 @@
   "Home / CRUD link": {
     "defaultMessage": "CRUD"
   },
-  "Home / Development Commands / Database": {
-    "defaultMessage": "قاعدة البيانات"
-  },
-  "Home / Development Commands / Generate": {
-    "defaultMessage": "توليد الكود"
-  },
-  "Home / Development Commands / Plop Description": {
-    "defaultMessage": "توليد المكوّنات ووحدات CRUD والـ hooks ورسائل البريد الإلكتروني والمزيد (يُشغَّل من packages/webapp)"
-  },
-  "Home / Development Commands / Testing": {
-    "defaultMessage": "الاختبار والجودة"
-  },
-  "Home / Development Commands / Title": {
-    "defaultMessage": "أوامر التطوير"
-  },
-  "Home / Documents / Subtitle": {
-    "defaultMessage": "مثال على رفع الملفات وإدارة الأصول."
-  },
   "Home / Documents / Title": {
     "defaultMessage": "المستندات"
   },
   "Home / Features / Title": {
     "defaultMessage": "الميزات المتاحة"
   },
-  "Home / Getting Started / Subtitle": {
-    "defaultMessage": "اتّبع هذه الخطوات لبدء التطوير باستخدام Optimium SaaS."
-  },
-  "Home / Getting Started / Title": {
-    "defaultMessage": "البدء"
-  },
-  "Home / Local Services / Title": {
-    "defaultMessage": "الخدمات المحلية"
-  },
-  "Home / Open AI / Subtitle": {
-    "defaultMessage": "مولّد أفكار SaaS كمثال على تكامل Open AI."
-  },
   "Home / Open AI / Title": {
     "defaultMessage": "تكامل Open AI"
   },
-  "Home / Payments / Subtitle": {
-    "defaultMessage": "مثال على نموذج دفع واحد."
-  },
   "Home / Payments / Title": {
     "defaultMessage": "المدفوعات"
-  },
-  "Home / Subscriptions / Subtitle": {
-    "defaultMessage": "مثال على إدارة الاشتراكات."
   },
   "Home / Subscriptions / Title": {
     "defaultMessage": "الاشتراكات"
@@ -3556,9 +3457,6 @@
   },
   "Home / privacy policy link": {
     "defaultMessage": "سياسة الخصوصية"
-  },
-  "Home / subheading": {
-    "defaultMessage": "مرحبًا! أنت تشاهد مثالاً على لوحة التحكم الخاصة بتطبيقك."
   },
   "Home / subscriptions link": {
     "defaultMessage": "الاشتراكات"
@@ -4648,9 +4546,6 @@
   },
   "My subscription / Year": {
     "defaultMessage": "سنة"
-  },
-  "NonExistent / Key": {
-    "defaultMessage": "رسالة اختبار افتراضية"
   },
   "Not found / description": {
     "defaultMessage": "هذه الصفحة تالفة أو غير موجودة. تم فقدان البيانات التي تبحث عنها أثناء الإرسال."
@@ -7289,9 +7184,6 @@
   "Roles / Deleting Button": {
     "defaultMessage": "جارٍ الحذف..."
   },
-  "Roles / Description": {
-    "defaultMessage": "إدارة الأدوار وأسعار الفوترة الافتراضية لها"
-  },
   "Roles / Description Label": {
     "defaultMessage": "الوصف"
   },
@@ -8591,9 +8483,6 @@
   "Terms And Conditions / Title": {
     "defaultMessage": "الشروط والأحكام"
   },
-  "Test / Key": {
-    "defaultMessage": "مرحبًا"
-  },
   "Time / Days ago": {
     "defaultMessage": "منذ {days} يومًا"
   },
@@ -8806,9 +8695,6 @@
   },
   "TypeForm / Update Success": {
     "defaultMessage": "تم تحديث النوع بنجاح"
-  },
-  "Unknown / Key": {
-    "defaultMessage": "رسالة احتياطية"
   },
   "Welcome Modal / cta button": {
     "defaultMessage": "ابدأ الاستكشاف"

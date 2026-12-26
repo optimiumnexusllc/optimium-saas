@@ -45,8 +45,8 @@ export const termsAndConditionsConfig: ContentfulContentPageConfig = {
     id: 'Terms And Conditions / Setup step 3',
   },
   setupStep4: { defaultMessage: 'Restart the development server', id: 'Terms And Conditions / Setup step 4' },
-  retryButton: { defaultMessage: 'Retry', id: 'Terms And Conditions / Retry button' },
-  viewFullDocs: { defaultMessage: 'View Full Documentation', id: 'Terms And Conditions / Docs link' },
+  retryButton: { defaultMessage: 'Retry', id: 'Terms And Conditions / Short retry button' },
+  viewFullDocs: { defaultMessage: 'View Full Documentation', id: 'Terms And Conditions / Full docs link' },
   tryAgainButton: { defaultMessage: 'Try again', id: 'Terms And Conditions / Retry button' },
   contentfulDocs: {
     defaultMessage: 'Contentful Documentation',

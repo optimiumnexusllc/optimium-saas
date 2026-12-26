@@ -56,6 +56,39 @@
   "Access Denied / Title": {
     "defaultMessage": "Accès refusé"
   },
+  "Activity Logs / Action / Activated": {
+    "defaultMessage": "Activation"
+  },
+  "Activity Logs / Action / Bulk deleted": {
+    "defaultMessage": "Suppression groupée"
+  },
+  "Activity Logs / Action / Bulk updated": {
+    "defaultMessage": "Modification groupée"
+  },
+  "Activity Logs / Action / Created": {
+    "defaultMessage": "Création"
+  },
+  "Activity Logs / Action / Deactivated": {
+    "defaultMessage": "Désactivation"
+  },
+  "Activity Logs / Action / Deleted": {
+    "defaultMessage": "Suppression"
+  },
+  "Activity Logs / Action / Imported": {
+    "defaultMessage": "Import"
+  },
+  "Activity Logs / Action / Revoked": {
+    "defaultMessage": "Révocation"
+  },
+  "Activity Logs / Action / Settings changed": {
+    "defaultMessage": "Réglage modifié"
+  },
+  "Activity Logs / Action / Synced": {
+    "defaultMessage": "Synchronisation"
+  },
+  "Activity Logs / Action / Updated": {
+    "defaultMessage": "Modification"
+  },
   "Activity Logs / Actor": {
     "defaultMessage": "Acteur"
   },
@@ -106,6 +139,33 @@
   },
   "Activity Logs / Enabled badge": {
     "defaultMessage": "Activé"
+  },
+  "Activity Logs / Entity / Device": {
+    "defaultMessage": "Appareil"
+  },
+  "Activity Logs / Entity / Member": {
+    "defaultMessage": "Membre"
+  },
+  "Activity Logs / Entity / Organization": {
+    "defaultMessage": "Organisation"
+  },
+  "Activity Logs / Entity / Passkey": {
+    "defaultMessage": "Clé d’accès"
+  },
+  "Activity Logs / Entity / Payment method": {
+    "defaultMessage": "Moyen de paiement"
+  },
+  "Activity Logs / Entity / SCIM token": {
+    "defaultMessage": "Jeton SCIM"
+  },
+  "Activity Logs / Entity / SSO connection": {
+    "defaultMessage": "Connexion SSO"
+  },
+  "Activity Logs / Entity / Session": {
+    "defaultMessage": "Session"
+  },
+  "Activity Logs / Entity / Subscription": {
+    "defaultMessage": "Abonnement"
   },
   "Activity Logs / Entity ID": {
     "defaultMessage": "ID de l’entité"
@@ -725,6 +785,12 @@
   "Audit / User email placeholder": {
     "defaultMessage": "Filtrer par e-mail..."
   },
+  "Auth / Add OTP / Auth code required": {
+    "defaultMessage": "Saisissez le code d’authentification"
+  },
+  "Auth / Add OTP / Code length": {
+    "defaultMessage": "Le code d’authentification comporte 6 caractères."
+  },
   "Auth / Add Two-factor / Close button": {
     "defaultMessage": "Annuler"
   },
@@ -773,6 +839,15 @@
   "Auth / Avatar Form / Change photo button": {
     "defaultMessage": "Modifier la photo de profil"
   },
+  "Auth / Avatar Form / Error / Too large": {
+    "defaultMessage": "Le fichier ne peut pas dépasser {size}"
+  },
+  "Auth / Avatar Form / Error message": {
+    "defaultMessage": "La photo n’a pas pu être modifiée. Réessayez."
+  },
+  "Auth / Avatar Form / Success message": {
+    "defaultMessage": "Photo modifiée."
+  },
   "Auth / Change password / Confirm new password label": {
     "defaultMessage": "Confirmer le nouveau mot de passe"
   },
@@ -811,6 +886,24 @@
   },
   "Auth / Change password / Submit button": {
     "defaultMessage": "Changer le mot de passe"
+  },
+  "Auth / Change password / Success message": {
+    "defaultMessage": "Mot de passe modifié."
+  },
+  "Auth / Change password / password entirely numeric": {
+    "defaultMessage": "Le mot de passe ne peut pas contenir que des chiffres."
+  },
+  "Auth / Change password / password too common": {
+    "defaultMessage": "Ce mot de passe est trop courant. Choisissez-en un autre."
+  },
+  "Auth / Change password / password too short backend": {
+    "defaultMessage": "Le mot de passe doit contenir au moins 8 caractères."
+  },
+  "Auth / Change password / password too similar": {
+    "defaultMessage": "Le mot de passe ressemble trop à vos informations personnelles."
+  },
+  "Auth / Change password / wrong old password": {
+    "defaultMessage": "Le mot de passe actuel est incorrect."
   },
   "Auth / Confirm reset password / description": {
     "defaultMessage": "Veuillez saisir votre nouveau mot de passe ci-dessous. Assurez-vous qu’il soit robuste et sécurisé."
@@ -986,6 +1079,24 @@
   "Auth / Reset password confirm / Submit button loading": {
     "defaultMessage": "Mise à jour du mot de passe…"
   },
+  "Auth / Reset password confirm / Success message": {
+    "defaultMessage": "Mot de passe réinitialisé."
+  },
+  "Auth / Reset password confirm / invalid token": {
+    "defaultMessage": "Ce lien de réinitialisation est expiré, déjà utilisé ou incorrect"
+  },
+  "Auth / Reset password confirm / password entirely numeric": {
+    "defaultMessage": "Le mot de passe ne peut pas contenir que des chiffres."
+  },
+  "Auth / Reset password confirm / password too common": {
+    "defaultMessage": "Ce mot de passe est trop courant. Choisissez-en un autre."
+  },
+  "Auth / Reset password confirm / password too short backend": {
+    "defaultMessage": "Le mot de passe doit contenir au moins 8 caractères."
+  },
+  "Auth / Reset password confirm / password too similar": {
+    "defaultMessage": "Le mot de passe ressemble trop à vos informations personnelles."
+  },
   "Auth / Signup / Accept checkbox / Privacy policy link": {
     "defaultMessage": "Politique de confidentialité"
   },
@@ -1037,6 +1148,9 @@
   "Auth / Signup / description": {
     "defaultMessage": "Créez dès aujourd’hui votre compte gratuit"
   },
+  "Auth / Signup / email unique": {
+    "defaultMessage": "Cette adresse e-mail est déjà utilisée"
+  },
   "Auth / Signup / heading": {
     "defaultMessage": "Créer votre compte"
   },
@@ -1048,6 +1162,18 @@
   },
   "Auth / Signup / or": {
     "defaultMessage": "Ou continuer avec l’e-mail"
+  },
+  "Auth / Signup / password entirely numeric": {
+    "defaultMessage": "Le mot de passe ne peut pas contenir que des chiffres."
+  },
+  "Auth / Signup / password too common": {
+    "defaultMessage": "Ce mot de passe est trop courant. Choisissez-en un autre."
+  },
+  "Auth / Signup / password too short backend": {
+    "defaultMessage": "Le mot de passe doit contenir au moins 8 caractères."
+  },
+  "Auth / Signup / password too similar": {
+    "defaultMessage": "Le mot de passe ressemble trop à vos informations personnelles."
   },
   "Auth / Two-factor / Description": {
     "defaultMessage": "Ajoutez une couche de sécurité supplémentaire à votre compte en exigeant un code de vérification en plus de votre mot de passe."
@@ -1112,6 +1238,9 @@
   "Auth / Update profile/ Submit button": {
     "defaultMessage": "Mettre à jour les informations personnelles"
   },
+  "Auth / Update profile/ Success message": {
+    "defaultMessage": "Informations personnelles modifiées."
+  },
   "Auth / Validate OTP / Auth code required": {
     "defaultMessage": "Veuillez saisir le code d’authentification"
   },
@@ -1159,6 +1288,216 @@
   },
   "Back Button / Go back": {
     "defaultMessage": "Retour"
+  },
+  "Backup Settings / Delete Error": {
+    "defaultMessage": "La sauvegarde n’a pas pu être supprimée"
+  },
+  "Backup Settings / Delete Success": {
+    "defaultMessage": "Sauvegarde supprimée"
+  },
+  "Backup Settings / Description": {
+    "defaultMessage": "Sauvegardez régulièrement les données de votre organisation"
+  },
+  "Backup Settings / Download Error": {
+    "defaultMessage": "La sauvegarde n’a pas pu être téléchargée"
+  },
+  "Backup Settings / Download Success": {
+    "defaultMessage": "Sauvegarde téléchargée"
+  },
+  "Backup Settings / Download Tooltip": {
+    "defaultMessage": "Télécharger la sauvegarde"
+  },
+  "Backup Settings / Email Recipients Description": {
+    "defaultMessage": "Choisissez qui reçoit un e-mail quand une sauvegarde est prête"
+  },
+  "Backup Settings / Email Recipients Label": {
+    "defaultMessage": "Destinataires des e-mails"
+  },
+  "Backup Settings / Enable Description": {
+    "defaultMessage": "Sauvegarder automatiquement les données de l’organisation"
+  },
+  "Backup Settings / Enable Label": {
+    "defaultMessage": "Activer les sauvegardes"
+  },
+  "Backup Settings / Encryption Description": {
+    "defaultMessage": "Chaque sauvegarde est chiffrée (AES-256-GCM) dès sa création, avec une clé propre à votre organisation. Elle n’est déchiffrée qu’en mémoire, au moment du téléchargement."
+  },
+  "Backup Settings / Encryption Title": {
+    "defaultMessage": "Stockage chiffré"
+  },
+  "Backup Settings / History Description": {
+    "defaultMessage": "Consultez et gérez vos sauvegardes"
+  },
+  "Backup Settings / History Title": {
+    "defaultMessage": "Historique des sauvegardes"
+  },
+  "Backup Settings / Interval Description": {
+    "defaultMessage": "Fréquence des sauvegardes (au moins 1 jour)"
+  },
+  "Backup Settings / Interval Label": {
+    "defaultMessage": "Intervalle entre les sauvegardes (jours)"
+  },
+  "Backup Settings / Models Subtitle": {
+    "defaultMessage": "Choisissez les données à inclure (décochez pour exclure)"
+  },
+  "Backup Settings / Modules Description": {
+    "defaultMessage": "Tous les modules sont inclus par défaut. Décochez ceux à exclure des sauvegardes."
+  },
+  "Backup Settings / Modules Label": {
+    "defaultMessage": "Modules sauvegardés"
+  },
+  "Backup Settings / No Backups": {
+    "defaultMessage": "Aucune sauvegarde pour le moment"
+  },
+  "Backup Settings / No Modules": {
+    "defaultMessage": "Aucun module disponible"
+  },
+  "Backup Settings / No Permission": {
+    "defaultMessage": "Vous n’avez pas le droit de gérer les sauvegardes"
+  },
+  "Backup Settings / No Restorations": {
+    "defaultMessage": "Aucune restauration pour le moment"
+  },
+  "Backup Settings / No Users": {
+    "defaultMessage": "Aucun utilisateur disponible"
+  },
+  "Backup Settings / Restore Cancel": {
+    "defaultMessage": "Annuler"
+  },
+  "Backup Settings / Restore Created Count": {
+    "defaultMessage": "{count} créés"
+  },
+  "Backup Settings / Restore Dialog Description": {
+    "defaultMessage": "Choisissez que faire des enregistrements qui existent déjà."
+  },
+  "Backup Settings / Restore Dialog Title": {
+    "defaultMessage": "Restaurer la sauvegarde"
+  },
+  "Backup Settings / Restore Error": {
+    "defaultMessage": "La restauration n’a pas pu démarrer"
+  },
+  "Backup Settings / Restore Failed Count": {
+    "defaultMessage": "{count} en échec"
+  },
+  "Backup Settings / Restore History Description": {
+    "defaultMessage": "Consultez l’historique des restaurations"
+  },
+  "Backup Settings / Restore History Title": {
+    "defaultMessage": "Historique des restaurations"
+  },
+  "Backup Settings / Restore Skipped Count": {
+    "defaultMessage": "{count} ignorés"
+  },
+  "Backup Settings / Restore Started": {
+    "defaultMessage": "Restauration lancée. Vous serez prévenu à la fin."
+  },
+  "Backup Settings / Restore Table Date": {
+    "defaultMessage": "Date"
+  },
+  "Backup Settings / Restore Table Results": {
+    "defaultMessage": "Résultats"
+  },
+  "Backup Settings / Restore Table Status": {
+    "defaultMessage": "État"
+  },
+  "Backup Settings / Restore Table Strategy": {
+    "defaultMessage": "Stratégie"
+  },
+  "Backup Settings / Restore Tooltip": {
+    "defaultMessage": "Restaurer cette sauvegarde"
+  },
+  "Backup Settings / Restore Tooltip Created": {
+    "defaultMessage": "• {count, plural, one {# créé} other {# créés}}"
+  },
+  "Backup Settings / Restore Tooltip Failed": {
+    "defaultMessage": "• {count, plural, one {# en échec} other {# en échec}}"
+  },
+  "Backup Settings / Restore Tooltip No Data": {
+    "defaultMessage": "Aucun détail disponible"
+  },
+  "Backup Settings / Restore Tooltip Skipped": {
+    "defaultMessage": "• {count, plural, one {# ignoré} other {# ignorés}}"
+  },
+  "Backup Settings / Restore Tooltip Title": {
+    "defaultMessage": "Résultats détaillés"
+  },
+  "Backup Settings / Restore Tooltip Updated": {
+    "defaultMessage": "• {count, plural, one {# modifié} other {# modifiés}}"
+  },
+  "Backup Settings / Restore Updated Count": {
+    "defaultMessage": "{count} modifiés"
+  },
+  "Backup Settings / Restore Warning": {
+    "defaultMessage": "La restauration modifie vos données. Vérifiez la stratégie choisie avant de continuer."
+  },
+  "Backup Settings / Restoring": {
+    "defaultMessage": "Restauration…"
+  },
+  "Backup Settings / Retention Description": {
+    "defaultMessage": "Durée de conservation des sauvegardes (au moins 1 jour)"
+  },
+  "Backup Settings / Retention Label": {
+    "defaultMessage": "Durée de conservation (jours)"
+  },
+  "Backup Settings / Save Button": {
+    "defaultMessage": "Enregistrer"
+  },
+  "Backup Settings / Saving": {
+    "defaultMessage": "Enregistrement…"
+  },
+  "Backup Settings / Start Restore Button": {
+    "defaultMessage": "Lancer la restauration"
+  },
+  "Backup Settings / Strategy Fail Description": {
+    "defaultMessage": "Si un enregistrement existe déjà, toute la restauration est annulée et rien n’est modifié. C’est l’option la plus stricte."
+  },
+  "Backup Settings / Strategy Fail Label": {
+    "defaultMessage": "Annuler en cas de conflit"
+  },
+  "Backup Settings / Strategy Skip Description": {
+    "defaultMessage": "Si un enregistrement existe déjà, la version actuelle est gardée. C’est l’option la plus sûre."
+  },
+  "Backup Settings / Strategy Skip Label": {
+    "defaultMessage": "Garder l’existant"
+  },
+  "Backup Settings / Strategy Update Description": {
+    "defaultMessage": "Si un enregistrement existe déjà, il est remplacé par celui de la sauvegarde. Les nouveaux sont aussi créés."
+  },
+  "Backup Settings / Strategy Update Label": {
+    "defaultMessage": "Remplacer l’existant"
+  },
+  "Backup Settings / Table Actions": {
+    "defaultMessage": "Actions"
+  },
+  "Backup Settings / Table Date": {
+    "defaultMessage": "Date"
+  },
+  "Backup Settings / Table Size": {
+    "defaultMessage": "Taille"
+  },
+  "Backup Settings / Table Status": {
+    "defaultMessage": "État"
+  },
+  "Backup Settings / Title": {
+    "defaultMessage": "Réglage des sauvegardes"
+  },
+  "Backup Settings / Trigger Button": {
+    "defaultMessage": "Sauvegarder maintenant"
+  },
+  "Backup Settings / Trigger Error": {
+    "defaultMessage": "La sauvegarde n’a pas pu démarrer"
+  },
+  "Backup Settings / Trigger Success": {
+    "defaultMessage": "Sauvegarde lancée"
+  },
+  "Backup Settings / Triggering": {
+    "defaultMessage": "Lancement…"
+  },
+  "Backup Settings / Update Error": {
+    "defaultMessage": "Les réglages n’ont pas pu être enregistrés"
+  },
+  "Backup Settings / Update Success": {
+    "defaultMessage": "Réglages enregistrés"
   },
   "Breakdown / Efficiency / Description": {
     "defaultMessage": "Avec quelle efficacité fonctionnons-nous ?"
@@ -1535,11 +1874,17 @@
   "Cancel subscription / No active subscription title": {
     "defaultMessage": "Aucun abonnement actif"
   },
+  "Cancel subscription / Success message": {
+    "defaultMessage": "Vous passerez à l’offre gratuite à la prochaine période de facturation"
+  },
   "Cancel subscription / page title": {
     "defaultMessage": "Annuler l’abonnement"
   },
   "Change plan / Back": {
     "defaultMessage": "Retour à l’abonnement"
+  },
+  "Change plan / Fail message": {
+    "defaultMessage": "Ajoutez d’abord un moyen de paiement à la page précédente"
   },
   "Change plan / Heading": {
     "defaultMessage": "Plans"
@@ -1549,6 +1894,9 @@
   },
   "Change plan / Subheading": {
     "defaultMessage": "Choisissez un plan"
+  },
+  "Change plan / Success message": {
+    "defaultMessage": "Offre modifiée"
   },
   "Change plan / page title": {
     "defaultMessage": "Choisir un plan"
@@ -2540,12 +2888,6 @@
   "Dashboard / CRUD Items description": {
     "defaultMessage": "Nombre total d’éléments dans votre organisation"
   },
-  "Dashboard / Data description": {
-    "defaultMessage": "Répartition de vos données stockées"
-  },
-  "Dashboard / Data title": {
-    "defaultMessage": "Répartition des données"
-  },
   "Dashboard / Documents": {
     "defaultMessage": "Documents"
   },
@@ -2573,20 +2915,11 @@
   "Dashboard / KPI / Scenario": {
     "defaultMessage": "Scénario : {threshold} %"
   },
-  "Dashboard / Manage CRUD": {
-    "defaultMessage": "Gérer les éléments CRUD"
-  },
   "Dashboard / Next Period": {
     "defaultMessage": "Période suivante"
   },
   "Dashboard / No activity": {
     "defaultMessage": "Aucune activité au cours des 7 derniers jours"
-  },
-  "Dashboard / No data": {
-    "defaultMessage": "Aucune donnée pour le moment. Commencez à créer des éléments !"
-  },
-  "Dashboard / No team data": {
-    "defaultMessage": "Aucune donnée d’équipe disponible"
   },
   "Dashboard / No tenant": {
     "defaultMessage": "Veuillez sélectionner un tenant"
@@ -2599,12 +2932,6 @@
   },
   "Dashboard / Previous Period": {
     "defaultMessage": "Période précédente"
-  },
-  "Dashboard / Quick Actions": {
-    "defaultMessage": "Actions rapides"
-  },
-  "Dashboard / Quick Actions description": {
-    "defaultMessage": "Tâches et ressources courantes"
   },
   "Dashboard / Refresh": {
     "defaultMessage": "Rafraîchir"
@@ -2626,9 +2953,6 @@
   },
   "Dashboard / Team Members": {
     "defaultMessage": "Membres de l’équipe"
-  },
-  "Dashboard / Team Settings": {
-    "defaultMessage": "Paramètres de l’équipe"
   },
   "Dashboard / Title": {
     "defaultMessage": "Vue d’ensemble"
@@ -2950,6 +3274,21 @@
   },
   "Dropzone / Drop active label": {
     "defaultMessage": "Déposez votre fichier ici"
+  },
+  "Dropzone / Error messages / File invalid type": {
+    "defaultMessage": "Le type du fichier {fileName} n’est pas accepté"
+  },
+  "Dropzone / Error messages / File too large": {
+    "defaultMessage": "Le fichier {fileName} dépasse {maxSize}"
+  },
+  "Dropzone / Error messages / File too small": {
+    "defaultMessage": "Le fichier {fileName} fait moins de {minSize}"
+  },
+  "Dropzone / Error messages / Generic": {
+    "defaultMessage": "Le fichier {fileName} n’est pas accepté"
+  },
+  "Dropzone / Error messages / Too many files": {
+    "defaultMessage": "{maxFiles} fichier(s) au maximum"
   },
   "DueDatePicker / Days label": {
     "defaultMessage": "{days} j"
@@ -3479,6 +3818,36 @@
   "Email / User Export Admin / Title": {
     "defaultMessage": "Export de données terminé"
   },
+  "File Size / Bytes": {
+    "defaultMessage": "0 octet"
+  },
+  "File Size / Units / Bytes": {
+    "defaultMessage": "{size} octets"
+  },
+  "File Size / Units / EB": {
+    "defaultMessage": "{size} Eo"
+  },
+  "File Size / Units / GB": {
+    "defaultMessage": "{size} Go"
+  },
+  "File Size / Units / KB": {
+    "defaultMessage": "{size} Ko"
+  },
+  "File Size / Units / MB": {
+    "defaultMessage": "{size} Mo"
+  },
+  "File Size / Units / PB": {
+    "defaultMessage": "{size} Po"
+  },
+  "File Size / Units / TB": {
+    "defaultMessage": "{size} To"
+  },
+  "File Size / Units / YB": {
+    "defaultMessage": "{size} Yo"
+  },
+  "File Size / Units / ZB": {
+    "defaultMessage": "{size} Zo"
+  },
   "Finances / Payment methods / Back": {
     "defaultMessage": "Retour aux moyens de paiement"
   },
@@ -3914,6 +4283,24 @@
   "FxRates / Update Success": {
     "defaultMessage": "Taux de change mis à jour avec succès"
   },
+  "Getting Started / Done": {
+    "defaultMessage": "Terminé"
+  },
+  "Getting Started / Invite": {
+    "defaultMessage": "Invitez votre équipe"
+  },
+  "Getting Started / Item": {
+    "defaultMessage": "Créez votre premier élément"
+  },
+  "Getting Started / Progress": {
+    "defaultMessage": "{done} sur {total} terminées"
+  },
+  "Getting Started / Title": {
+    "defaultMessage": "Premiers pas"
+  },
+  "Getting Started / Two-factor": {
+    "defaultMessage": "Protégez votre compte avec la double authentification"
+  },
   "Header / Dark mode": {
     "defaultMessage": "Mode sombre"
   },
@@ -3944,47 +4331,14 @@
   "Health / Healthy": {
     "defaultMessage": "Sain"
   },
-  "Home / Admin Panel / Credentials Location": {
-    "defaultMessage": "Trouvez ces valeurs dans packages/backend/secrets.example.json ou votre fichier .env"
-  },
-  "Home / Admin Panel / Credentials Title": {
-    "defaultMessage": "Identifiants de connexion"
-  },
-  "Home / Admin Panel / Description": {
-    "defaultMessage": "Accédez à l’interface d’administration Django pour gérer les données et effectuer des tâches administratives"
-  },
-  "Home / Admin Panel / Email Label": {
-    "defaultMessage": "E-mail"
-  },
-  "Home / Admin Panel / Password Label": {
-    "defaultMessage": "Mot de passe"
-  },
-  "Home / Admin Panel / Security Warning": {
-    "defaultMessage": "Par défaut : admin@example.com / AvPZpabgj9Z8. En production, définissez des valeurs personnalisées dans vos variables d’environnement."
-  },
-  "Home / Admin Panel / Title": {
-    "defaultMessage": "Panneau d’administration"
-  },
-  "Home / Admin Panel / URL Label": {
-    "defaultMessage": "URL d’accès"
-  },
-  "Home / Alert / Call to Action": {
-    "defaultMessage": "N’oubliez pas, le Optimium SaaS est votre point de départ – appropriez‑vous-le !"
-  },
-  "Home / Alert / Description": {
-    "defaultMessage": "Chaque fonctionnalité présentée ici est un module qui illustre la polyvalence et l’ergonomie du Optimium SaaS. Gardez à l’esprit que ces modules ne sont que des exemples. Vous êtes encouragé à les personnaliser, adapter et modifier pour qu’ils correspondent au mieux aux besoins de votre application."
-  },
-  "Home / Alert / Title": {
-    "defaultMessage": "Attention !"
-  },
-  "Home / CMD items / Subtitle": {
-    "defaultMessage": "Démo de l’intégration Contentful."
+  "Home / CMD items / Description": {
+    "defaultMessage": "Consultez les contenus publiés par votre équipe."
   },
   "Home / CMD items / Title": {
     "defaultMessage": "Éléments de contenu"
   },
-  "Home / CRUD / Subtitle": {
-    "defaultMessage": "Exemple de module Créer-Lire-Mettre à jour-Supprimer généré par le générateur intégré."
+  "Home / CRUD / Description": {
+    "defaultMessage": "Créez, modifiez et organisez vos éléments."
   },
   "Home / CRUD / Title": {
     "defaultMessage": "CRUD"
@@ -3992,23 +4346,8 @@
   "Home / CRUD link": {
     "defaultMessage": "CRUD"
   },
-  "Home / Development Commands / Database": {
-    "defaultMessage": "Base de données"
-  },
-  "Home / Development Commands / Generate": {
-    "defaultMessage": "Générer le code"
-  },
-  "Home / Development Commands / Plop Description": {
-    "defaultMessage": "Générez des composants, modules CRUD, hooks, e‑mails et plus encore (à exécuter depuis packages/webapp)"
-  },
-  "Home / Development Commands / Testing": {
-    "defaultMessage": "Tests & qualité"
-  },
-  "Home / Development Commands / Title": {
-    "defaultMessage": "Commandes de développement"
-  },
-  "Home / Documents / Subtitle": {
-    "defaultMessage": "Exemple de téléversement de fichiers et de gestion des assets."
+  "Home / Documents / Description": {
+    "defaultMessage": "Stockez et partagez vos fichiers."
   },
   "Home / Documents / Title": {
     "defaultMessage": "Documents"
@@ -4016,29 +4355,26 @@
   "Home / Features / Title": {
     "defaultMessage": "Fonctionnalités disponibles"
   },
-  "Home / Getting Started / Subtitle": {
-    "defaultMessage": "Suivez ces étapes pour commencer à développer avec le Optimium SaaS."
+  "Home / Greeting": {
+    "defaultMessage": "Bonjour {name}, voici ce qui se passe dans votre organisation."
   },
-  "Home / Getting Started / Title": {
-    "defaultMessage": "Premiers pas"
+  "Home / Greeting without name": {
+    "defaultMessage": "Voici ce qui se passe dans votre organisation."
   },
-  "Home / Local Services / Title": {
-    "defaultMessage": "Services locaux"
-  },
-  "Home / Open AI / Subtitle": {
-    "defaultMessage": "Générateur d’idées de SaaS comme exemple d’intégration Open AI."
+  "Home / Open AI / Description": {
+    "defaultMessage": "Obtenez des idées grâce à l’IA."
   },
   "Home / Open AI / Title": {
     "defaultMessage": "Intégration Open AI"
   },
-  "Home / Payments / Subtitle": {
-    "defaultMessage": "Exemple de formulaire de paiement unique."
+  "Home / Payments / Description": {
+    "defaultMessage": "Réglez un montant ponctuel par carte."
   },
   "Home / Payments / Title": {
     "defaultMessage": "Paiements"
   },
-  "Home / Subscriptions / Subtitle": {
-    "defaultMessage": "Exemple de gestion des abonnements."
+  "Home / Subscriptions / Description": {
+    "defaultMessage": "Choisissez une offre et consultez vos factures."
   },
   "Home / Subscriptions / Title": {
     "defaultMessage": "Abonnements"
@@ -4075,9 +4411,6 @@
   },
   "Home / privacy policy link": {
     "defaultMessage": "Politique de confidentialité"
-  },
-  "Home / subheading": {
-    "defaultMessage": "Bienvenue ! Vous consultez un exemple de tableau de bord personnel."
   },
   "Home / subscriptions link": {
     "defaultMessage": "Abonnements"
@@ -4889,6 +5222,12 @@
   "LineDetail / Vendor": {
     "defaultMessage": "Fournisseur / Personne"
   },
+  "Login form / error / authentication failed": {
+    "defaultMessage": "Identifiants incorrects."
+  },
+  "Login form / error / no active account": {
+    "defaultMessage": "Identifiants incorrects."
+  },
   "ManageTypes / Add Button": {
     "defaultMessage": "Ajouter un type"
   },
@@ -5020,6 +5359,9 @@
   },
   "Membership Entry / DeleteMembership / Success message": {
     "defaultMessage": "L’utilisateur a été supprimé avec succès !"
+  },
+  "Membership Entry / DeleteTenant / Fail message": {
+    "defaultMessage": "L’organisation n’a pas pu être supprimée."
   },
   "Membership Entry / Manage Roles Description": {
     "defaultMessage": "Sélectionnez les rôles à attribuer à {name}"
@@ -5228,9 +5570,6 @@
   "My subscription / Year": {
     "defaultMessage": "an"
   },
-  "NonExistent / Key": {
-    "defaultMessage": "Message de test par défaut"
-  },
   "Not found / description": {
     "defaultMessage": "Cette page est corrompue ou n’existe pas. Les données que vous recherchez ont été perdues lors de la transmission."
   },
@@ -5263,6 +5602,21 @@
   },
   "Notifications / Action Log Export Ready / Title": {
     "defaultMessage": "Export du journal d’activité prêt"
+  },
+  "Notifications / Backup Failed / Content": {
+    "defaultMessage": "La sauvegarde de « {tenant_name} » a échoué. {error}"
+  },
+  "Notifications / Backup Failed / Title": {
+    "defaultMessage": "Échec de la sauvegarde"
+  },
+  "Notifications / Backup Ready / Content": {
+    "defaultMessage": "La sauvegarde de « {tenant_name} » est prête ({file_size}) : {totalRecords, plural, one {# enregistrement} other {# enregistrements}}."
+  },
+  "Notifications / Backup Ready / Download Note": {
+    "defaultMessage": "Téléchargez-la depuis la liste des sauvegardes, dans les paramètres."
+  },
+  "Notifications / Backup Ready / Title": {
+    "defaultMessage": "Sauvegarde prête"
   },
   "Notifications / CrudItemCreated / Content": {
     "defaultMessage": "L’élément CRUD « {name} » a été créé"
@@ -5308,6 +5662,36 @@
   },
   "Notifications / Notifications List / Title": {
     "defaultMessage": "Notifications"
+  },
+  "Notifications / Restore Completed / Content": {
+    "defaultMessage": "La restauration de « {tenant_name} » est terminée."
+  },
+  "Notifications / Restore Completed / Created": {
+    "defaultMessage": "{count, plural, one {# enregistrement créé} other {# enregistrements créés}}"
+  },
+  "Notifications / Restore Completed / Failed": {
+    "defaultMessage": "{count, plural, one {# enregistrement en échec} other {# enregistrements en échec}}"
+  },
+  "Notifications / Restore Completed / Partial Warning": {
+    "defaultMessage": "Certains enregistrements n’ont pas été restaurés. Consultez l’historique des restaurations."
+  },
+  "Notifications / Restore Completed / Partial title": {
+    "defaultMessage": "Restauration partielle"
+  },
+  "Notifications / Restore Completed / Skipped": {
+    "defaultMessage": "{count, plural, one {# enregistrement ignoré} other {# enregistrements ignorés}}"
+  },
+  "Notifications / Restore Completed / Title": {
+    "defaultMessage": "Restauration terminée"
+  },
+  "Notifications / Restore Completed / Updated": {
+    "defaultMessage": "{count, plural, one {# enregistrement modifié} other {# enregistrements modifiés}}"
+  },
+  "Notifications / Restore Failed / Content": {
+    "defaultMessage": "La restauration de « {tenant_name} » a échoué. {error}"
+  },
+  "Notifications / Restore Failed / Title": {
+    "defaultMessage": "Échec de la restauration"
   },
   "Notifications / Tenant / Invitation Accepted": {
     "defaultMessage": "Votre invitation à « {tenant_name} » a été acceptée par « {name} »"
@@ -5479,6 +5863,12 @@
   },
   "Passkeys Card / Tenant Required": {
     "defaultMessage": "Choisissez une organisation pour supprimer des clés d’accès."
+  },
+  "Passkeys Manager / Delete success": {
+    "defaultMessage": "Clé d’accès supprimée"
+  },
+  "Passkeys Manager / Description": {
+    "defaultMessage": "Connectez-vous vite et sans mot de passe avec une clé d’accès"
   },
   "Password Requirements / Min length": {
     "defaultMessage": "8+ caractères"
@@ -7889,9 +8279,6 @@
   "Roles / Deleting Button": {
     "defaultMessage": "Suppression…"
   },
-  "Roles / Description": {
-    "defaultMessage": "Gérez les rôles et leurs taux de facturation par défaut"
-  },
   "Roles / Description Label": {
     "defaultMessage": "Description"
   },
@@ -7957,6 +8344,9 @@
   },
   "Roles / Permissions count": {
     "defaultMessage": "autorisations"
+  },
+  "Roles / Purpose": {
+    "defaultMessage": "Choisissez ce que chaque membre peut voir et faire"
   },
   "Roles / Rate Not Set": {
     "defaultMessage": "Non défini"
@@ -8873,6 +9263,15 @@
   "SplitByFilter / Label": {
     "defaultMessage": "Fractionner par :"
   },
+  "Stripe / Confirm payment / No payment method": {
+    "defaultMessage": "Aucun moyen de paiement choisi"
+  },
+  "Stripe / Confirm payment / Unknown payment method": {
+    "defaultMessage": "Moyen de paiement inconnu"
+  },
+  "Stripe / Confirm payment / Wrong payment method": {
+    "defaultMessage": "Moyen de paiement incorrect"
+  },
   "Stripe / Payment / Card CVC is required": {
     "defaultMessage": "Le cryptogramme visuel est requis"
   },
@@ -8977,6 +9376,27 @@
   },
   "Subscription / change payment method / submit button": {
     "defaultMessage": "Enregistrer"
+  },
+  "Subscription plan display name / Free": {
+    "defaultMessage": "Gratuit"
+  },
+  "Subscription plan display name / Monthly": {
+    "defaultMessage": "Mensuel"
+  },
+  "Subscription plan display name / Yearly": {
+    "defaultMessage": "Annuel"
+  },
+  "Subscription plan feature / API": {
+    "defaultMessage": "Clés d’API et webhooks"
+  },
+  "Subscription plan feature / Members": {
+    "defaultMessage": "Invitez toute votre équipe"
+  },
+  "Subscription plan feature / SSO": {
+    "defaultMessage": "SSO et journal d’activité"
+  },
+  "Subscription plan feature / Security": {
+    "defaultMessage": "Double authentification et clés d’accès"
   },
   "Table Footer / Rows per page": {
     "defaultMessage": "Lignes par page"
@@ -9194,6 +9614,9 @@
   "Tenant form / Cancel button": {
     "defaultMessage": "Annuler"
   },
+  "Tenant form / DeleteTenant / Success message": {
+    "defaultMessage": "Organisation supprimée."
+  },
   "Tenant form / Name max length error": {
     "defaultMessage": "Le nom est trop long"
   },
@@ -9250,6 +9673,27 @@
   },
   "Tenant members list / Role": {
     "defaultMessage": "Rôle"
+  },
+  "Tenant roles / Admin": {
+    "defaultMessage": "Admin"
+  },
+  "Tenant roles / Administrator": {
+    "defaultMessage": "Administrateur"
+  },
+  "Tenant roles / Administrator description": {
+    "defaultMessage": "Gère les paramètres et les membres de l’organisation"
+  },
+  "Tenant roles / Member": {
+    "defaultMessage": "Membre"
+  },
+  "Tenant roles / Member description": {
+    "defaultMessage": "Consulte les données de l’organisation"
+  },
+  "Tenant roles / Owner": {
+    "defaultMessage": "Propriétaire"
+  },
+  "Tenant roles / Owner description": {
+    "defaultMessage": "Accès complet à toutes les fonctionnalités"
   },
   "Tenant settings / Activity Logs": {
     "defaultMessage": "Journaux d’activité"
@@ -9361,9 +9805,6 @@
   },
   "Terms And Conditions / Title": {
     "defaultMessage": "Conditions générales"
-  },
-  "Test / Key": {
-    "defaultMessage": "Bonjour"
   },
   "Time / Days ago": {
     "defaultMessage": "Il y a {days} jours"
@@ -9577,9 +10018,6 @@
   },
   "TypeForm / Update Success": {
     "defaultMessage": "Type mis à jour avec succès"
-  },
-  "Unknown / Key": {
-    "defaultMessage": "Message de secours"
   },
   "Welcome Modal / cta button": {
     "defaultMessage": "Commencer l’exploration"

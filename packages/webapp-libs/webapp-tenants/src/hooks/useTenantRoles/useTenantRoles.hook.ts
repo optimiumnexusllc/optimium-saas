@@ -22,8 +22,39 @@ export const useTenantRoles = () => {
 
   const getRoleTranslation = (role: TenantUserRole) => roleTranslations[role];
 
+  // Names given by create_system_roles_for_tenant() in the backend. A renamed role keeps its new name.
+  const systemRoles: Record<string, { name: string; description: string }> = {
+    Owner: {
+      name: roleTranslations[TenantUserRole.OWNER],
+      description: intl.formatMessage({
+        defaultMessage: 'Full access to all organization features',
+        id: 'Tenant roles / Owner description',
+      }),
+    },
+    Administrator: {
+      name: intl.formatMessage({ defaultMessage: 'Administrator', id: 'Tenant roles / Administrator' }),
+      description: intl.formatMessage({
+        defaultMessage: 'Manage organization settings and members',
+        id: 'Tenant roles / Administrator description',
+      }),
+    },
+    Member: {
+      name: roleTranslations[TenantUserRole.MEMBER],
+      description: intl.formatMessage({
+        defaultMessage: 'View access to organization data',
+        id: 'Tenant roles / Member description',
+      }),
+    },
+  };
+
+  const getOrganizationRole = (role: { name: string; description?: string | null; isSystemRole?: boolean | null }) => {
+    const translation = role.isSystemRole ? systemRoles[role.name] : undefined;
+    return translation ?? { name: role.name, description: role.description ?? '' };
+  };
+
   return {
     roleTranslations,
     getRoleTranslation,
+    getOrganizationRole,
   };
 };

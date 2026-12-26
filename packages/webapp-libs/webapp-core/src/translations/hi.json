@@ -2510,12 +2510,6 @@
   "Dashboard / CRUD Items description": {
     "defaultMessage": "आपके संगठन में कुल आइटम"
   },
-  "Dashboard / Data description": {
-    "defaultMessage": "आपके संग्रहीत डेटा का विवरण"
-  },
-  "Dashboard / Data title": {
-    "defaultMessage": "डेटा वितरण"
-  },
   "Dashboard / Documents": {
     "defaultMessage": "दस्तावेज़"
   },
@@ -2543,20 +2537,11 @@
   "Dashboard / KPI / Scenario": {
     "defaultMessage": "परिदृश्य: {threshold}%"
   },
-  "Dashboard / Manage CRUD": {
-    "defaultMessage": "CRUD आइटम प्रबंधित करें"
-  },
   "Dashboard / Next Period": {
     "defaultMessage": "अगला अवधि"
   },
   "Dashboard / No activity": {
     "defaultMessage": "पिछले 7 दिनों में कोई गतिविधि नहीं"
-  },
-  "Dashboard / No data": {
-    "defaultMessage": "अभी तक कोई डेटा नहीं। आइटम बनाना शुरू करें!"
-  },
-  "Dashboard / No team data": {
-    "defaultMessage": "कोई टीम डेटा उपलब्ध नहीं"
   },
   "Dashboard / No tenant": {
     "defaultMessage": "कृपया एक टेनेंट चुनें"
@@ -2569,12 +2554,6 @@
   },
   "Dashboard / Previous Period": {
     "defaultMessage": "पिछला अवधि"
-  },
-  "Dashboard / Quick Actions": {
-    "defaultMessage": "त्वरित क्रियाएँ"
-  },
-  "Dashboard / Quick Actions description": {
-    "defaultMessage": "सामान्य कार्य और संसाधन"
   },
   "Dashboard / Refresh": {
     "defaultMessage": "रिफ्रेश"
@@ -2596,9 +2575,6 @@
   },
   "Dashboard / Team Members": {
     "defaultMessage": "टीम सदस्य"
-  },
-  "Dashboard / Team Settings": {
-    "defaultMessage": "टीम सेटिंग्स"
   },
   "Dashboard / Title": {
     "defaultMessage": "ओवरव्यू"
@@ -3425,47 +3401,8 @@
   "Health / Healthy": {
     "defaultMessage": "स्वस्थ"
   },
-  "Home / Admin Panel / Credentials Location": {
-    "defaultMessage": "ये मान packages/backend/secrets.example.json या आपकी .env फ़ाइल में पाए जा सकते हैं"
-  },
-  "Home / Admin Panel / Credentials Title": {
-    "defaultMessage": "लॉगिन क्रेडेंशियल्स"
-  },
-  "Home / Admin Panel / Description": {
-    "defaultMessage": "डेटा प्रबंधन और प्रशासनिक कार्यों के लिए Django एडमिन इंटरफ़ेस तक पहुँचें"
-  },
-  "Home / Admin Panel / Email Label": {
-    "defaultMessage": "ईमेल"
-  },
-  "Home / Admin Panel / Password Label": {
-    "defaultMessage": "पासवर्ड"
-  },
-  "Home / Admin Panel / Security Warning": {
-    "defaultMessage": "डिफ़ॉल्ट: admin@example.com / AvPZpabgj9Z8. प्रोडक्शन के लिए, अपने environment variables में कस्टम मान सेट करें।"
-  },
-  "Home / Admin Panel / Title": {
-    "defaultMessage": "Admin Panel"
-  },
-  "Home / Admin Panel / URL Label": {
-    "defaultMessage": "Access URL"
-  },
-  "Home / Alert / Call to Action": {
-    "defaultMessage": "याद रखें, Optimium SaaS सिर्फ़ आपकी शुरुआत है – इसे अपनी ज़रूरत के अनुसार बदलें!"
-  },
-  "Home / Alert / Description": {
-    "defaultMessage": "यहाँ दिखने वाली हर सुविधा एक मॉड्यूल है जो Optimium SaaS की लचीलापन और उपयोगिता दिखाती है। कृपया ध्यान दें, ये मॉड्यूल केवल उदाहरण हैं। आपसे प्रोत्साहित किया जाता है कि आप हर मॉड्यूल को अपनी एप्लिकेशन की ज़रूरतों के अनुसार कस्टमाइज़, एडजस्ट और मॉडिफ़ाई करें।"
-  },
-  "Home / Alert / Title": {
-    "defaultMessage": "ध्यान दें!"
-  },
-  "Home / CMD items / Subtitle": {
-    "defaultMessage": "Contentful इंटीग्रेशन का डेमो।"
-  },
   "Home / CMD items / Title": {
     "defaultMessage": "Content items"
-  },
-  "Home / CRUD / Subtitle": {
-    "defaultMessage": "Create-Read-Update-Delete मॉड्यूल का उदाहरण, जो बिल्ट-इन जेनरेटर से बनाया गया है।"
   },
   "Home / CRUD / Title": {
     "defaultMessage": "CRUD"
@@ -3473,53 +3410,17 @@
   "Home / CRUD link": {
     "defaultMessage": "CRUD"
   },
-  "Home / Development Commands / Database": {
-    "defaultMessage": "Database"
-  },
-  "Home / Development Commands / Generate": {
-    "defaultMessage": "कोड जेनरेट करें"
-  },
-  "Home / Development Commands / Plop Description": {
-    "defaultMessage": "components, CRUD मॉड्यूल, hooks, emails और अन्य जेनरेट करें (packages/webapp से रन करें)"
-  },
-  "Home / Development Commands / Testing": {
-    "defaultMessage": "टेस्टिंग और क्वालिटी"
-  },
-  "Home / Development Commands / Title": {
-    "defaultMessage": "Development Commands"
-  },
-  "Home / Documents / Subtitle": {
-    "defaultMessage": "फ़ाइल अपलोड और एसेट मैनेजमेंट का उदाहरण।"
-  },
   "Home / Documents / Title": {
     "defaultMessage": "Documents"
   },
   "Home / Features / Title": {
     "defaultMessage": "उपलब्ध फ़ीचर्स"
   },
-  "Home / Getting Started / Subtitle": {
-    "defaultMessage": "Optimium SaaS के साथ डेवलपमेंट शुरू करने के लिए ये स्टेप्स फ़ॉलो करें।"
-  },
-  "Home / Getting Started / Title": {
-    "defaultMessage": "शुरू करें"
-  },
-  "Home / Local Services / Title": {
-    "defaultMessage": "लोकल सर्विसेज़"
-  },
-  "Home / Open AI / Subtitle": {
-    "defaultMessage": "Open AI इंटीग्रेशन के उदाहरण के रूप में SaaS आइडियाज़ जेनरेटर।"
-  },
   "Home / Open AI / Title": {
     "defaultMessage": "Open AI इंटीग्रेशन"
   },
-  "Home / Payments / Subtitle": {
-    "defaultMessage": "सिंगल पेमेंट फ़ॉर्म का उदाहरण।"
-  },
   "Home / Payments / Title": {
     "defaultMessage": "Payments"
-  },
-  "Home / Subscriptions / Subtitle": {
-    "defaultMessage": "सब्सक्रिप्शन प्रबंधन का उदाहरण।"
   },
   "Home / Subscriptions / Title": {
     "defaultMessage": "Subscriptions"
@@ -3556,9 +3457,6 @@
   },
   "Home / privacy policy link": {
     "defaultMessage": "प्राइवेसी पॉलिसी"
-  },
-  "Home / subheading": {
-    "defaultMessage": "स्वागत है! आप अपना पर्सनल एप्लिकेशन डैशबोर्ड उदाहरण देख रहे हैं।"
   },
   "Home / subscriptions link": {
     "defaultMessage": "Subscriptions"
@@ -4648,9 +4546,6 @@
   },
   "My subscription / Year": {
     "defaultMessage": "साल"
-  },
-  "NonExistent / Key": {
-    "defaultMessage": "डिफ़ॉल्ट टेस्ट मैसेज"
   },
   "Not found / description": {
     "defaultMessage": "यह पेज खराब हो गया है या मौजूद नहीं है। जो डेटा आप ढूंढ रहे हैं वह ट्रांसमिशन के दौरान खो गया है।"
@@ -7289,9 +7184,6 @@
   "Roles / Deleting Button": {
     "defaultMessage": "हटा रहे हैं..."
   },
-  "Roles / Description": {
-    "defaultMessage": "Roles और उनके डिफ़ॉल्ट billing rates प्रबंधित करें"
-  },
   "Roles / Description Label": {
     "defaultMessage": "विवरण"
   },
@@ -8591,9 +8483,6 @@
   "Terms And Conditions / Title": {
     "defaultMessage": "नियम और शर्तें"
   },
-  "Test / Key": {
-    "defaultMessage": "नमस्ते"
-  },
   "Time / Days ago": {
     "defaultMessage": "{days} दिन पहले"
   },
@@ -8806,9 +8695,6 @@
   },
   "TypeForm / Update Success": {
     "defaultMessage": "टाइप सफलतापूर्वक अपडेट किया गया"
-  },
-  "Unknown / Key": {
-    "defaultMessage": "Fallback संदेश"
   },
   "Welcome Modal / cta button": {
     "defaultMessage": "शुरू करें"

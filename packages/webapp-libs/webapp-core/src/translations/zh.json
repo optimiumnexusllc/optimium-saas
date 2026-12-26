@@ -2510,12 +2510,6 @@
   "Dashboard / CRUD Items description": {
     "defaultMessage": "你所在组织的项目总数"
   },
-  "Dashboard / Data description": {
-    "defaultMessage": "已存储数据的明细"
-  },
-  "Dashboard / Data title": {
-    "defaultMessage": "数据分布"
-  },
   "Dashboard / Documents": {
     "defaultMessage": "文档"
   },
@@ -2543,20 +2537,11 @@
   "Dashboard / KPI / Scenario": {
     "defaultMessage": "情景：{threshold}%"
   },
-  "Dashboard / Manage CRUD": {
-    "defaultMessage": "管理 CRUD 项目"
-  },
   "Dashboard / Next Period": {
     "defaultMessage": "下一期间"
   },
   "Dashboard / No activity": {
     "defaultMessage": "过去 7 天无活动"
-  },
-  "Dashboard / No data": {
-    "defaultMessage": "暂无数据，开始创建项目吧！"
-  },
-  "Dashboard / No team data": {
-    "defaultMessage": "暂无团队数据"
   },
   "Dashboard / No tenant": {
     "defaultMessage": "请选择租户"
@@ -2569,12 +2554,6 @@
   },
   "Dashboard / Previous Period": {
     "defaultMessage": "上一期间"
-  },
-  "Dashboard / Quick Actions": {
-    "defaultMessage": "快速操作"
-  },
-  "Dashboard / Quick Actions description": {
-    "defaultMessage": "常用任务和资源"
   },
   "Dashboard / Refresh": {
     "defaultMessage": "刷新"
@@ -2596,9 +2575,6 @@
   },
   "Dashboard / Team Members": {
     "defaultMessage": "团队成员"
-  },
-  "Dashboard / Team Settings": {
-    "defaultMessage": "团队设置"
   },
   "Dashboard / Title": {
     "defaultMessage": "总览"
@@ -3425,47 +3401,8 @@
   "Health / Healthy": {
     "defaultMessage": "健康"
   },
-  "Home / Admin Panel / Credentials Location": {
-    "defaultMessage": "在 packages/backend/secrets.example.json 或 .env 文件中查找这些值"
-  },
-  "Home / Admin Panel / Credentials Title": {
-    "defaultMessage": "登录凭据"
-  },
-  "Home / Admin Panel / Description": {
-    "defaultMessage": "访问 Django 管理后台以管理数据并执行管理任务"
-  },
-  "Home / Admin Panel / Email Label": {
-    "defaultMessage": "邮箱"
-  },
-  "Home / Admin Panel / Password Label": {
-    "defaultMessage": "密码"
-  },
-  "Home / Admin Panel / Security Warning": {
-    "defaultMessage": "默认值：admin@example.com / AvPZpabgj9Z8。用于生产环境时，请在环境变量中设置自定义值。"
-  },
-  "Home / Admin Panel / Title": {
-    "defaultMessage": "管理面板"
-  },
-  "Home / Admin Panel / URL Label": {
-    "defaultMessage": "访问 URL"
-  },
-  "Home / Alert / Call to Action": {
-    "defaultMessage": "请记住，Optimium SaaS 只是你的起点——尽情打造属于你自己的产品！"
-  },
-  "Home / Alert / Description": {
-    "defaultMessage": "你在此看到的每个功能，都是展示 Optimium SaaS 灵活性和可用性的模块示例。请注意，这些模块仅为示例，欢迎根据你的应用需求对每个模块进行自定义、调整和修改。"
-  },
-  "Home / Alert / Title": {
-    "defaultMessage": "注意！"
-  },
-  "Home / CMD items / Subtitle": {
-    "defaultMessage": "Contentful 集成示例。"
-  },
   "Home / CMD items / Title": {
     "defaultMessage": "内容项"
-  },
-  "Home / CRUD / Subtitle": {
-    "defaultMessage": "由内置代码生成器生成的增删改查（CRUD）模块示例。"
   },
   "Home / CRUD / Title": {
     "defaultMessage": "CRUD"
@@ -3473,53 +3410,17 @@
   "Home / CRUD link": {
     "defaultMessage": "CRUD"
   },
-  "Home / Development Commands / Database": {
-    "defaultMessage": "数据库"
-  },
-  "Home / Development Commands / Generate": {
-    "defaultMessage": "生成代码"
-  },
-  "Home / Development Commands / Plop Description": {
-    "defaultMessage": "生成组件、CRUD 模块、hooks、邮件等（在 packages/webapp 中运行）"
-  },
-  "Home / Development Commands / Testing": {
-    "defaultMessage": "测试与质量"
-  },
-  "Home / Development Commands / Title": {
-    "defaultMessage": "开发命令"
-  },
-  "Home / Documents / Subtitle": {
-    "defaultMessage": "文件上传与资产管理示例。"
-  },
   "Home / Documents / Title": {
     "defaultMessage": "文档"
   },
   "Home / Features / Title": {
     "defaultMessage": "可用功能"
   },
-  "Home / Getting Started / Subtitle": {
-    "defaultMessage": "按照以下步骤开始使用 Optimium SaaS 进行开发。"
-  },
-  "Home / Getting Started / Title": {
-    "defaultMessage": "快速开始"
-  },
-  "Home / Local Services / Title": {
-    "defaultMessage": "本地服务"
-  },
-  "Home / Open AI / Subtitle": {
-    "defaultMessage": "以 SaaS 点子生成器作为 Open AI 集成示例。"
-  },
   "Home / Open AI / Title": {
     "defaultMessage": "Open AI 集成"
   },
-  "Home / Payments / Subtitle": {
-    "defaultMessage": "单次支付表单示例。"
-  },
   "Home / Payments / Title": {
     "defaultMessage": "付款"
-  },
-  "Home / Subscriptions / Subtitle": {
-    "defaultMessage": "订阅管理示例。"
   },
   "Home / Subscriptions / Title": {
     "defaultMessage": "订阅"
@@ -3556,9 +3457,6 @@
   },
   "Home / privacy policy link": {
     "defaultMessage": "隐私政策"
-  },
-  "Home / subheading": {
-    "defaultMessage": "欢迎！您正在查看个人应用仪表盘示例。"
   },
   "Home / subscriptions link": {
     "defaultMessage": "订阅"
@@ -4648,9 +4546,6 @@
   },
   "My subscription / Year": {
     "defaultMessage": "年"
-  },
-  "NonExistent / Key": {
-    "defaultMessage": "默认测试消息"
   },
   "Not found / description": {
     "defaultMessage": "此页面已损坏或不存在。您要查找的数据在传输过程中已丢失。"
@@ -7289,9 +7184,6 @@
   "Roles / Deleting Button": {
     "defaultMessage": "正在删除…"
   },
-  "Roles / Description": {
-    "defaultMessage": "管理角色及其默认计费费率"
-  },
   "Roles / Description Label": {
     "defaultMessage": "描述"
   },
@@ -8591,9 +8483,6 @@
   "Terms And Conditions / Title": {
     "defaultMessage": "条款和条件"
   },
-  "Test / Key": {
-    "defaultMessage": "Hello"
-  },
   "Time / Days ago": {
     "defaultMessage": "{days} 天前"
   },
@@ -8806,9 +8695,6 @@
   },
   "TypeForm / Update Success": {
     "defaultMessage": "类型更新成功"
-  },
-  "Unknown / Key": {
-    "defaultMessage": "备用消息"
   },
   "Welcome Modal / cta button": {
     "defaultMessage": "开始探索"

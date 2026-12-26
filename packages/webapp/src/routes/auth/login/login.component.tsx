@@ -18,7 +18,7 @@ import { SignupButtonsVariant } from '../../../shared/components/auth/socialLogi
 export const Login = () => {
   const generateLocalePath = useGenerateLocalePath();
 
-  const showSocialLogin = ENV.ENABLE_SOCIAL_LOGIN;
+  const showSocialLogin = ENV.ENABLE_GOOGLE_LOGIN || ENV.ENABLE_FACEBOOK_LOGIN;
   const showPasskeyLogin = ENV.ENABLE_PASSKEYS;
   const showPasswordLogin = ENV.ENABLE_PASSWORD_LOGIN;
   const showSSO = ENV.ENABLE_SSO;

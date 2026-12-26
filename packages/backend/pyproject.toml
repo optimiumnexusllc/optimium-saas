@@ -88,7 +88,7 @@ dependencies = [
     "django-extensions~=3.2",
     "django-hashid-field~=3.3",
     "django-hosts~=7.0",
-    "django-redis~=5.4",
+    "django-redis~=7.0",
     "drf-access-policy~=1.1",
     "dj-stripe==2.8.1",
     "psycopg2-binary~=2.9.9",
@@ -126,7 +126,7 @@ dependencies = [
     # WebAuthn/Passkey support
     "cbor2>=5.4.0",
     # SAML XML signature verification (proper C14N canonicalization)
-    "signxml>=4.3.1",
+    "signxml>=5.6,<6",
     # Multi-platform deployment support
     "django-sendgrid-v5>=1.2.3",
     "dj-database-url>=2.1.0",

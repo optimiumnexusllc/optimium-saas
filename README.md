@@ -5,8 +5,53 @@
   </picture>
 </p>
 
-La souche à partir de laquelle Optimium Nexus LLC construit ses SaaS : comptes, organisations, facturation, API et
-déploiement sont déjà en place. Il reste à écrire ce qui fait votre produit.
+<p align="center">
+  <b>La souche pour construire des SaaS multi-organisations sécurisés, sur votre propre serveur.</b>
+</p>
+
+<p align="center">
+  <a href="https://github.com/optimiumnexusllc/optimium-saas/actions/workflows/ci.yml"><img src="https://github.com/optimiumnexusllc/optimium-saas/actions/workflows/ci.yml/badge.svg?branch=main" alt="CI"></a>
+  <a href="https://github.com/optimiumnexusllc/optimium-saas/actions/workflows/production-stack.yml"><img src="https://github.com/optimiumnexusllc/optimium-saas/actions/workflows/production-stack.yml/badge.svg?branch=main" alt="Mise en production"></a>
+  <a href="https://github.com/optimiumnexusllc/optimium-saas/actions/workflows/security.yml"><img src="https://github.com/optimiumnexusllc/optimium-saas/actions/workflows/security.yml/badge.svg?branch=main" alt="Sécurité"></a>
+</p>
+
+<p align="center">
+  <a href="#créer-un-nouveau-saas">Créer un SaaS</a> ·
+  <a href="#développer-sur-votre-machine">Développer</a> ·
+  <a href="#mettre-en-ligne-sur-un-vps">Mettre en ligne</a> ·
+  <a href="packages/internal/docs/docs">Documentation</a> ·
+  <a href="CHANGELOG.md">Nouveautés</a>
+</p>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset=".github/images/screenshots/dashboard-dark.webp">
+  <img src=".github/images/screenshots/dashboard.webp" alt="Tableau de bord d’une organisation fictive : premiers pas, chiffres clés, activité et rôles de l’équipe">
+</picture>
+
+Comptes, organisations, facturation, API et déploiement sont déjà en place. Il reste à écrire ce qui fait votre produit.
+
+## En images
+
+<table>
+<tr>
+<td width="50%" valign="top"><img src=".github/images/screenshots/members.webp" alt="Membres"><br><b>Membres</b><br>Invitations par e-mail, rôles et suivi des acceptations.</td>
+<td width="50%" valign="top"><img src=".github/images/screenshots/roles.webp" alt="Rôles sur mesure"><br><b>Rôles sur mesure</b><br>Rôles système et personnalisés, avec 27 autorisations.</td>
+</tr>
+<tr>
+<td width="50%" valign="top"><img src=".github/images/screenshots/security.webp" alt="SSO d’entreprise"><br><b>SSO d’entreprise</b><br>SAML et OIDC, avec preuve de propriété du domaine par DNS.</td>
+<td width="50%" valign="top"><img src=".github/images/screenshots/developers.webp" alt="API et webhooks"><br><b>API et webhooks</b><br>Clés à portée limitée, webhooks signés et relancés.</td>
+</tr>
+<tr>
+<td width="50%" valign="top"><img src=".github/images/screenshots/activity.webp" alt="Journal d’activité"><br><b>Journal d’activité</b><br>Qui a changé quoi, et quand. Filtrable et exportable.</td>
+<td width="50%" valign="top"><img src=".github/images/screenshots/backups.webp" alt="Sauvegardes"><br><b>Sauvegardes</b><br>Chiffrées, avec une clé par organisation, et restaurables.</td>
+</tr>
+<tr>
+<td width="50%" valign="top"><img src=".github/images/screenshots/profile.webp" alt="Profil"><br><b>Profil</b><br>Photo, langue, mot de passe, double authentification, passkeys.</td>
+<td width="50%" valign="top"><img src=".github/images/screenshots/login.webp" alt="Connexion"><br><b>Connexion</b><br>Seules les méthodes que vous configurez s’affichent.</td>
+</tr>
+</table>
+
+<sub>L’entreprise et les personnes affichées sont fictives.</sub>
 
 ## Créer un nouveau SaaS
 
@@ -28,6 +73,7 @@ déploiement sont déjà en place. Il reste à écrire ce qui fait votre produit
 
 3. Relisez les changements avec `git diff`, puis `git commit` et `git push -u origin main`.
 4. Remplacez le module d'exemple `packages/backend/apps/demo` par votre première fonctionnalité.
+5. [Refaites les captures](#refaire-les-captures) de ce README avec votre logo.
 
 Gardez `LICENSE` et `NOTICE.md` : la licence MIT du code d'origine l'exige.
 
@@ -42,6 +88,26 @@ Gardez `LICENSE` et `NOTICE.md` : la licence MIT du code d'origine l'exige.
 | Facturation  | Abonnements et paiements Stripe                                                                                           |
 | Interface    | React, thème clair et sombre, en français et en anglais ; polonais, allemand, espagnol, chinois, hindi et arabe en partie |
 | Exploitation | Déploiement VPS, sauvegardes, copie chiffrée hors site ; AWS et Render aussi possibles                                    |
+
+## Architecture
+
+```mermaid
+flowchart LR
+  navigateur([Navigateur]) --> caddy
+  clients([Outils de vos clients]) -->|clé d'API| caddy
+  subgraph vps [Votre VPS]
+    caddy[Caddy<br>HTTPS] --> web[Interface<br>React]
+    caddy --> api[API<br>Django]
+    api --> pg[(PostgreSQL<br>isolation par organisation)]
+    api --> file[(Valkey)]
+    file --> taches[Tâches de fond<br>Celery]
+    taches --> pg
+  end
+  taches -->|webhooks signés| externes([Serveurs de vos clients])
+  taches -->|copie chiffrée| stockage[(Stockage externe)]
+```
+
+Seul Caddy est ouvert sur Internet.
 
 ## Développer sur votre machine
 
@@ -68,6 +134,15 @@ nano .env.prod              # remplissez les lignes EMAIL_*
 
 Le [guide VPS](packages/internal/docs/docs/deployment/vps.mdx) couvre le DNS, les sauvegardes et la restauration.
 
+### Avant d'accueillir de vrais clients
+
+- [ ] Testez une restauration avec `./scripts/vps/restore.sh`, et activez la copie hors site.
+- [ ] Activez la double authentification sur chaque compte administrateur.
+- [ ] Publiez vos conditions générales et votre politique de confidentialité. Ces pages lisent leur texte dans
+      [Contentful](packages/internal/docs/docs/working-with-optimium-saas/contentful/sync-data.mdx).
+- [ ] Décrivez vos offres dans `useSubscriptionPlanDetails.hook.ts`, et essayez un paiement avec les clés de test Stripe.
+- [ ] Faites réaliser un audit de sécurité externe.
+
 ## Où trouver quoi
 
 | Dossier                                   | Contenu                                                      |
@@ -77,6 +152,19 @@ Le [guide VPS](packages/internal/docs/docs/deployment/vps.mdx) couvre le DNS, le
 | `packages/infra`, `packages/workers`      | Déploiement AWS                                              |
 | `packages/internal/docs/docs`             | Documentation, en anglais                                    |
 | `scripts/vps`, `scripts/brand`            | Mise en ligne, changement d'identité                         |
+
+## Refaire les captures
+
+`seed_demo` crée une organisation fictive. La commande est refusée en production.
+
+```bash
+pnpm saas backend shell
+./manage.py seed_demo --password "un-mot-de-passe"
+exit
+
+uvx playwright@1.63.0 install chromium
+DEMO_PASSWORD="un-mot-de-passe" uv run scripts/screenshots/capture.py
+```
 
 ## Règle à respecter pour vos données
 

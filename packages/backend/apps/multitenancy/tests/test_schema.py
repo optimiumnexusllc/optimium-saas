@@ -1279,3 +1279,31 @@ class TestTenantQuery:
             tenant_membership_factory(tenant=tenant, role=TenantUserRole.MEMBER, user=tenant_user)
         executed = graphene_client.query(query, variable_values={"id": to_global_id("TenantType", tenant.pk)})
         assert executed["errors"][0]["message"] == "permission_denied"
+
+
+class TestAllOrganizationRolesQuery:
+    QUERY = """
+        query($tenantId: ID!) {
+          allOrganizationRoles(tenantId: $tenantId) { edges { node { name systemRoleType } } }
+        }
+    """
+
+    def test_custom_role_does_not_break_the_list(
+        self, graphene_client, user, tenant_factory, tenant_membership_factory
+    ):
+        tenant = tenant_factory()
+        tenant_membership_factory(tenant=tenant, user=user, role=TenantUserRole.OWNER, is_accepted=True)
+        create_system_roles_for_tenant(tenant)
+        OrganizationRole.objects.create(tenant=tenant, name="Support")
+        graphene_client.force_authenticate(user)
+
+        executed = graphene_client.query(
+            self.QUERY, variable_values={"tenantId": to_global_id("TenantType", tenant.id)}
+        )
+
+        assert "errors" not in executed
+        roles = {
+            edge["node"]["name"]: edge["node"]["systemRoleType"]
+            for edge in executed["data"]["allOrganizationRoles"]["edges"]
+        }
+        assert roles == {"Owner": "OWNER", "Administrator": "ADMIN", "Member": "MEMBER", "Support": None}

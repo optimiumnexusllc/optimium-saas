@@ -5,7 +5,7 @@
   "scripts": {
     "plop": "plop",
     "generate": "plop",
-    "extract-intl": "formatjs extract 'src/**/!(*.d).(js|jsx|ts|tsx)' '../webapp-libs/*/src/**/!(*.d).(js|jsx|ts|tsx)' --id-interpolation-pattern '[sha512:contenthash:base64:6]' --out-file ../webapp-libs/webapp-core/src/translations/en.json --ignore src/tests/mocks/** --ignore ../webapp-libs/*src/tests/mocks/**",
+    "extract-intl": "node scripts/generateMasterTranslations.js",
     "extract-intl:master": "node scripts/generateMasterTranslations.js",
     "translations:sync": "node scripts/syncTranslations.js",
     "translations:export": "node scripts/exportTranslations.js",

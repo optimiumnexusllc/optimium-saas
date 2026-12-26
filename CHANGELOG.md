@@ -1,5 +1,28 @@
 # Changelog
 
+## 1.1.0
+
+### Fixed
+
+- Creating a custom role emptied the whole Roles page.
+- More than 100 texts, including the whole Backups screen, could not be translated: the extraction ignored them.
+- The activity log showed internal names such as `tenant_membership`.
+- The Google and Facebook buttons appeared on a VPS without their keys, and led to an error.
+- The plans were described with placeholder text.
+- The development server accepted requests for a personal tunnel address left by the original project.
+
+### Changed
+
+- The dashboard is made for the users of your product: first steps, activity and team. It showed developer commands and
+  the default administrator password.
+- Charts, badges and confetti follow the colour of your brand.
+- French translation of every text of the interface. The names of the permissions stay in English.
+- Dependencies updated, including the SAML signature library.
+
+### Added
+
+- `seed_demo` creates a fictional organization, and `scripts/screenshots/capture.py` takes the screenshots of the README.
+
 ## 1.0.0
 
 First version of Optimium SaaS. See `NOTICE.md` for its origin.

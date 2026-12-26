@@ -85,25 +85,25 @@ export const Admin = () => {
           <div
             className="pointer-events-none absolute inset-0 opacity-[0.03]"
             style={{
-              background: `linear-gradient(135deg, ${chartColors.brandYellow} 0%, ${chartColors.brandGreen} 100%)`,
+              background: `linear-gradient(135deg, ${chartColors.primary} 0%, ${chartColors.primaryStrong} 100%)`,
             }}
           />
           {/* Decorative blobs with brand colors */}
           <div
             className="pointer-events-none absolute -right-20 -top-20 h-64 w-64 rounded-full blur-3xl"
-            style={{ backgroundColor: chartColors.brandGreen, opacity: 0.1 }}
+            style={{ backgroundColor: chartColors.primary, opacity: 0.1 }}
           />
           <div
             className="pointer-events-none absolute -bottom-20 -left-20 h-64 w-64 rounded-full blur-3xl"
-            style={{ backgroundColor: chartColors.brandYellow, opacity: 0.1 }}
+            style={{ backgroundColor: chartColors.primary, opacity: 0.1 }}
           />
 
           <div className="relative space-y-6">
             <div className="flex items-center gap-4">
               <div
-                className="flex h-14 w-14 items-center justify-center rounded-xl text-black"
+                className="flex h-14 w-14 items-center justify-center rounded-xl text-primary-foreground"
                 style={{
-                  background: `linear-gradient(135deg, ${chartColors.brandYellow} 0%, ${chartColors.brandGreen} 100%)`,
+                  background: `linear-gradient(135deg, ${chartColors.primary} 0%, ${chartColors.primaryStrong} 100%)`,
                 }}
               >
                 <ShieldCheck className="h-7 w-7" />
@@ -128,8 +128,8 @@ export const Admin = () => {
 
             <div className="flex flex-wrap items-center gap-4">
               <div
-                className="flex items-center gap-2 rounded-full px-4 py-2 text-sm font-medium text-black"
-                style={{ backgroundColor: chartColors.brandGreen }}
+                className="flex items-center gap-2 rounded-full px-4 py-2 text-sm font-medium text-primary-foreground"
+                style={{ backgroundColor: chartColors.primary }}
               >
                 <CheckCircle2 className="h-4 w-4" />
                 <FormattedMessage defaultMessage="Access Verified" id="Admin / Access Verified" />

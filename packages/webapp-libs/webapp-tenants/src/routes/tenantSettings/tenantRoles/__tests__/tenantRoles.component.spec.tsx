@@ -120,7 +120,7 @@ describe('TenantRoles: Component', () => {
     renderComponent([permissionsMock, rolesMock]);
 
     expect(await screen.findByText(/^Roles$/i)).toBeInTheDocument();
-    expect(await screen.findByText(/manage roles and their default billing rates/i)).toBeInTheDocument();
+    expect(await screen.findByText(/choose what each member can see and do/i)).toBeInTheDocument();
   });
 
   it('should render Create Role button when user has manage permission', async () => {

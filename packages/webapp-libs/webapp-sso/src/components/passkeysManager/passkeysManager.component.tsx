@@ -115,7 +115,7 @@ export function PasskeysManager() {
       toast({
         description: intl.formatMessage({
           defaultMessage: 'Passkey removed',
-          id: 'Passkeys / Delete success',
+          id: 'Passkeys Manager / Delete success',
         }),
         variant: 'success',
       });
@@ -174,7 +174,7 @@ export function PasskeysManager() {
           <p className="text-muted-foreground">
             <FormattedMessage
               defaultMessage="Use passkeys for fast, secure, passwordless sign-in"
-              id="Passkeys / Description"
+              id="Passkeys Manager / Description"
             />
           </p>
         </div>

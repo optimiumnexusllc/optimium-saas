@@ -264,14 +264,14 @@ export const AddTwoFactorAuth = ({ closeModal }: AddTwoFactorAuthProps) => {
                   value: true,
                   message: intl.formatMessage({
                     defaultMessage: 'The authentication code is required',
-                    id: 'Auth / Validate OTP / Auth code required',
+                    id: 'Auth / Add OTP / Auth code required',
                   }),
                 },
                 minLength: {
                   value: 6,
                   message: intl.formatMessage({
                     defaultMessage: 'The authentication code must be 6 characters long.',
-                    id: 'Auth / Validate OTP / Password too short',
+                    id: 'Auth / Add OTP / Code length',
                   }),
                 },
               })}

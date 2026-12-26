@@ -38,72 +38,17 @@ export {
   YAxis,
 };
 
-// Chart color palette based on brand gradient: #FFFE25 → #42F272
+// Shades of the brand colour: they follow the theme, and scripts/brand/apply.py when it changes the colour
 export const chartColors = {
   primary: 'hsl(var(--primary))',
+  primaryStrong: 'hsl(var(--primary) / 0.7)',
+  primaryMedium: 'hsl(var(--primary) / 0.45)',
+  primaryLight: 'hsl(var(--primary) / 0.25)',
   secondary: 'hsl(var(--secondary))',
   accent: 'hsl(var(--accent))',
   muted: 'hsl(var(--muted))',
   destructive: 'hsl(var(--destructive))',
-  // Brand gradient colors (from yellow #FFFE25 to green #42F272)
-  brandYellow: '#FFFE25',
-  brandYellowGreen: '#A0FA4B',
-  brandLimeGreen: '#71F85D',
-  brandGreen: '#42F272',
-  // Extended palette derived from brand
-  lime: '#84F052',
-  chartreuse: '#B8FC38',
-  spring: '#5CF566',
-  mint: '#4DE87A',
-  // Chart-specific colors using brand palette
-  chart1: '#42F272', // Brand green (primary)
-  chart2: '#FFFE25', // Brand yellow
-  chart3: '#71F85D', // Brand lime green
-  chart4: '#A0FA4B', // Brand yellow-green
-  chart5: '#5CF566', // Spring green
 };
-
-// Gradient definitions for charts using brand colors
-export const ChartGradients = () => (
-  <defs>
-    {/* Brand gradient: Yellow to Green (horizontal) - for strokes and bars */}
-    <linearGradient id="gradientBrand" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0%" stopColor={chartColors.brandYellow} stopOpacity={1} />
-      <stop offset="100%" stopColor={chartColors.brandGreen} stopOpacity={1} />
-    </linearGradient>
-    {/* Brand gradient reversed: Green to Yellow (horizontal) */}
-    <linearGradient id="gradientBrandReverse" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0%" stopColor={chartColors.brandGreen} stopOpacity={1} />
-      <stop offset="100%" stopColor={chartColors.brandYellow} stopOpacity={1} />
-    </linearGradient>
-    {/* Brand bar gradient (for horizontal bars - left to right) */}
-    <linearGradient id="gradientBar" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0%" stopColor={chartColors.brandYellow} stopOpacity={0.9} />
-      <stop offset="100%" stopColor={chartColors.brandGreen} stopOpacity={1} />
-    </linearGradient>
-    {/* Primary area gradient (green fade down) */}
-    <linearGradient id="gradientPrimary" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stopColor={chartColors.brandGreen} stopOpacity={0.4} />
-      <stop offset="100%" stopColor={chartColors.brandGreen} stopOpacity={0.05} />
-    </linearGradient>
-    {/* Secondary area gradient (yellow fade down) */}
-    <linearGradient id="gradientSecondary" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stopColor={chartColors.brandYellow} stopOpacity={0.4} />
-      <stop offset="100%" stopColor={chartColors.brandYellow} stopOpacity={0.05} />
-    </linearGradient>
-    {/* Mixed brand gradient (vertical yellow to green fade) */}
-    <linearGradient id="gradientMixed" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stopColor={chartColors.brandYellow} stopOpacity={0.6} />
-      <stop offset="50%" stopColor={chartColors.brandLimeGreen} stopOpacity={0.3} />
-      <stop offset="100%" stopColor={chartColors.brandGreen} stopOpacity={0.1} />
-    </linearGradient>
-    {/* Pie/donut gradient */}
-    <linearGradient id="gradientPie" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stopColor={chartColors.brandYellow} stopOpacity={1} />
-      <stop offset="100%" stopColor={chartColors.brandGreen} stopOpacity={1} />
-    </linearGradient>
-  </defs>
-);
 
 // Custom tooltip content component with shadcn styling
 type ChartTooltipPayloadItem = {
@@ -224,32 +169,20 @@ type StatCardProps = {
     isPositive: boolean;
   };
   className?: string;
-  accentColor?: string;
 };
 
-export const StatCard = ({ title, value, description, icon, trend, className, accentColor }: StatCardProps) => (
+export const StatCard = ({ title, value, description, icon, trend, className }: StatCardProps) => (
   <div
     className={cn(
-      'group relative overflow-hidden rounded-xl border bg-card p-6 shadow-sm transition-all duration-300 hover:shadow-lg',
+      'group relative overflow-hidden rounded-xl border bg-card p-6 shadow-sm',
       className
     )}
   >
-    {/* Subtle gradient accent in background */}
-    <div
-      className="absolute -right-8 -top-8 h-24 w-24 rounded-full opacity-15 blur-2xl transition-opacity group-hover:opacity-25"
-      style={{ backgroundColor: accentColor || chartColors.brandGreen }}
-    />
-
     <div className="relative">
       <div className="flex items-center justify-between">
         <p className="text-sm font-medium text-muted-foreground">{title}</p>
         {icon && (
-          <div
-            className="flex h-9 w-9 items-center justify-center rounded-lg text-black dark:text-black"
-            style={{ backgroundColor: accentColor || chartColors.brandGreen }}
-          >
-            {icon}
-          </div>
+          <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-primary/10 text-primary">{icon}</div>
         )}
       </div>
       <div className="mt-3 flex items-baseline gap-2">

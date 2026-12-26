@@ -340,7 +340,7 @@ export const CommandPalette = ({ trigger, triggerClassName }: CommandPaletteProp
     <Button
       variant="outline"
       className={cn(
-        'relative h-9 w-9 p-0 xl:h-10 xl:w-60 xl:justify-start xl:px-3 xl:py-2',
+        'relative h-9 w-9 p-0 xl:h-10 xl:w-auto xl:justify-start xl:pl-3 xl:pr-14 xl:py-2',
         'hover:bg-primary/5 hover:border-primary/30 transition-all duration-200',
         triggerClassName
       )}

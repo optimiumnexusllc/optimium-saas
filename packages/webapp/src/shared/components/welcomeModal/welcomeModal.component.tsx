@@ -11,7 +11,24 @@ import { ArrowRight, CheckCircle2, Mail, Rocket, User } from 'lucide-react';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { FormattedMessage } from 'react-intl';
 
-const CONFETTI_COLORS = ['#FFFE25', '#42F272', '#71F85D', '#A0FA4B', '#D4F81D'];
+// The canvas needs plain colours: read the brand colour of the current theme
+const getConfettiColors = () => {
+  const [hue = '186', saturation = '74%'] = getComputedStyle(document.documentElement).getPropertyValue('--primary').trim().split(' ');
+  return [30, 45, 60, 75].map((lightness) => hslToHex(parseFloat(hue), parseFloat(saturation), lightness));
+};
+
+const hslToHex = (hue: number, saturation: number, lightness: number) => {
+  const amplitude = (saturation / 100) * Math.min(lightness / 100, 1 - lightness / 100);
+  const channel = (offset: number) => {
+    const position = (offset + hue / 30) % 12;
+    const value = lightness / 100 - amplitude * Math.max(-1, Math.min(position - 3, 9 - position, 1));
+    return Math.round(255 * value)
+      .toString(16)
+      .padStart(2, '0');
+  };
+  return `#${channel(0)}${channel(8)}${channel(4)}`;
+};
+
 const STORAGE_KEY = 'show_welcome_modal';
 
 export const WelcomeModal = () => {
@@ -34,13 +51,14 @@ export const WelcomeModal = () => {
 
     // Small delay to let the modal animate in
     const timeout = setTimeout(() => {
+      const colors = getConfettiColors();
       const leftBurst = () => {
         confetti({
           particleCount: 60,
           angle: 60,
           spread: 55,
           origin: { x: 0, y: 0.6 },
-          colors: CONFETTI_COLORS,
+          colors,
           startVelocity: 40,
           gravity: 0.9,
           drift: 1,
@@ -55,7 +73,7 @@ export const WelcomeModal = () => {
           angle: 120,
           spread: 55,
           origin: { x: 1, y: 0.6 },
-          colors: CONFETTI_COLORS,
+          colors,
           startVelocity: 40,
           gravity: 0.9,
           drift: -1,
@@ -69,7 +87,7 @@ export const WelcomeModal = () => {
           particleCount: 80,
           spread: 100,
           origin: { x: 0.5, y: 0.35 },
-          colors: CONFETTI_COLORS,
+          colors,
           startVelocity: 35,
           gravity: 1,
           ticks: 200,
@@ -107,10 +125,9 @@ export const WelcomeModal = () => {
           {/* Success icon */}
           <div className="flex justify-center mb-4">
             <div
-              className="flex h-16 w-16 items-center justify-center rounded-full shadow-md"
-              style={{ background: 'linear-gradient(135deg, #FFFE25, #42F272)' }}
+              className="flex h-16 w-16 items-center justify-center rounded-full bg-primary text-primary-foreground shadow-md"
             >
-              <CheckCircle2 className="h-8 w-8 text-gray-900" strokeWidth={2.5} />
+              <CheckCircle2 className="h-8 w-8" strokeWidth={2.5} />
             </div>
           </div>
 
@@ -136,10 +153,9 @@ export const WelcomeModal = () => {
           <div className="rounded-lg border bg-card p-4">
             <div className="flex gap-3">
               <div
-                className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg shadow-sm"
-                style={{ background: 'linear-gradient(135deg, #FFFE25, #42F272)' }}
+                className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-primary/10 text-primary"
               >
-                <Mail className="h-5 w-5 text-gray-900" />
+                <Mail className="h-5 w-5" />
               </div>
               <div className="space-y-0.5">
                 <h3 className="font-semibold text-sm text-foreground">

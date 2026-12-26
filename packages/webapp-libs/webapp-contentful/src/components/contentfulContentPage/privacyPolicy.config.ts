@@ -45,8 +45,8 @@ export const privacyPolicyConfig: ContentfulContentPageConfig = {
     id: 'Privacy Policy / Setup step 3',
   },
   setupStep4: { defaultMessage: 'Restart the development server', id: 'Privacy Policy / Setup step 4' },
-  retryButton: { defaultMessage: 'Retry', id: 'Privacy Policy / Retry button' },
-  viewFullDocs: { defaultMessage: 'View Full Documentation', id: 'Privacy Policy / Docs link' },
+  retryButton: { defaultMessage: 'Retry', id: 'Privacy Policy / Short retry button' },
+  viewFullDocs: { defaultMessage: 'View Full Documentation', id: 'Privacy Policy / Full docs link' },
   tryAgainButton: { defaultMessage: 'Try again', id: 'Privacy Policy / Retry button' },
   contentfulDocs: {
     defaultMessage: 'Contentful Documentation',

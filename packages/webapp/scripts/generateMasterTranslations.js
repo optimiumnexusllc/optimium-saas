@@ -15,9 +15,12 @@
  *   packages/webapp-libs/webapp-core/src/translations/master.json
  */
 
-const { execSync } = require('child_process');
+const { execFileSync } = require('child_process');
 const fs = require('fs');
 const path = require('path');
+
+const LIBS_PATH = path.join(__dirname, '../../webapp-libs');
+const IGNORED = /\.d\.ts$|\.(spec|stories)\.tsx?$|\/(__generated|__tests__|tests)\//;
 
 const OUTPUT_PATH = path.join(
   __dirname,
@@ -34,38 +37,18 @@ function generateMasterTranslations() {
   console.log('');
 
   try {
-    // Run formatjs extract with extended format to get descriptions
-    // Using explicit file patterns to ensure all webapp-libs are included
-    // Glob patterns must NOT have extra quotes when shell expansion is used
-    const sourcePatterns = [
-      'src/**/*.tsx',
-      '../webapp-libs/webapp-ai-assistant/src/**/*.tsx',
-      '../webapp-libs/webapp-core/src/**/*.tsx',
-      '../webapp-libs/webapp-api-client/src/**/*.tsx',
-      '../webapp-libs/webapp-contentful/src/**/*.tsx',
-      '../webapp-libs/webapp-crud-demo/src/**/*.tsx',
-      '../webapp-libs/webapp-documents/src/**/*.tsx',
-      '../webapp-libs/webapp-emails/src/**/*.tsx',
-      '../webapp-libs/webapp-finances/src/**/*.tsx',
-      '../webapp-libs/webapp-generative-ai/src/**/*.tsx',
-      '../webapp-libs/webapp-notifications/src/**/*.tsx',
-      '../webapp-libs/webapp-sso/src/**/*.tsx',
-      '../webapp-libs/webapp-tenants/src/**/*.tsx',
-    ];
+    // Every library is included: a hand-written list silently forgets the new ones
+    const root = path.join(__dirname, '..');
+    const sources = ['src', ...fs.readdirSync(LIBS_PATH).map((name) => `../webapp-libs/${name}/src`)]
+      .filter((source) => fs.existsSync(path.join(root, source)))
+      .flatMap((source) =>
+        fs.readdirSync(path.join(root, source), { recursive: true }).map((file) => path.join(source, file))
+      )
+      .filter((file) => /\.tsx?$/.test(file) && !IGNORED.test(file));
 
-    const command = [
-      'npx formatjs extract',
-      ...sourcePatterns.map(p => `'${p}'`),
-      "--id-interpolation-pattern '[sha512:contenthash:base64:6]'",
-      `--out-file '${OUTPUT_PATH}'`,
-      "--ignore '**/*.spec.tsx'",
-      "--ignore '**/tests/mocks/**'",
-    ].join(' ');
-
-    execSync(command, {
-      cwd: path.join(__dirname, '..'),
+    execFileSync('npx', ['formatjs', 'extract', ...sources, '--out-file', OUTPUT_PATH, '--throws'], {
+      cwd: root,
       stdio: 'inherit',
-      shell: '/bin/bash',  // Ensure proper shell with glob expansion
     });
 
     // Check if the file was created
@@ -77,6 +60,7 @@ function generateMasterTranslations() {
     const content = fs.readFileSync(OUTPUT_PATH, 'utf8');
     const translations = JSON.parse(content);
     const keyCount = Object.keys(translations).length;
+    if (!keyCount) throw new Error('No text was found');
 
     console.log('');
     console.log('✅ Master translations generated successfully!');
@@ -92,7 +76,7 @@ function generateMasterTranslations() {
     return true;
 
   } catch (error) {
-    console.error('❌ Failed to generate master translations:', error.message);
+    console.error('❌ Failed to generate master translations (see above).');
     process.exit(1);
   }
 }

@@ -6,6 +6,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@opti
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '@optimium/webapp-core/components/ui/collapsible';
 import { Separator } from '@optimium/webapp-core/components/ui/separator';
 import { cn } from '@optimium/webapp-core/lib/utils';
+import { useTenantRoles } from '@optimium/webapp-tenants/hooks';
 import { useCurrentTenant } from '@optimium/webapp-tenants/providers';
 import { currentUserOrganizationRolesQuery } from '@optimium/webapp-tenants/routes/tenantSettings/tenantRoles/tenantRoles.graphql';
 import {
@@ -59,6 +60,7 @@ const CATEGORY_LABELS: Record<string, string> = {
 export const Profile = () => {
   const intl = useIntl();
   const { currentUser } = useAuth();
+  const { getOrganizationRole } = useTenantRoles();
   const { data: currentTenant } = useCurrentTenant();
   const [permissionsOpen, setPermissionsOpen] = useState(false);
 
@@ -190,7 +192,7 @@ export const Profile = () => {
                             )}
                           >
                             {role?.isOwnerRole && <Crown className="h-3 w-3 mr-1.5" />}
-                            {role?.name}
+                            {role && getOrganizationRole(role).name}
                           </Badge>
                         );
                       })

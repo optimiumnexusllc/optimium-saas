@@ -16,6 +16,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { FormattedMessage, useIntl } from 'react-intl';
 
 import { useCurrentTenant } from '../../providers';
+import { useTenantRoles } from '../../hooks';
 import { allOrganizationRolesQuery } from '../../routes/tenantSettings/tenantRoles/tenantRoles.graphql';
 import { UseTenantInvitationFormHookProps, useTenantInvitationForm } from './tenantInvitationForm.hook';
 
@@ -55,6 +56,7 @@ const RoleColorBadge = ({ color }: { color: string }) => {
 
 export const TenantInvitationForm = ({ initialData, onSubmit, error, loading }: TenantInvitationFormProps) => {
   const intl = useIntl();
+  const { getOrganizationRole } = useTenantRoles();
   const { data: currentTenant } = useCurrentTenant();
   const tenantId = currentTenant?.id ?? '';
   const [rolesDropdownOpen, setRolesDropdownOpen] = useState(false);
@@ -267,9 +269,11 @@ export const TenantInvitationForm = ({ initialData, onSubmit, error, loading }: 
                                       {isSelected && <Check className="h-3 w-3" />}
                                     </div>
                                     <RoleColorBadge color={role.color || 'BLUE'} />
-                                    <span className="text-sm">{role.name}</span>
+                                    <span className="text-sm">{getOrganizationRole(role).name}</span>
                                     {role.isSystemRole && (
-                                      <span className="text-xs text-muted-foreground">(System)</span>
+                                      <span className="text-xs text-muted-foreground">
+                                        <FormattedMessage defaultMessage="System" id="Membership Entry / System Badge" />
+                                      </span>
                                     )}
                                   </button>
                                 );

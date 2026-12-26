@@ -159,8 +159,11 @@ export const Sidebar = (props: HTMLAttributes<HTMLDivElement>) => {
 
   const isActive = (path: string) => {
     if (path === RoutesConfig.home) {
-      return pathname === generateTenantPath(RoutesConfig.home);
+      const trim = (value: string) => value.replace(/\/+$/, '');
+      return trim(pathname) === trim(generateTenantPath(RoutesConfig.home));
     }
+    // Every tab of the organization settings belongs to the same menu item
+    if (path === RoutesConfig.tenant.settings.members) return pathname.includes(path.replace(/[^/]+$/, ''));
     return pathname.includes(path);
   };
 

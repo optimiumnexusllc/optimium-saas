@@ -16,6 +16,8 @@ interface ImportMetaEnv {
   readonly VITE_ENABLE_SSO: string;
   readonly VITE_ENABLE_PASSKEYS: string;
   readonly VITE_ENABLE_SOCIAL_LOGIN: string;
+  readonly VITE_ENABLE_GOOGLE_LOGIN?: string;
+  readonly VITE_ENABLE_FACEBOOK_LOGIN?: string;
   readonly VITE_ENABLE_PASSWORD_LOGIN: string;
 }
 

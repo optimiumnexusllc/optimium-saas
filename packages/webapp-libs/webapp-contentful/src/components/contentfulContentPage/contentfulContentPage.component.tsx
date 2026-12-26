@@ -17,7 +17,7 @@ import type { ContentfulContentPageConfig } from './contentfulContentPage.types'
 
 const ENV_FILE_PATH = 'packages/webapp/.env';
 const DOCS_URL =
-  'https://github.com/optimiumnexusllc/optimium-saas/blob/main/packages/internal/docs/docs/working-with-optimium-saas/contentful/configure-contentful-integration.mdx';
+  'https://github.com/optimiumnexusllc/optimium-saas/blob/main/packages/internal/docs/docs/working-with-optimium-saas/contentful/sync-data.mdx';
 
 const LoadingSkeleton = () => (
   <PageLayout>

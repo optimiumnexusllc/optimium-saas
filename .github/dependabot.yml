@@ -18,3 +18,7 @@ updates:
   - package-ecosystem: docker
     directories: [/packages/backend, /packages/webapp]
     schedule: { interval: monthly }
+    # A new Python or Node version is a migration: change it by hand, together with CI and the documentation
+    ignore:
+      - { dependency-name: python, update-types: [version-update:semver-major, version-update:semver-minor] }
+      - { dependency-name: node, update-types: [version-update:semver-major] }

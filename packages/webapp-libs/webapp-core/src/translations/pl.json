@@ -2510,12 +2510,6 @@
   "Dashboard / CRUD Items description": {
     "defaultMessage": "Łączna liczba elementów w Twojej organizacji"
   },
-  "Dashboard / Data description": {
-    "defaultMessage": "Podział przechowywanych danych"
-  },
-  "Dashboard / Data title": {
-    "defaultMessage": "Dystrybucja danych"
-  },
   "Dashboard / Documents": {
     "defaultMessage": "Dokumenty"
   },
@@ -2543,20 +2537,11 @@
   "Dashboard / KPI / Scenario": {
     "defaultMessage": "Scenariusz: {threshold}%"
   },
-  "Dashboard / Manage CRUD": {
-    "defaultMessage": "Zarządzaj elementami CRUD"
-  },
   "Dashboard / Next Period": {
     "defaultMessage": "Następny okres"
   },
   "Dashboard / No activity": {
     "defaultMessage": "Brak aktywności w ostatnich 7 dniach"
-  },
-  "Dashboard / No data": {
-    "defaultMessage": "Brak danych. Zacznij tworzyć elementy!"
-  },
-  "Dashboard / No team data": {
-    "defaultMessage": "Brak danych zespołu"
   },
   "Dashboard / No tenant": {
     "defaultMessage": "Wybierz tenant"
@@ -2569,12 +2554,6 @@
   },
   "Dashboard / Previous Period": {
     "defaultMessage": "Poprzedni okres"
-  },
-  "Dashboard / Quick Actions": {
-    "defaultMessage": "Szybkie akcje"
-  },
-  "Dashboard / Quick Actions description": {
-    "defaultMessage": "Najczęstsze zadania i zasoby"
   },
   "Dashboard / Refresh": {
     "defaultMessage": "Odśwież"
@@ -2596,9 +2575,6 @@
   },
   "Dashboard / Team Members": {
     "defaultMessage": "Członkowie zespołu"
-  },
-  "Dashboard / Team Settings": {
-    "defaultMessage": "Ustawienia zespołu"
   },
   "Dashboard / Title": {
     "defaultMessage": "Przegląd"
@@ -3425,47 +3401,8 @@
   "Health / Healthy": {
     "defaultMessage": "Stabilny"
   },
-  "Home / Admin Panel / Credentials Location": {
-    "defaultMessage": "Znajdź te wartości w packages/backend/secrets.example.json lub w pliku .env"
-  },
-  "Home / Admin Panel / Credentials Title": {
-    "defaultMessage": "Dane logowania"
-  },
-  "Home / Admin Panel / Description": {
-    "defaultMessage": "Uzyskaj dostęp do interfejsu Django admin do zarządzania danymi i wykonywania zadań administracyjnych"
-  },
-  "Home / Admin Panel / Email Label": {
-    "defaultMessage": "Email"
-  },
-  "Home / Admin Panel / Password Label": {
-    "defaultMessage": "Hasło"
-  },
-  "Home / Admin Panel / Security Warning": {
-    "defaultMessage": "Domyślne: admin@example.com / AvPZpabgj9Z8. W środowisku produkcyjnym ustaw własne wartości w zmiennych środowiskowych."
-  },
-  "Home / Admin Panel / Title": {
-    "defaultMessage": "Panel administracyjny"
-  },
-  "Home / Admin Panel / URL Label": {
-    "defaultMessage": "Adres dostępu"
-  },
-  "Home / Alert / Call to Action": {
-    "defaultMessage": "Pamiętaj, Optimium SaaS to tylko punkt wyjścia – dostosuj go do siebie!"
-  },
-  "Home / Alert / Description": {
-    "defaultMessage": "Każda funkcja, którą tu widzisz, to moduł pokazujący elastyczność i użyteczność Optimium SaaS. Pamiętaj, że są to jedynie przykłady. Zachęcamy do dostosowywania, modyfikowania i rozwijania każdego modułu tak, aby najlepiej odpowiadał potrzebom Twojej aplikacji."
-  },
-  "Home / Alert / Title": {
-    "defaultMessage": "Uwaga!"
-  },
-  "Home / CMD items / Subtitle": {
-    "defaultMessage": "Demo integracji z Contentful."
-  },
   "Home / CMD items / Title": {
     "defaultMessage": "Elementy treści"
-  },
-  "Home / CRUD / Subtitle": {
-    "defaultMessage": "Przykładowy moduł Create-Read-Update-Delete wygenerowany wbudowanym generatorem."
   },
   "Home / CRUD / Title": {
     "defaultMessage": "CRUD"
@@ -3473,53 +3410,17 @@
   "Home / CRUD link": {
     "defaultMessage": "CRUD"
   },
-  "Home / Development Commands / Database": {
-    "defaultMessage": "Baza danych"
-  },
-  "Home / Development Commands / Generate": {
-    "defaultMessage": "Generuj kod"
-  },
-  "Home / Development Commands / Plop Description": {
-    "defaultMessage": "Generuj komponenty, moduły CRUD, hooki, e-maile i więcej (uruchamiane z packages/webapp)"
-  },
-  "Home / Development Commands / Testing": {
-    "defaultMessage": "Testy i jakość"
-  },
-  "Home / Development Commands / Title": {
-    "defaultMessage": "Polecenia deweloperskie"
-  },
-  "Home / Documents / Subtitle": {
-    "defaultMessage": "Przykład przesyłania plików i zarządzania zasobami."
-  },
   "Home / Documents / Title": {
     "defaultMessage": "Dokumenty"
   },
   "Home / Features / Title": {
     "defaultMessage": "Dostępne funkcje"
   },
-  "Home / Getting Started / Subtitle": {
-    "defaultMessage": "Wykonaj te kroki, aby rozpocząć pracę z Optimium SaaS."
-  },
-  "Home / Getting Started / Title": {
-    "defaultMessage": "Pierwsze kroki"
-  },
-  "Home / Local Services / Title": {
-    "defaultMessage": "Usługi lokalne"
-  },
-  "Home / Open AI / Subtitle": {
-    "defaultMessage": "Generator pomysłów na SaaS jako przykład integracji z Open AI."
-  },
   "Home / Open AI / Title": {
     "defaultMessage": "Integracja z Open AI"
   },
-  "Home / Payments / Subtitle": {
-    "defaultMessage": "Przykład formularza jednorazowej płatności."
-  },
   "Home / Payments / Title": {
     "defaultMessage": "Płatności"
-  },
-  "Home / Subscriptions / Subtitle": {
-    "defaultMessage": "Przykład zarządzania subskrypcjami."
   },
   "Home / Subscriptions / Title": {
     "defaultMessage": "Subskrypcje"
@@ -3556,9 +3457,6 @@
   },
   "Home / privacy policy link": {
     "defaultMessage": "Polityka prywatności"
-  },
-  "Home / subheading": {
-    "defaultMessage": "Witaj! Przeglądasz przykładowy panel swojej aplikacji."
   },
   "Home / subscriptions link": {
     "defaultMessage": "Subskrypcje"
@@ -4648,9 +4546,6 @@
   },
   "My subscription / Year": {
     "defaultMessage": "rok"
-  },
-  "NonExistent / Key": {
-    "defaultMessage": "Domyślny komunikat testowy"
   },
   "Not found / description": {
     "defaultMessage": "Ta strona jest uszkodzona lub nie istnieje. Dane, których szukasz, zostały utracone podczas przesyłania."
@@ -7289,9 +7184,6 @@
   "Roles / Deleting Button": {
     "defaultMessage": "Usuwanie..."
   },
-  "Roles / Description": {
-    "defaultMessage": "Zarządzaj rolami i ich domyślnymi stawkami rozliczeniowymi"
-  },
   "Roles / Description Label": {
     "defaultMessage": "Opis"
   },
@@ -8591,9 +8483,6 @@
   "Terms And Conditions / Title": {
     "defaultMessage": "Regulamin"
   },
-  "Test / Key": {
-    "defaultMessage": "Cześć"
-  },
   "Time / Days ago": {
     "defaultMessage": "{days} dni temu"
   },
@@ -8806,9 +8695,6 @@
   },
   "TypeForm / Update Success": {
     "defaultMessage": "Typ został pomyślnie zaktualizowany"
-  },
-  "Unknown / Key": {
-    "defaultMessage": "Komunikat zastępczy"
   },
   "Welcome Modal / cta button": {
     "defaultMessage": "Zacznij odkrywać"

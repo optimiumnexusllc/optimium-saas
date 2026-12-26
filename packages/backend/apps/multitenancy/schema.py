@@ -116,6 +116,10 @@ class OrganizationRoleType(DjangoObjectType):
     def resolve_id(self, info):
         return to_global_id("OrganizationRoleType", self.id)
 
+    def resolve_system_role_type(self, info):
+        # Custom roles store an empty string, which the enum refuses: the whole list would come back as null
+        return self.system_role_type or None
+
     def resolve_is_system_role(self, info):
         return self.is_system_role
 

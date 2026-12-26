@@ -449,6 +449,8 @@ Control which authentication methods are shown on the login page:
 | `VITE_ENABLE_SSO` | `true` | Show SSO discovery (enterprise single sign-on) |
 | `VITE_ENABLE_PASSKEYS` | `true` | Show "Sign in with Passkey" (WebAuthn) |
 | `VITE_ENABLE_SOCIAL_LOGIN` | `true` | Show Google/Facebook social login buttons |
+| `VITE_ENABLE_GOOGLE_LOGIN` | `true` | Show the Google button. On a VPS, set automatically from `SOCIAL_AUTH_GOOGLE_OAUTH2_KEY` |
+| `VITE_ENABLE_FACEBOOK_LOGIN` | `true` | Show the Facebook button. On a VPS, set automatically from `SOCIAL_AUTH_FACEBOOK_KEY` |
 | `VITE_ENABLE_PASSWORD_LOGIN` | `true` | Show email/password login form |
 
 **Example: Passkey-only authentication:**

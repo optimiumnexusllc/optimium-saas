@@ -100,7 +100,7 @@ describe('ActionLogCard: Component', () => {
         {
           id: 'log-1',
           actionType: 'CREATE',
-          entityType: 'client',
+          entityType: 'tenant_membership',
           entityName: 'Acme Corp',
           actorEmail: 'admin@example.com',
         },
@@ -118,7 +118,7 @@ describe('ActionLogCard: Component', () => {
     await waitForApolloMocks();
 
     expect(await screen.findByText(/created/i)).toBeInTheDocument();
-    expect(await screen.findByText(/client/i)).toBeInTheDocument();
+    expect(await screen.findByText(/· member/i)).toBeInTheDocument();
     expect(await screen.findByText(/acme corp/i)).toBeInTheDocument();
   });
 
@@ -156,7 +156,7 @@ describe('ActionLogCard: Component', () => {
         {
           id: 'log-1',
           actionType: 'CREATE',
-          entityType: 'client',
+          entityType: 'tenant_membership',
           entityId: 'entity-123',
           entityName: 'Acme Corp',
           actorEmail: 'admin@example.com',
@@ -174,7 +174,7 @@ describe('ActionLogCard: Component', () => {
     const { waitForApolloMocks } = render(<ActionLogCard />, { apolloMocks, routerProps });
     await waitForApolloMocks();
 
-    const logEntry = await screen.findByText(/created client/i);
+    const logEntry = await screen.findByText(/created · member/i);
     await userEvent.click(logEntry);
 
     expect(await screen.findByText(/entity id/i)).toBeInTheDocument();
@@ -187,7 +187,7 @@ describe('ActionLogCard: Component', () => {
       actionLoggingEnabled: true,
       membership: membershipFactory({ role: TenantUserRole.OWNER }),
     });
-    const actionLogsMock = createActionLogsMock([{ id: 'log-1', actionType: 'CREATE', entityType: 'client' }], 1);
+    const actionLogsMock = createActionLogsMock([{ id: 'log-1', actionType: 'CREATE', entityType: 'tenant_membership' }], 1);
     const apolloMocks = [
       fillCommonQueryWithUser(currentUserFactory({ tenants: [tenant] })),
       createPermissionsMock(TENANT_ID, ['security.logs.view', 'security.logs.export']),
@@ -211,7 +211,7 @@ describe('ActionLogCard: Component', () => {
       variables: { tenantId: TENANT_ID, first: 20, after: null },
       data: {
         allActionLogs: {
-          edges: [{ node: { __typename: 'ActionLogType', id: 'log-1', actionType: 'CREATE', entityType: 'client', entityId: 'e1', entityName: null, actorType: 'USER', actorEmail: 'u@x.com', changes: null, metadata: null, createdAt: new Date().toISOString() } }],
+          edges: [{ node: { __typename: 'ActionLogType', id: 'log-1', actionType: 'CREATE', entityType: 'tenant_membership', entityId: 'e1', entityName: null, actorType: 'USER', actorEmail: 'u@x.com', changes: null, metadata: null, createdAt: new Date().toISOString() } }],
           pageInfo: { hasNextPage: true, endCursor: 'cursor-1', __typename: 'PageInfo' },
           totalCount: 21,
         },

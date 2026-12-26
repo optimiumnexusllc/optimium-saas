@@ -17,7 +17,7 @@ export const Signup = () => {
   const generateLocalePath = useGenerateLocalePath();
 
   // Check which auth methods are enabled
-  const showSocialLogin = ENV.ENABLE_SOCIAL_LOGIN;
+  const showSocialLogin = ENV.ENABLE_GOOGLE_LOGIN || ENV.ENABLE_FACEBOOK_LOGIN;
 
   return (
     <>

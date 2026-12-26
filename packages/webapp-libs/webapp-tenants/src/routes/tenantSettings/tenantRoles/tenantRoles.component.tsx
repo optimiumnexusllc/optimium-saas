@@ -98,7 +98,7 @@ import { useCallback, useEffect, useMemo, useState } from 'react';
 import { FormattedMessage, useIntl } from 'react-intl';
 
 import { RoutesConfig } from '../../../config/routes';
-import { useGenerateTenantPath, usePermissionCheck } from '../../../hooks';
+import { useGenerateTenantPath, usePermissionCheck, useTenantRoles } from '../../../hooks';
 import { useCurrentTenant } from '../../../providers';
 import {
   allOrganizationRolesQuery,
@@ -205,6 +205,8 @@ const RoleCard = ({
   canManage?: boolean;
 }) => {
   const intl = useIntl();
+  const { getOrganizationRole } = useTenantRoles();
+  const displayed = getOrganizationRole(role);
 
   return (
     <Card className={cn(
@@ -237,7 +239,7 @@ const RoleCard = ({
             <div className="min-w-0 flex-1">
               <div className="flex items-center gap-2 flex-wrap">
                 <CardTitle className="text-base font-semibold truncate">
-                  {role.name}
+                  {displayed.name}
                 </CardTitle>
                 {role.isSystemRole && !role.isOwnerRole && (
                   <Badge variant="secondary" className="text-[10px] font-medium px-1.5 py-0 h-5">
@@ -247,7 +249,7 @@ const RoleCard = ({
               </div>
               {role.description && (
                 <CardDescription className="mt-1 text-xs line-clamp-2">
-                  {role.description}
+                  {displayed.description}
                 </CardDescription>
               )}
             </div>
@@ -1032,8 +1034,8 @@ export const TenantRoles = () => {
                   </CardTitle>
                   <CardDescription className="mt-0.5">
                     <FormattedMessage
-                      defaultMessage="Manage roles and their default billing rates"
-                      id="Roles / Description"
+                      defaultMessage="Choose what each member can see and do"
+                      id="Roles / Purpose"
                     />
                   </CardDescription>
                 </div>

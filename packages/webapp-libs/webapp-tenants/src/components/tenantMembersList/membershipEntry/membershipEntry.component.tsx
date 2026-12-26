@@ -29,7 +29,7 @@ import { trim } from 'ramda';
 import { useCallback, useMemo, useState } from 'react';
 import { FormattedMessage, useIntl } from 'react-intl';
 
-import { usePermissionCheck } from '../../../hooks';
+import { usePermissionCheck, useTenantRoles } from '../../../hooks';
 import { useCurrentTenant } from '../../../providers';
 import {
   allOrganizationRolesQuery,
@@ -91,6 +91,7 @@ export const MembershipEntry = ({ membership, className, onAfterUpdate }: Member
   const tenantId = currentTenant?.id ?? '';
   const { toast } = useToast();
   const intl = useIntl();
+  const { getOrganizationRole } = useTenantRoles();
   const isCurrentUserMembership =
     getFragmentData(commonQueryMembershipFragment, currentTenant?.membership)?.id === membership?.id;
 
@@ -287,7 +288,7 @@ export const MembershipEntry = ({ membership, className, onAfterUpdate }: Member
                     )}
                   >
                     {role.isOwnerRole && <Crown className="h-3 w-3 mr-1" />}
-                    {role.name}
+                    {getOrganizationRole(role).name}
                   </Badge>
                 ))}
             </div>
@@ -414,7 +415,7 @@ export const MembershipEntry = ({ membership, className, onAfterUpdate }: Member
                   <RoleColorBadge color={role.color || 'BLUE'} />
                   <div className="flex-1">
                     <div className="flex items-center gap-2">
-                      <span className="font-medium text-sm">{role.name}</span>
+                      <span className="font-medium text-sm">{getOrganizationRole(role).name}</span>
                       {role.isSystemRole && (
                         <Badge variant="secondary" className="text-xs">
                           <FormattedMessage defaultMessage="System" id="Membership Entry / System Badge" />

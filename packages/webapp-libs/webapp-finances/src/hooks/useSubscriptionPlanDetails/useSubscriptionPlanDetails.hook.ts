@@ -2,7 +2,6 @@ import { useQuery } from '@apollo/client/react';
 import { ResultOf } from '@graphql-typed-document-node/core';
 import { SubscriptionPlanName } from '@optimium/webapp-api-client/api/subscription/types';
 import { useCurrentTenant } from '@optimium/webapp-tenants/providers';
-import { times } from 'ramda';
 import { useIntl } from 'react-intl';
 
 import { ActiveSubscriptionDetailsContextType } from '../../components/activeSubscriptionContext';
@@ -33,17 +32,27 @@ export const useSubscriptionPlanDisplayName = (productName: SubscriptionPlanName
 export const useSubscriptionPlanDetails = (plan?: ResultOf<typeof SUBSRIPTION_PRICE_ITEM_FRAGMENT>) => {
   const intl = useIntl();
 
-  const examplePlanFeatureItem = intl.formatMessage({
-    id: 'Subscription plan example feature / Free',
-    defaultMessage: 'Lorem ipsum dolor sit amet',
+  // Describe what your own plans include
+  const members = intl.formatMessage({
+    id: 'Subscription plan feature / Members',
+    defaultMessage: 'Invite your whole team',
+  });
+  const security = intl.formatMessage({
+    id: 'Subscription plan feature / Security',
+    defaultMessage: 'Two-factor authentication and passkeys',
+  });
+  const api = intl.formatMessage({ id: 'Subscription plan feature / API', defaultMessage: 'API keys and webhooks' });
+  const sso = intl.formatMessage({
+    id: 'Subscription plan feature / SSO',
+    defaultMessage: 'Single sign-on and activity log',
   });
 
   const planDisplayName = useSubscriptionPlanDisplayName(plan?.product?.name as SubscriptionPlanName);
 
   const planFeaturesList: Record<SubscriptionPlanName, Array<string>> = {
-    [SubscriptionPlanName.FREE]: times(() => examplePlanFeatureItem, 5),
-    [SubscriptionPlanName.MONTHLY]: times(() => examplePlanFeatureItem, 5),
-    [SubscriptionPlanName.YEARLY]: times(() => examplePlanFeatureItem, 5),
+    [SubscriptionPlanName.FREE]: [members, security],
+    [SubscriptionPlanName.MONTHLY]: [members, security, api, sso],
+    [SubscriptionPlanName.YEARLY]: [members, security, api, sso],
   };
 
   return plan

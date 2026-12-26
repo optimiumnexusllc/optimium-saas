@@ -82,6 +82,9 @@ services:
         VITE_WEB_APP_URL: https://${DOMAIN}
         VITE_STRIPE_PUBLISHABLE_KEY: ${VITE_STRIPE_PUBLISHABLE_KEY:-}
         VITE_SENTRY_DSN: ${VITE_SENTRY_DSN:-}
+        # A login button is only shown when its provider is configured
+        VITE_ENABLE_GOOGLE_LOGIN: ${SOCIAL_AUTH_GOOGLE_OAUTH2_KEY:+true}
+        VITE_ENABLE_FACEBOOK_LOGIN: ${SOCIAL_AUTH_FACEBOOK_KEY:+true}
     networks: [egress]
 
   backend:

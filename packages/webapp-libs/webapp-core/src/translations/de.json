@@ -2510,12 +2510,6 @@
   "Dashboard / CRUD Items description": {
     "defaultMessage": "Gesamtzahl der Artikel in Ihrer Organisation"
   },
-  "Dashboard / Data description": {
-    "defaultMessage": "Aufschlüsselung Ihrer gespeicherten Daten"
-  },
-  "Dashboard / Data title": {
-    "defaultMessage": "Datenverteilung"
-  },
   "Dashboard / Documents": {
     "defaultMessage": "Dokumente"
   },
@@ -2543,20 +2537,11 @@
   "Dashboard / KPI / Scenario": {
     "defaultMessage": "Szenario: {threshold}%"
   },
-  "Dashboard / Manage CRUD": {
-    "defaultMessage": "CRUD-Elemente verwalten"
-  },
   "Dashboard / Next Period": {
     "defaultMessage": "Nächster Zeitraum"
   },
   "Dashboard / No activity": {
     "defaultMessage": "Keine Aktivität in den letzten 7 Tagen"
-  },
-  "Dashboard / No data": {
-    "defaultMessage": "Noch keine Daten. Erstellen Sie erste Einträge!"
-  },
-  "Dashboard / No team data": {
-    "defaultMessage": "Keine Teamdaten verfügbar"
   },
   "Dashboard / No tenant": {
     "defaultMessage": "Bitte wählen Sie einen Mandanten"
@@ -2569,12 +2554,6 @@
   },
   "Dashboard / Previous Period": {
     "defaultMessage": "Vorheriger Zeitraum"
-  },
-  "Dashboard / Quick Actions": {
-    "defaultMessage": "Schnellaktionen"
-  },
-  "Dashboard / Quick Actions description": {
-    "defaultMessage": "Häufige Aufgaben und Ressourcen"
   },
   "Dashboard / Refresh": {
     "defaultMessage": "Aktualisieren"
@@ -2596,9 +2575,6 @@
   },
   "Dashboard / Team Members": {
     "defaultMessage": "Teammitglieder"
-  },
-  "Dashboard / Team Settings": {
-    "defaultMessage": "Teameinstellungen"
   },
   "Dashboard / Title": {
     "defaultMessage": "Übersicht"
@@ -3425,47 +3401,8 @@
   "Health / Healthy": {
     "defaultMessage": "Stabil"
   },
-  "Home / Admin Panel / Credentials Location": {
-    "defaultMessage": "Diese Werte findest du in packages/backend/secrets.example.json oder deiner .env-Datei"
-  },
-  "Home / Admin Panel / Credentials Title": {
-    "defaultMessage": "Login-Daten"
-  },
-  "Home / Admin Panel / Description": {
-    "defaultMessage": "Greife auf das Django-Admin-Interface zu, um Daten zu verwalten und administrative Aufgaben auszuführen"
-  },
-  "Home / Admin Panel / Email Label": {
-    "defaultMessage": "E-Mail"
-  },
-  "Home / Admin Panel / Password Label": {
-    "defaultMessage": "Passwort"
-  },
-  "Home / Admin Panel / Security Warning": {
-    "defaultMessage": "Standard: admin@example.com / AvPZpabgj9Z8. Setzen Sie in der Produktion eigene Werte in Ihren Umgebungsvariablen."
-  },
-  "Home / Admin Panel / Title": {
-    "defaultMessage": "Admin-Bereich"
-  },
-  "Home / Admin Panel / URL Label": {
-    "defaultMessage": "Zugriffs-URL"
-  },
-  "Home / Alert / Call to Action": {
-    "defaultMessage": "Denken Sie daran: Das Optimium SaaS ist Ihr Ausgangspunkt – machen Sie es zu Ihrem eigenen!"
-  },
-  "Home / Alert / Description": {
-    "defaultMessage": "Jede Funktion, die Sie hier sehen, ist ein Modul, das die Vielseitigkeit und Benutzerfreundlichkeit des Optimium SaaS demonstriert. Bitte beachten Sie, dass diese Module nur Beispiele sind. Passen Sie jedes Modul nach Bedarf an, damit es optimal zu den Anforderungen Ihrer Anwendung passt."
-  },
-  "Home / Alert / Title": {
-    "defaultMessage": "Achtung!"
-  },
-  "Home / CMD items / Subtitle": {
-    "defaultMessage": "Demo der Contentful-Integration."
-  },
   "Home / CMD items / Title": {
     "defaultMessage": "Content-Elemente"
-  },
-  "Home / CRUD / Subtitle": {
-    "defaultMessage": "Beispiel eines Create-Read-Update-Delete-Moduls, das vom integrierten Generator erzeugt wurde."
   },
   "Home / CRUD / Title": {
     "defaultMessage": "CRUD"
@@ -3473,53 +3410,17 @@
   "Home / CRUD link": {
     "defaultMessage": "CRUD"
   },
-  "Home / Development Commands / Database": {
-    "defaultMessage": "Datenbank"
-  },
-  "Home / Development Commands / Generate": {
-    "defaultMessage": "Code generieren"
-  },
-  "Home / Development Commands / Plop Description": {
-    "defaultMessage": "Generieren Sie Komponenten, CRUD-Module, Hooks, E-Mails und mehr (aus packages/webapp ausführen)"
-  },
-  "Home / Development Commands / Testing": {
-    "defaultMessage": "Tests & Qualität"
-  },
-  "Home / Development Commands / Title": {
-    "defaultMessage": "Entwicklungsbefehle"
-  },
-  "Home / Documents / Subtitle": {
-    "defaultMessage": "Beispiel für Datei-Upload und Asset-Verwaltung."
-  },
   "Home / Documents / Title": {
     "defaultMessage": "Dokumente"
   },
   "Home / Features / Title": {
     "defaultMessage": "Verfügbare Funktionen"
   },
-  "Home / Getting Started / Subtitle": {
-    "defaultMessage": "Folgen Sie diesen Schritten, um mit der Entwicklung mit dem Optimium SaaS zu beginnen."
-  },
-  "Home / Getting Started / Title": {
-    "defaultMessage": "Erste Schritte"
-  },
-  "Home / Local Services / Title": {
-    "defaultMessage": "Lokale Services"
-  },
-  "Home / Open AI / Subtitle": {
-    "defaultMessage": "SaaS-Ideen-Generator als Beispiel für eine Open AI-Integration."
-  },
   "Home / Open AI / Title": {
     "defaultMessage": "Open AI-Integration"
   },
-  "Home / Payments / Subtitle": {
-    "defaultMessage": "Beispiel für ein einfaches Zahlungsformular."
-  },
   "Home / Payments / Title": {
     "defaultMessage": "Zahlungen"
-  },
-  "Home / Subscriptions / Subtitle": {
-    "defaultMessage": "Beispiel für Abonnementverwaltung."
   },
   "Home / Subscriptions / Title": {
     "defaultMessage": "Abonnements"
@@ -3556,9 +3457,6 @@
   },
   "Home / privacy policy link": {
     "defaultMessage": "Datenschutzerklärung"
-  },
-  "Home / subheading": {
-    "defaultMessage": "Willkommen! Dies ist ein Beispiel für dein persönliches Anwendungs-Dashboard."
   },
   "Home / subscriptions link": {
     "defaultMessage": "Abonnements"
@@ -4648,9 +4546,6 @@
   },
   "My subscription / Year": {
     "defaultMessage": "Jahr"
-  },
-  "NonExistent / Key": {
-    "defaultMessage": "Standard-Testnachricht"
   },
   "Not found / description": {
     "defaultMessage": "Diese Seite ist beschädigt oder existiert nicht. Die gesuchten Daten sind bei der Übertragung verloren gegangen."
@@ -7289,9 +7184,6 @@
   "Roles / Deleting Button": {
     "defaultMessage": "Wird gelöscht..."
   },
-  "Roles / Description": {
-    "defaultMessage": "Rollen und ihre Standard-Abrechnungssätze verwalten"
-  },
   "Roles / Description Label": {
     "defaultMessage": "Beschreibung"
   },
@@ -8591,9 +8483,6 @@
   "Terms And Conditions / Title": {
     "defaultMessage": "Allgemeine Geschäftsbedingungen"
   },
-  "Test / Key": {
-    "defaultMessage": "Hallo"
-  },
   "Time / Days ago": {
     "defaultMessage": "vor {days} Tagen"
   },
@@ -8806,9 +8695,6 @@
   },
   "TypeForm / Update Success": {
     "defaultMessage": "Typ erfolgreich aktualisiert"
-  },
-  "Unknown / Key": {
-    "defaultMessage": "Fallback-Nachricht"
   },
   "Welcome Modal / cta button": {
     "defaultMessage": "Jetzt entdecken"

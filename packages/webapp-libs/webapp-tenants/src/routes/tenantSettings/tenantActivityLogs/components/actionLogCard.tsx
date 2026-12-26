@@ -41,6 +41,7 @@ import { getFragmentData } from '@optimium/webapp-api-client/graphql';
 import { usePermissionCheck } from '../../../../hooks';
 import { useCurrentTenant } from '../../../../providers';
 import { actionLogFragment, allActionLogsQuery, exportActionLogsMutation } from '../tenantActivityLogs.graphql';
+import { useActionLogLabels } from './useActionLogLabels';
 
 interface Filters {
   entityType: string;
@@ -59,16 +60,7 @@ const ACTION_TYPE_ICONS: Record<string, React.ReactNode> = {
   IMPORT: <Import className="h-4 w-4" />,
   SYNC: <RefreshCw className="h-4 w-4" />,
   BULK_DELETE: <Trash2 className="h-4 w-4" />,
-};
-
-const ACTION_TYPE_LABELS: Record<string, string> = {
-  CREATE: 'Created',
-  UPDATE: 'Updated',
-  DELETE: 'Deleted',
-  SETTINGS_CHANGE: 'Settings Changed',
-  IMPORT: 'Imported',
-  SYNC: 'Synced',
-  BULK_DELETE: 'Bulk Deleted',
+  REVOKE: <Trash2 className="h-4 w-4" />,
 };
 
 const ACTION_TYPE_COLORS: Record<string, string> = {
@@ -79,40 +71,19 @@ const ACTION_TYPE_COLORS: Record<string, string> = {
   IMPORT: 'bg-amber-500/10 text-amber-600 dark:text-amber-400',
   SYNC: 'bg-cyan-500/10 text-cyan-600 dark:text-cyan-400',
   BULK_DELETE: 'bg-red-500/10 text-red-600 dark:text-red-400',
-};
-
-const ENTITY_TYPE_LABELS: Record<string, string> = {
-  client: 'Client',
-  project: 'Project',
-  person: 'Person',
-  role: 'Role',
-  revenue_line: 'Revenue',
-  cost_line: 'Cost',
-  fx_rate: 'FX Rate',
-  assignment: 'Assignment',
-  iteration: 'Iteration',
-  invoice: 'Invoice',
-  deal: 'Deal',
-  settings: 'Settings',
-  tenant_settings: 'Tenant Settings',
-};
-
-const getEntityLabel = (entityType: string): string => {
-  return ENTITY_TYPE_LABELS[entityType] || entityType;
+  REVOKE: 'bg-red-500/10 text-red-600 dark:text-red-400',
+  ACTIVATE: 'bg-emerald-500/10 text-emerald-600 dark:text-emerald-400',
 };
 
 const getActionIcon = (actionType: string) => {
   return ACTION_TYPE_ICONS[actionType] || <Zap className="h-4 w-4" />;
 };
 
-const getActionLabel = (actionType: string): string => {
-  return ACTION_TYPE_LABELS[actionType] || actionType;
-};
-
 const DEFAULT_PAGE_SIZE = 20;
 
 export const ActionLogCard = () => {
   const intl = useIntl();
+  const { actionLabels, entityLabels } = useActionLogLabels();
   const { data: currentTenant } = useCurrentTenant();
   const tenantId = currentTenant?.id;
   const isLoggingEnabled = currentTenant?.actionLoggingEnabled ?? false;
@@ -491,7 +462,7 @@ export const ActionLogCard = () => {
                       <SelectItem value="all">
                         <FormattedMessage defaultMessage="All actions" id="Activity Logs / All actions" />
                       </SelectItem>
-                      {Object.entries(ACTION_TYPE_LABELS).map(([type, label]) => (
+                      {Object.entries(actionLabels).map(([type, label]) => (
                         <SelectItem key={type} value={type}>
                           {label}
                         </SelectItem>
@@ -521,7 +492,7 @@ export const ActionLogCard = () => {
                       <SelectItem value="all">
                         <FormattedMessage defaultMessage="All entities" id="Activity Logs / All entities" />
                       </SelectItem>
-                      {Object.entries(ENTITY_TYPE_LABELS).map(([type, label]) => (
+                      {Object.entries(entityLabels).map(([type, label]) => (
                         <SelectItem key={type} value={type}>
                           {label}
                         </SelectItem>
@@ -680,10 +651,10 @@ export const ActionLogCard = () => {
                           <div className="space-y-1">
                             <div className="flex items-center gap-2">
                               <span className="font-medium text-sm">
-                                {getActionLabel(log.actionType)} {getEntityLabel(log.entityType)}
+                                {actionLabels[log.actionType] ?? log.actionType} · {entityLabels[log.entityType] ?? log.entityType}
                               </span>
                               {log.entityName && (
-                                <span className="text-muted-foreground">"{log.entityName}"</span>
+                                <span className="text-muted-foreground">{log.entityName}</span>
                               )}
                             </div>
                             <div className="flex items-center gap-3 text-xs text-muted-foreground">
