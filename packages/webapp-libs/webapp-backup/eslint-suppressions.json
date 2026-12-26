@@ -8,9 +8,6 @@
     "@typescript-eslint/no-explicit-any": {
       "count": 8
     },
-    "import/order": {
-      "count": 1
-    },
     "react-hooks/exhaustive-deps": {
       "count": 2
     }
@@ -23,11 +20,6 @@
   "src/notifications/backupReady/backupReady.component.tsx": {
     "@typescript-eslint/no-unused-vars": {
       "count": 1
-    }
-  },
-  "src/tests/factories/backup.ts": {
-    "@typescript-eslint/no-inferrable-types": {
-      "count": 2
     }
   }
 }

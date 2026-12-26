@@ -70,7 +70,7 @@ dev = [
 packages = ["common", "content", "dao", "demo", "scheduler", "settings", "userauth", "utils"]
 
 [project]
-name = "sb_workers"
+name = "optimium-workers"
 version = "1.0.0"
 description = ""
 

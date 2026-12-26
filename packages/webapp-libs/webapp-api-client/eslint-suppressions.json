@@ -30,7 +30,7 @@
       "count": 4
     },
     "prefer-const": {
-      "count": 4
+      "count": 3
     }
   },
   "src/graphql/webSocketLink.ts": {

@@ -37,11 +37,6 @@
       "count": 1
     }
   },
-  "src/hooks/useWebAuthn.ts": {
-    "@typescript-eslint/no-inferrable-types": {
-      "count": 1
-    }
-  },
   "src/tests/utils/rendering.tsx": {
     "@typescript-eslint/no-explicit-any": {
       "count": 1

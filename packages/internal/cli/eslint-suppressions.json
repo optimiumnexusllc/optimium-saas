@@ -46,18 +46,10 @@
     }
   },
   "src/lib/ui/renderer.ts": {
-    "@typescript-eslint/no-inferrable-types": {
-      "count": 2
-    },
     "no-case-declarations": {
       "count": 1
     },
     "no-control-regex": {
-      "count": 1
-    }
-  },
-  "src/lib/ui/spinner.ts": {
-    "@typescript-eslint/no-inferrable-types": {
       "count": 1
     }
   }

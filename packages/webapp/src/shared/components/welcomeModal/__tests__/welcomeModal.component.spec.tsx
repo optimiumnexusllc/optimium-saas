@@ -20,22 +20,22 @@ describe('WelcomeModal: Component', () => {
   });
 
   it('should render when sessionStorage has show flag', async () => {
-    sessionStorage.setItem('sb_show_welcome_modal', 'true');
+    sessionStorage.setItem('show_welcome_modal', 'true');
     render(<WelcomeModal />);
 
     expect(await screen.findByText(/welcome aboard/i)).toBeInTheDocument();
   });
 
   it('should remove sessionStorage flag after showing', async () => {
-    sessionStorage.setItem('sb_show_welcome_modal', 'true');
+    sessionStorage.setItem('show_welcome_modal', 'true');
     render(<WelcomeModal />);
 
     await screen.findByText(/welcome aboard/i);
-    expect(sessionStorage.getItem('sb_show_welcome_modal')).toBeNull();
+    expect(sessionStorage.getItem('show_welcome_modal')).toBeNull();
   });
 
   it('should close modal when Start Exploring is clicked', async () => {
-    sessionStorage.setItem('sb_show_welcome_modal', 'true');
+    sessionStorage.setItem('show_welcome_modal', 'true');
     render(<WelcomeModal />);
 
     await screen.findByText(/welcome aboard/i);
@@ -46,6 +46,6 @@ describe('WelcomeModal: Component', () => {
 
   it('triggerWelcomeModal should set sessionStorage', () => {
     triggerWelcomeModal();
-    expect(sessionStorage.getItem('sb_show_welcome_modal')).toBe('true');
+    expect(sessionStorage.getItem('show_welcome_modal')).toBe('true');
   });
 });

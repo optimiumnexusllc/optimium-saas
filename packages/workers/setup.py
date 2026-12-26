@@ -59,7 +59,7 @@ class CreateTestDB(Command):
 
 
 setup(
-    name='sb_workers_setup',
+    name='optimium_workers_setup',
     cmdclass={'create_db': CreateTestDB},
     packages=[],
 )

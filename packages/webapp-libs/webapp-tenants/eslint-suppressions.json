@@ -74,16 +74,6 @@
       "count": 2
     }
   },
-  "src/routes/tenantSettings/__tests__/tenantSettings.component.spec.tsx": {
-    "import/no-duplicates": {
-      "count": 2
-    }
-  },
-  "src/routes/tenantSettings/tenantActivityLogs/components/__tests__/actionLogCard.component.spec.tsx": {
-    "import/no-duplicates": {
-      "count": 2
-    }
-  },
   "src/routes/tenantSettings/tenantActivityLogs/components/__tests__/loggingSettingsCard.component.spec.tsx": {
     "@typescript-eslint/no-unused-vars": {
       "count": 1
@@ -115,11 +105,6 @@
     },
     "@typescript-eslint/no-unused-vars": {
       "count": 3
-    }
-  },
-  "src/routes/tenantSettings/tenantSecuritySettings/components/addSSOConnectionModal.tsx": {
-    "prefer-const": {
-      "count": 1
     }
   },
   "src/routes/tenantSettings/tenantSecuritySettings/components/directorySyncCard.tsx": {

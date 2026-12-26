@@ -112,11 +112,6 @@
       "count": 1
     }
   },
-  "src/shared/components/layout/header/userMenu/userMenu.component.tsx": {
-    "import/no-duplicates": {
-      "count": 2
-    }
-  },
   "src/shared/components/layout/layout.stories.tsx": {
     "@typescript-eslint/no-explicit-any": {
       "count": 1

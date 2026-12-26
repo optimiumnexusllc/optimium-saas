@@ -37,7 +37,8 @@ jobs:
           ./scripts/vps/deploy.sh
       - name: Check
         run: |
-          get() { curl -ksS -o /dev/null -w '%{http_code}' "$@"; }
+          # Caddy gets its certificate just after the containers are up
+          get() { curl -ksS --retry 10 --retry-delay 2 --retry-all-errors -o /dev/null -w '%{http_code}' "$@"; }
           expect() { [ "$1" = "$2" ] && echo "ok   $3" || { echo "FAIL $3: $1 instead of $2"; exit 1; }; }
           expect "$(get https://optimium.test/)" 200 "web app"
           expect "$(get https://optimium.test/api/v1/items)" 401 "public API without a key"

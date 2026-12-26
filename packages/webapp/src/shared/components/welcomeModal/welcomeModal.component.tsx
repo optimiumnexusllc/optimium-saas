@@ -12,7 +12,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { FormattedMessage } from 'react-intl';
 
 const CONFETTI_COLORS = ['#FFFE25', '#42F272', '#71F85D', '#A0FA4B', '#D4F81D'];
-const STORAGE_KEY = 'sb_show_welcome_modal';
+const STORAGE_KEY = 'show_welcome_modal';
 
 export const WelcomeModal = () => {
   const [isOpen, setIsOpen] = useState(false);

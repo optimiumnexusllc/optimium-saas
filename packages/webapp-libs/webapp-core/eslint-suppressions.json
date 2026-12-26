@@ -98,9 +98,6 @@
     }
   },
   "src/components/ui/command.tsx": {
-    "@typescript-eslint/no-empty-interface": {
-      "count": 1
-    },
     "@typescript-eslint/no-unused-vars": {
       "count": 1
     }
@@ -113,11 +110,6 @@
   "src/components/ui/formDateRangePicker/formDateRangePicker.component.tsx": {
     "@typescript-eslint/no-unused-vars": {
       "count": 4
-    }
-  },
-  "src/components/ui/input.tsx": {
-    "@typescript-eslint/no-empty-interface": {
-      "count": 1
     }
   },
   "src/config/env.ts": {
