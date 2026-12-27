@@ -1,0 +1,30 @@
+---
+import Questions from '../components/Questions.astro';
+import { CONTENT } from '../content';
+import { ROUTES, type Language } from '../routes';
+
+type Props = { language: Language };
+const { language } = Astro.props;
+const { security } = CONTENT[language];
+---
+
+<div class="wrap page-head">
+  <h1>{security.title}</h1>
+  <p class="lead soft">{security.lead}</p>
+</div>
+<div class="wrap">
+  <Questions items={security.items} />
+</div>
+<section class="wrap report">
+  <h2>{security.report.title}</h2>
+  <p>{security.report.text}</p>
+  <p><a href={ROUTES.contact[language]}>{security.report.link}</a></p>
+</section>
+
+<style>
+  .report {
+    display: grid;
+    gap: 1rem;
+    padding-block: clamp(3.5rem, 7vw, 6rem);
+  }
+</style>

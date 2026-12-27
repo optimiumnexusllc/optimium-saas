@@ -36,6 +36,7 @@ BRAND_FILE = ROOT / "brand.json"
 WEBAPP = ROOT / "packages/webapp"
 DOCS = ROOT / "packages/internal/docs"
 EMAILS = ROOT / "packages/webapp-libs/webapp-emails"
+WEBSITE = ROOT / "packages/website"
 FONT = WEBAPP / "src/assets/fonts/Inter-SemiBold.woff"
 # The history of the project and the legal notices keep the names they were written with
 UNTOUCHED = {"LICENSE", "NOTICE.md", "CHANGELOG.md"}
@@ -99,6 +100,7 @@ def apply_colors(color):
         + "  .dark {"
         + themed(dark_part, css_hsl(dark), "0 0% 7%")
     )
+    substitute(WEBSITE / "src/styles/brand.css", (r"(--brand: )#[0-9a-fA-F]{6}", color))
     substitute(WEBAPP / "index.html", (r'(rel="mask-icon"[^>]*color=")[^"]*', color))
     substitute(WEBAPP / "public/manifest.json", (r'("theme_color": ")[^"]*', color))
     substitute(EMAILS / "src/theme/emailTheme.ts",
@@ -145,6 +147,19 @@ def tile(color, radius):
     return svg(100, f'<rect width="100" height="100" rx="{radius}" fill="{color}"/>{mark}')
 
 
+def social_card(name, color):
+    """The picture shown when somebody shares a link to the website."""
+    path, width = wordmark(name)
+    scale = min(9.6 / 1.12, 1000 / (width + 112))
+    return svg(
+        1200,
+        f'<rect width="1200" height="630" fill="{color}"/>'
+        f'<g transform="translate(100 {315 - 50 * scale:.0f}) scale({scale:.3f})">{MARK.format(color="#fff")}'
+        f'<path transform="translate(112)" d="{path}" fill="#fff"/></g>',
+        height=630,
+    )
+
+
 def png(source, path, width, height=None):
     path.write_bytes(cairosvg.svg2png(source.encode(), output_width=width, output_height=height))
 
@@ -178,6 +193,7 @@ def apply_images(name, color):
         ico(rounded, path / "favicon.ico")
 
     png(logo(name, color, "#171717"), WEBAPP / "public/email-assets/logo.png", 640)
+    png(social_card(name, color), WEBSITE / "src/assets/social.png", 1200, 630)
     for theme, mark, text in (("light", color, "#171717"), ("dark", on_dark(color), "#ffffff")):
         png(logo(name, mark, text), ROOT / f".github/images/logo-{theme}.png", 720)
 

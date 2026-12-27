@@ -23,6 +23,7 @@ export const STRIPE_CHARGE_FRAGMENT = gql(/* GraphQL */ `
       id
     }
     amount
+    currency
     invoice {
       id
       subscription {

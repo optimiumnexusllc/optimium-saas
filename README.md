@@ -28,11 +28,20 @@
   <img src=".github/images/screenshots/dashboard.webp" alt="Tableau de bord d’une organisation fictive : premiers pas, chiffres clés, activité et rôles de l’équipe">
 </picture>
 
-Comptes, organisations, facturation, API et déploiement sont déjà en place. Il reste à écrire ce qui fait votre produit.
+Site vitrine, application, console opérateur, API et déploiement sont déjà en place. Il reste à écrire ce qui fait votre
+produit.
 
 ## En images
 
 <table>
+<tr>
+<td width="50%" valign="top"><img src=".github/images/screenshots/website.webp" alt="Page d’accueil du site vitrine"><br><b>Site vitrine</b><br>Public, en français et en anglais, avec contact et pages légales.</td>
+<td width="50%" valign="top"><img src=".github/images/screenshots/website-pricing.webp" alt="Page des tarifs"><br><b>Tarifs</b><br>Lus dans le fichier qui crée les offres dans Stripe.</td>
+</tr>
+<tr>
+<td width="50%" valign="top"><img src=".github/images/screenshots/console-organizations.webp" alt="Liste des organisations dans la console opérateur"><br><b>Console opérateur</b><br>Toutes les organisations, pour votre équipe seulement.</td>
+<td width="50%" valign="top"><img src=".github/images/screenshots/console-messages.webp" alt="Messages reçus dans la console opérateur"><br><b>Messages</b><br>Ceux du formulaire de contact du site.</td>
+</tr>
 <tr>
 <td width="50%" valign="top"><img src=".github/images/screenshots/members.webp" alt="Membres"><br><b>Membres</b><br>Invitations par e-mail, rôles et suivi des acceptations.</td>
 <td width="50%" valign="top"><img src=".github/images/screenshots/roles.webp" alt="Rôles sur mesure"><br><b>Rôles sur mesure</b><br>Rôles système et personnalisés, avec 27 autorisations.</td>
@@ -81,6 +90,8 @@ Gardez `LICENSE` et `NOTICE.md` : la licence MIT du code d'origine l'exige.
 
 | Domaine      | Contenu                                                                                                                   |
 | ------------ | ------------------------------------------------------------------------------------------------------------------------- |
+| Site vitrine | Accueil, fonctionnalités, sécurité, tarifs, contact, pages légales, en français et en anglais                             |
+| Console      | Organisations, utilisateurs, suspension avec motif, messages, état des services, journal des actions                      |
 | Comptes      | E-mail, Google, Facebook, double authentification, passkeys                                                               |
 | Entreprise   | SSO SAML et OIDC avec domaines vérifiés, annuaire SCIM, rôles personnalisables, journal d'activité                        |
 | Isolation    | Organisations séparées par le code **et** par PostgreSQL (Row-Level Security)                                             |
@@ -96,7 +107,8 @@ flowchart LR
   navigateur([Navigateur]) --> caddy
   clients([Outils de vos clients]) -->|clé d'API| caddy
   subgraph vps [Votre VPS]
-    caddy[Caddy<br>HTTPS] --> web[Interface<br>React]
+    caddy[Caddy<br>HTTPS] -->|domaine| site[Site vitrine<br>Astro]
+    caddy -->|app.domaine| web[Application<br>React]
     caddy --> api[API<br>Django]
     api --> pg[(PostgreSQL<br>isolation par organisation)]
     api --> file[(Valkey)]
@@ -122,7 +134,9 @@ pnpm saas up
 L'application s'ouvre sur http://localhost:3000, l'administration sur http://admin.localhost:5001 et les e-mails
 envoyés s'affichent sur http://localhost:1080.
 
-Tests : `pnpm nx run backend:test` et `pnpm nx run webapp:test`.
+Le site vitrine se lance à part, sur http://localhost:4321 : `pnpm nx run website:start` (Node.js 22.23.4 ou plus).
+
+Tests : `pnpm nx run backend:test`, `pnpm nx run webapp:test` et `pnpm nx run website:test`.
 
 ## Mettre en ligne sur un VPS
 
@@ -132,15 +146,28 @@ nano .env.prod              # remplissez les lignes EMAIL_*
 ./scripts/vps/deploy.sh
 ```
 
-Le [guide VPS](packages/internal/docs/docs/deployment/vps.mdx) couvre le DNS, les sauvegardes et la restauration.
+Le site s'ouvre sur `mondomaine.com` et l'application sur `app.mondomaine.com` : créez les deux enregistrements DNS, et
+`www`. Le [guide VPS](packages/internal/docs/docs/deployment/vps.mdx) couvre aussi les sauvegardes et la restauration.
+
+### Ouvrir la console opérateur
+
+Créez votre compte dans l'application et activez la double authentification, puis sur le serveur :
+
+```bash
+docker compose -f docker-compose.prod.yml --env-file .env.prod exec backend uv run python manage.py operator add moi@mondomaine.com
+```
+
+Reconnectez-vous avec votre code : la console est dans le menu. Personne ne peut devenir opérateur depuis l'application.
 
 ### Avant d'accueillir de vrais clients
 
 - [ ] Testez une restauration avec `./scripts/vps/restore.sh`, et activez la copie hors site.
 - [ ] Activez la double authentification sur chaque compte administrateur.
-- [ ] Publiez vos conditions générales et votre politique de confidentialité. Ces pages lisent leur texte dans
-      [Contentful](packages/internal/docs/docs/working-with-optimium-saas/contentful/sync-data.mdx).
-- [ ] Décrivez vos offres dans `useSubscriptionPlanDetails.hook.ts`, et essayez un paiement avec les clés de test Stripe.
+- [ ] Remplissez `packages/website/src/site.config.ts` : les pages légales signalent « à compléter » ce qui manque. Faites
+      relire leur texte par un juriste.
+- [ ] Fixez vos prix dans `packages/backend/apps/finances/plans.json` (29 € par mois est un exemple), décrivez vos offres
+      dans `useSubscriptionPlanDetails.hook.ts` et `packages/website/src/content`, puis essayez un paiement avec les clés
+      de test Stripe.
 - [ ] Faites réaliser un audit de sécurité externe.
 
 ## Où trouver quoi
@@ -148,7 +175,9 @@ Le [guide VPS](packages/internal/docs/docs/deployment/vps.mdx) couvre le DNS, le
 | Dossier                                   | Contenu                                                      |
 | ----------------------------------------- | ------------------------------------------------------------ |
 | `packages/backend`                        | API Django : GraphQL pour l'interface, REST pour vos clients |
-| `packages/webapp`, `packages/webapp-libs` | Interface React                                              |
+| `packages/webapp`, `packages/webapp-libs` | Application React                                            |
+| `packages/website`                        | Site vitrine : textes dans `src/content`                     |
+| `packages/backend/apps/console`           | Console opérateur, côté serveur                              |
 | `packages/infra`, `packages/workers`      | Déploiement AWS                                              |
 | `packages/internal/docs/docs`             | Documentation, en anglais                                    |
 | `scripts/vps`, `scripts/brand`            | Mise en ligne, changement d'identité                         |
@@ -163,7 +192,7 @@ pnpm saas backend shell
 exit
 
 uvx playwright@1.63.0 install chromium
-DEMO_PASSWORD="un-mot-de-passe" uv run scripts/screenshots/capture.py
+DEMO_PASSWORD="un-mot-de-passe" uv run scripts/screenshots/capture.py --website-url http://localhost:4321
 ```
 
 ## Règle à respecter pour vos données

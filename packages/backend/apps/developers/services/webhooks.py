@@ -43,7 +43,7 @@ def emit(tenant_id, event_type: str, data: dict) -> None:
 
 def _create_deliveries(tenant_id, event_type, data):
     endpoints = models.WebhookEndpoint.objects.filter(
-        tenant_id=tenant_id, is_active=True, events__contains=[event_type]
+        tenant_id=tenant_id, tenant__suspended_at__isnull=True, is_active=True, events__contains=[event_type]
     )
     for endpoint in endpoints:
         create_delivery(endpoint, event_type, data)
@@ -83,9 +83,12 @@ def retry(delivery) -> None:
 
 def attempt(delivery_id: str) -> None:
     now = timezone.now()
-    # Only one worker can claim a delivery that is due
+    # Only one worker can claim a delivery that is due. Those of a suspended organization wait for its reactivation
     claimed = models.WebhookDelivery.objects.filter(
-        pk=delivery_id, status=constants.DeliveryStatus.PENDING, next_attempt_at__lte=now
+        pk=delivery_id,
+        status=constants.DeliveryStatus.PENDING,
+        next_attempt_at__lte=now,
+        endpoint__tenant__suspended_at=None,
     ).update(next_attempt_at=now + timedelta(seconds=constants.CLAIM_SECONDS))
     if not claimed:
         return

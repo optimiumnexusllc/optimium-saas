@@ -5,6 +5,7 @@ interface ImportMetaEnv {
   readonly VITE_ENVIRONMENT_NAME: string;
   readonly VITE_SENTRY_DSN: string;
   readonly VITE_WEB_APP_URL: string;
+  readonly VITE_WEBSITE_URL?: string;
   readonly VITE_EMAIL_ASSETS_URL: string;
   readonly VITE_CONTENTFUL_SPACE: string;
   readonly VITE_CONTENTFUL_ENV: string;

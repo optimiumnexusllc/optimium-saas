@@ -1,0 +1,17 @@
+---
+import { CONTENT } from '../content';
+import type { Language } from '../routes';
+
+type Props = { value: string; language: Language };
+const { value, language } = Astro.props;
+---
+
+{value || <mark>{CONTENT[language].toComplete}</mark>}
+
+<style>
+  mark {
+    padding: 0.1em 0.4em;
+    background: #ffe28a;
+    color: #3d2c00;
+  }
+</style>

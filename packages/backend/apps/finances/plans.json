@@ -1,0 +1,9 @@
+{
+  "free_plan": { "unitAmount": 0, "currency": "eur", "interval": "month" },
+  "monthly_plan": {
+    "unitAmount": 2900,
+    "currency": "eur",
+    "interval": "month"
+  },
+  "yearly_plan": { "unitAmount": 29000, "currency": "eur", "interval": "year" }
+}

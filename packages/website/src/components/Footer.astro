@@ -1,0 +1,56 @@
+---
+import { CONTENT } from '../content';
+import { APP_URL, BRAND } from '../env';
+import { ROUTES, type Language } from '../routes';
+import { company } from '../site.config';
+
+type Props = { language: Language };
+const { language } = Astro.props;
+const { nav } = CONTENT[language];
+const pages = ['features', 'security', 'pricing', 'contact'] as const;
+const legal = ['legal', 'privacy', 'terms'] as const;
+---
+
+<footer>
+  <div class="wrap">
+    <p class="name">{company.name || BRAND.name}</p>
+    <nav aria-label={nav.footer}>
+      <ul>
+        {pages.map((name) => <li><a href={ROUTES[name][language]}>{nav[name]}</a></li>)}
+        <li><a href={`${APP_URL}/${language}/auth/signup`}>{nav.signUp}</a></li>
+      </ul>
+      <ul>{legal.map((name) => <li><a href={ROUTES[name][language]}>{nav[name]}</a></li>)}</ul>
+    </nav>
+  </div>
+</footer>
+
+<style>
+  footer {
+    border-top: 1px solid var(--line);
+    font-size: 0.95rem;
+  }
+
+  .wrap {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 2rem 4rem;
+    padding-block: 2.5rem 3.5rem;
+  }
+
+  .name {
+    font-weight: 620;
+  }
+
+  nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.5rem 4rem;
+  }
+
+  a {
+    display: inline-block;
+    padding-block: 0.3rem;
+    color: var(--ink);
+  }
+</style>

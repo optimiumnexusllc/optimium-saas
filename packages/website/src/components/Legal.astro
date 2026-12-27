@@ -1,0 +1,104 @@
+---
+import { CONTENT } from '../content';
+import type { Language } from '../routes';
+import { legalUpdatedAt } from '../site.config';
+
+type Props = { language: Language; title: string };
+const { language, title } = Astro.props;
+const { updated } = CONTENT[language];
+const date = new Intl.DateTimeFormat(language, { dateStyle: 'long', timeZone: 'UTC' }).format(new Date(legalUpdatedAt));
+---
+
+<article class="wrap">
+  <h1>{title}</h1>
+  <p class="soft">{updated} <time datetime={legalUpdatedAt}>{date}</time></p>
+  <slot />
+</article>
+
+<style>
+  article {
+    padding-block: clamp(3rem, 7vw, 5rem) clamp(4rem, 9vw, 7rem);
+  }
+
+  h1 {
+    margin-bottom: 1rem;
+    font-size: clamp(2rem, 1.4rem + 2.4vw, 3rem);
+  }
+
+  article :global(h2) {
+    margin-top: 2.75rem;
+    font-size: 1.4rem;
+  }
+
+  article :global(p),
+  article :global(ul),
+  article :global(dl) {
+    margin-top: 0.9rem;
+  }
+
+  article :global(ul) {
+    padding-left: 1.2rem;
+    list-style: disc;
+  }
+
+  article :global(li) {
+    margin-top: 0.4rem;
+  }
+
+  article :global(dl) {
+    display: grid;
+    grid-template-columns: minmax(0, 14rem) minmax(0, 1fr);
+    gap: 0.5rem 2rem;
+    max-width: 52rem;
+  }
+
+  article :global(dt) {
+    font-weight: 620;
+  }
+
+  article :global(table) {
+    width: 100%;
+    margin-top: 1.25rem;
+    border-collapse: collapse;
+    text-align: left;
+  }
+
+  article :global(:is(th, td)) {
+    padding: 0.8rem 1.25rem 0.8rem 0;
+    border-top: 1px solid var(--line);
+    vertical-align: top;
+  }
+
+  article :global(th) {
+    font-weight: 620;
+  }
+
+  @media (max-width: 48rem) {
+    article :global(dl) {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 0.1rem;
+    }
+
+    article :global(dd) {
+      margin-bottom: 0.9rem;
+    }
+
+    article :global(:is(table, tbody, tr, th, td)) {
+      display: block;
+    }
+
+    article :global(thead) {
+      display: none;
+    }
+
+    article :global(tr) {
+      padding-block: 0.9rem;
+      border-top: 1px solid var(--line);
+    }
+
+    article :global(:is(th, td)) {
+      padding: 0.1rem 0;
+      border: 0;
+    }
+  }
+</style>

@@ -1,2 +1,4 @@
 packages:
   - "packages/**"
+  # It has its own lockfile: the versions that Astro needs must not change those of the app
+  - "!packages/website"

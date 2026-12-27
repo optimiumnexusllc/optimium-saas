@@ -1,0 +1,147 @@
+---
+import { CONTENT } from '../content';
+import { ROUTES, type Language } from '../routes';
+import { company } from '../site.config';
+
+type Props = { language: Language };
+const { language } = Astro.props;
+const { contact } = CONTENT[language];
+---
+
+<div class="wrap page-head">
+  <h1>{contact.title}</h1>
+  <p class="lead soft">{contact.lead}</p>
+</div>
+<div class="wrap">
+  <form
+    action="/api/contact/"
+    method="post"
+    novalidate
+    data-errors={JSON.stringify(contact.errors)}
+    data-sending={contact.sending}
+    data-sent={contact.sent}
+  >
+    <div class="field">
+      <label for="name">{contact.name}</label>
+      <input id="name" name="name" autocomplete="name" required maxlength="100" aria-describedby="name-error" />
+      <p id="name-error" class="error"></p>
+    </div>
+    <div class="field">
+      <label for="email">{contact.email}</label>
+      <input
+        id="email"
+        name="email"
+        type="email"
+        autocomplete="email"
+        required
+        maxlength="254"
+        aria-describedby="email-error"
+      />
+      <p id="email-error" class="error"></p>
+    </div>
+    <div class="field">
+      <label for="company">{contact.company} <span class="soft">({contact.optional})</span></label>
+      <input id="company" name="company" autocomplete="organization" maxlength="100" aria-describedby="company-error" />
+      <p id="company-error" class="error"></p>
+    </div>
+    <div class="field">
+      <label for="message">{contact.message}</label>
+      <textarea id="message" name="message" rows="7" required maxlength="5000" aria-describedby="message-error"
+      ></textarea>
+      <p id="message-error" class="error"></p>
+    </div>
+    <div class="trap" aria-hidden="true">
+      <label for="website">{contact.trap}</label>
+      <input id="website" name="website" tabindex="-1" autocomplete="off" />
+    </div>
+    <p class="soft">
+      {contact.privacy}
+      <a href={ROUTES.privacy[language]}>{contact.privacyLink}</a>
+    </p>
+    <noscript>
+      <p>
+        {contact.noScript}
+        {company.email && <a href={`mailto:${company.email}`}>{company.email}</a>}
+      </p>
+    </noscript>
+    <button class="button" type="submit">{contact.submit}</button>
+    <p class="status" role="status" tabindex="-1"></p>
+  </form>
+</div>
+
+<script>
+  import '../scripts/contact';
+</script>
+
+<style>
+  form {
+    display: grid;
+    gap: 1.5rem;
+    max-width: 38rem;
+    padding-bottom: clamp(4rem, 9vw, 7rem);
+  }
+
+  label {
+    display: block;
+    margin-bottom: 0.4rem;
+    font-weight: 620;
+  }
+
+  label span {
+    font-weight: 400;
+  }
+
+  input,
+  textarea {
+    width: 100%;
+    padding: 0.75rem 0.9rem;
+    border: 2px solid color-mix(in oklab, var(--brand) 55%, white);
+    border-radius: 4px;
+    background: white;
+    color: inherit;
+    font: inherit;
+  }
+
+  textarea {
+    resize: vertical;
+  }
+
+  input:focus-visible,
+  textarea:focus-visible {
+    border-color: var(--brand);
+    outline-color: var(--brand);
+    outline-offset: 0;
+  }
+
+  [aria-invalid='true'] {
+    border-color: #a4262c;
+  }
+
+  .error {
+    color: #a4262c;
+  }
+
+  .error:not(:empty) {
+    margin-top: 0.4rem;
+  }
+
+  .trap {
+    position: absolute;
+    left: -100vw;
+  }
+
+  .button {
+    justify-self: start;
+  }
+
+  .status:not(:empty) {
+    padding: 1rem 1.25rem;
+    border-left: 4px solid var(--brand);
+    background: var(--tint);
+  }
+
+  .status[data-failed] {
+    border-color: #a4262c;
+    background: #fbeeee;
+  }
+</style>

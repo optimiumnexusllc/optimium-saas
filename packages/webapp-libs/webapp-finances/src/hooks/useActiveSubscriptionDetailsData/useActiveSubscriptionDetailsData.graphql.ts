@@ -14,6 +14,7 @@ export const subscriptionActiveSubscriptionFragment = gql(/* GraphQL */ `
             name
           }
           unitAmount
+          currency
           id
         }
         quantity

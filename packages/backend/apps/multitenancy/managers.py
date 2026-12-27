@@ -4,6 +4,10 @@ from .constants import TenantType, TenantUserRole
 
 
 class TenantManager(models.Manager):
+    def active(self):
+        """Organizations that an operator has not suspended."""
+        return self.filter(suspended_at__isnull=True)
+
     def get_or_create_user_default_tenant(self, user):
         """
         Retrieves or creates a default tenant for a given user, ensuring that there is

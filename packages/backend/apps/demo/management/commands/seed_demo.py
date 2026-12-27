@@ -3,11 +3,14 @@ import secrets
 from datetime import timedelta
 
 from django.conf import settings
+from django.contrib.auth.models import Group
 from django.core.management.base import BaseCommand, CommandError
 from django.db import transaction
 from django.utils import timezone
 from graphql_relay import to_global_id
 
+from apps.console.constants import OperatorActionType
+from apps.console.models import ContactMessage, OperatorAction
 from apps.demo.models import CrudDemoItem
 from apps.developers.constants import ApiScope, DeliveryStatus, WebhookEvent
 from apps.developers.models import ApiKey, WebhookDelivery, WebhookEndpoint
@@ -24,6 +27,7 @@ from apps.multitenancy.permissions import create_system_roles_for_tenant
 from apps.notifications.models import Notification
 from apps.sso.models import TenantSSOConnection, VerifiedDomain
 from apps.users.models import User, UserProfile
+from common.acl.helpers import CommonGroups
 
 ORGANIZATION = "Atelier Lumen"
 DOMAIN = "atelier-lumen.example"
@@ -48,6 +52,41 @@ CUSTOM_ROLES = {
     "Comptabilité": ("Consulte et gère la facturation", RoleColor.ORANGE, ["billing.view", "billing.manage"]),
 }
 
+# What the operator console shows: the other customers of the platform, and the person who looks after them
+OPERATOR = "alex.martin@equipe.example"
+# scripts/screenshots/capture.py computes the codes of this account from the same value
+OPERATOR_OTP_SECRET = base64.b32encode(b"demonstration-only--").decode()
+# (organization, first name, last name, age in days, suspended)
+CUSTOMERS = [
+    ("Cabinet Verne", "Paul", "Verne", 1, False),
+    ("Studio Nord", "Nora", "Lind", 3, False),
+    ("Boulangerie Tissot", "Marc", "Tissot", 6, True),
+    ("Clinique des Tilleuls", "Sofia", "Marques", 9, False),
+    ("Menuiserie Alba", "Enzo", "Alba", 14, False),
+    ("Librairie du Port", "Anne", "Le Gall", 19, False),
+    ("Garage Ferrand", "Luc", "Ferrand", 24, False),
+]
+MESSAGES = [
+    (
+        "Camille Roux",
+        "camille.roux@agence-roux.example",
+        "Agence Roux",
+        "Bonjour, nous sommes douze et nous utilisons déjà Okta. "
+        "Pouvez-vous nous montrer comment relier notre annuaire ?",
+        2,
+        False,
+    ),
+    (
+        "Yanis Haddad",
+        "yanis@haddad-transport.example",
+        "Haddad Transport",
+        "Est-il possible de payer par virement pour un abonnement annuel ?",
+        26,
+        False,
+    ),
+    ("Lucie Weber", "lucie.weber@mairie-valmont.example", "", "Merci pour la démonstration de jeudi.", 70, True),
+]
+
 
 class Command(BaseCommand):
     help = "Create a fictional organization to try the application or take screenshots. Refused in production."
@@ -60,24 +99,86 @@ class Command(BaseCommand):
             raise CommandError("Demo accounts are only created when ENVIRONMENT_NAME is local or test.")
         with transaction.atomic():
             User.objects.filter(email__endswith=f"@{DOMAIN}").delete()
+            User.objects.filter(email__in=[OPERATOR, *(self.customer_email(*item[:3]) for item in CUSTOMERS)]).delete()
             tenant, people = self.create_organization(options["password"])
             self.create_content(tenant, people)
             self.create_developer_data(tenant, people[0])
             self.create_audit_trail(tenant, people)
             self.create_sso(tenant)
+            self.create_platform(options["password"])
         self.stdout.write(self.style.SUCCESS(f"Sign in as {people[0].email}"))
 
-    def create_organization(self, password):
-        users = []
-        for first_name, last_name, *_ in PEOPLE:
-            email = f"{first_name}.{last_name}@{DOMAIN}".lower().replace("è", "e")
-            user = User.objects.create_user(email=email, password=password)
-            user.is_confirmed = True
-            user.save()
-            UserProfile.objects.update_or_create(
-                user=user, defaults={"first_name": first_name, "last_name": last_name, "language": "fr"}
+    @staticmethod
+    def create_user(email, password, first_name, last_name):
+        user = User.objects.create_user(email=email, password=password)
+        user.is_confirmed = True
+        user.save()
+        UserProfile.objects.update_or_create(
+            user=user, defaults={"first_name": first_name, "last_name": last_name, "language": "fr"}
+        )
+        return user
+
+    @staticmethod
+    def customer_email(organization, first_name, last_name):
+        return f"{first_name}.{last_name}@{organization}.example".lower().replace(" ", "-")
+
+    def create_platform(self, password):
+        now = timezone.now()
+        operator = self.create_user(OPERATOR, password, "Alex", "Martin")
+        operator.otp_base32, operator.otp_enabled, operator.otp_verified = OPERATOR_OTP_SECRET, True, True
+        operator.save()
+        operator.groups.add(Group.objects.get_or_create(name=CommonGroups.Admin)[0])
+
+        # The log of the operators cannot be changed: only its first run writes here
+        is_first_run = not OperatorAction.objects.filter(target_label=OPERATOR).exists()
+        if is_first_run:
+            self.create_action(OperatorActionType.GRANT_OPERATOR, operator, OPERATOR, days=30)
+        for name, first_name, last_name, days, is_suspended in CUSTOMERS:
+            user = self.create_user(self.customer_email(name, first_name, last_name), password, first_name, last_name)
+            User.objects.filter(pk=user.pk).update(created=now - timedelta(days=days))
+            tenant = Tenant.objects.create(creator=user, name=name, type=TenantType.ORGANIZATION)
+            Tenant.objects.filter(pk=tenant.pk).update(
+                created_at=now - timedelta(days=days), suspended_at=now - timedelta(days=1) if is_suspended else None
             )
-            users.append(user)
+            TenantMembership.objects.create(
+                user=user, tenant=tenant, role=TenantUserRole.OWNER, creator=user, is_accepted=True
+            )
+            if is_suspended and is_first_run:
+                self.create_action(
+                    OperatorActionType.SUSPEND_ORGANIZATION,
+                    tenant,
+                    name,
+                    days=1,
+                    actor=operator,
+                    reason="Trois factures impayées, relances sans réponse",
+                )
+
+        ContactMessage.objects.filter(email__in=[item[1] for item in MESSAGES]).delete()
+        for name, email, company, text, hours, is_handled in MESSAGES:
+            message = ContactMessage.objects.create(
+                name=name, email=email, company=company, message=text, handled_at=now if is_handled else None
+            )
+            ContactMessage.objects.filter(pk=message.pk).update(created_at=now - timedelta(hours=hours))
+
+    @staticmethod
+    def create_action(action, target, label, days, actor=None, reason=""):
+        entry = OperatorAction.objects.create(
+            action=action,
+            actor=actor,
+            actor_email=actor.email if actor else "",
+            target_id=str(target.pk),
+            target_label=label,
+            reason=reason,
+        )
+        OperatorAction.objects.filter(pk=entry.pk).update(created_at=timezone.now() - timedelta(days=days))
+
+    def create_organization(self, password):
+        users = [
+            self.create_user(
+                f"{first_name}.{last_name}@{DOMAIN}".lower().replace("è", "e"), password, first_name, last_name
+            )
+            for first_name, last_name, *_ in PEOPLE
+        ]
         owner = users[0]
 
         tenant = Tenant.objects.create(

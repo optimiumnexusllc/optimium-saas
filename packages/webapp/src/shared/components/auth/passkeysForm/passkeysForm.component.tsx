@@ -161,6 +161,14 @@ export const PasskeysForm = () => {
         }),
       });
 
+      if (optionsResponse.status === 403) {
+        throw new Error(
+          intl.formatMessage({
+            defaultMessage: 'Sign out, then sign in again with your two-factor authentication to change this.',
+            id: 'Auth / Sign in again to change',
+          })
+        );
+      }
       if (!optionsResponse.ok) {
         throw new Error('Failed to get registration options from server');
       }

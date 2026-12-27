@@ -60,6 +60,9 @@ class Tenant(TimestampedMixin, models.Model):
         default=False,
         help_text="Enable action logging for this organization",
     )
+    suspended_at = models.DateTimeField(
+        null=True, blank=True, help_text="Set by an operator: nobody can use the organization until it is empty again"
+    )
 
     objects = TenantManager()
 
@@ -88,6 +91,10 @@ class Tenant(TimestampedMixin, models.Model):
                     counter += 1
                 else:
                     raise e
+
+    @property
+    def is_suspended(self) -> bool:
+        return self.suspended_at is not None
 
     @property
     def email(self):
@@ -628,7 +635,17 @@ def user_has_permission(user, tenant, permission_code):
 
     Supports wildcard matching in role permissions.
     """
+    from apps.finances.constants import PAID_PERMISSIONS
+    from apps.finances.services.subscriptions import is_on_free_plan
+
+    # SECURITY: reached for any tenant of the user, not only for the one that the middleware has checked
+    if tenant.is_suspended:
+        return False
+
     permissions = get_user_permissions_for_tenant(user, tenant)
+
+    if permission_code in PAID_PERMISSIONS and is_on_free_plan(tenant):
+        return False
 
     if permission_code in permissions:
         return True

@@ -404,120 +404,6 @@
   "AddCrudDemoItem / page title": {
     "defaultMessage": "添加 CRUD 示例项目"
   },
-  "Admin / Access Verified": {
-    "defaultMessage": "访问已验证"
-  },
-  "Admin / Admin Privileges": {
-    "defaultMessage": "您拥有管理员权限"
-  },
-  "Admin / Badge": {
-    "defaultMessage": "仅限管理员"
-  },
-  "Admin / Conditional Description": {
-    "defaultMessage": "根据用户权限显示或隐藏界面元素"
-  },
-  "Admin / Conditional Title": {
-    "defaultMessage": "条件渲染"
-  },
-  "Admin / Extending App Roles Description": {
-    "defaultMessage": "要添加新的应用级角色（如 MODERATOR），请更新以下文件："
-  },
-  "Admin / Extending App Roles Title": {
-    "defaultMessage": "应用级角色"
-  },
-  "Admin / Extending Description": {
-    "defaultMessage": "如何向系统添加自定义角色"
-  },
-  "Admin / Extending Tenant Roles Description": {
-    "defaultMessage": "要添加新的租户角色（如 VIEWER），请更新以下文件："
-  },
-  "Admin / Extending Tenant Roles Title": {
-    "defaultMessage": "租户级角色"
-  },
-  "Admin / Extending Title": {
-    "defaultMessage": "扩展角色"
-  },
-  "Admin / Feature 1 Description": {
-    "defaultMessage": "应用级角色（USER/ADMIN），用于在整个平台进行全局访问控制。"
-  },
-  "Admin / Feature 1 Title": {
-    "defaultMessage": "双层角色体系"
-  },
-  "Admin / Feature 2 Description": {
-    "defaultMessage": "多租户角色（OWNER/ADMIN/MEMBER），用于在每个组织内进行精细化访问控制。"
-  },
-  "Admin / Feature 2 Title": {
-    "defaultMessage": "租户级角色"
-  },
-  "Admin / Feature 3 Description": {
-    "defaultMessage": "声明式路由保护，支持自动重定向和基于角色的组件渲染。"
-  },
-  "Admin / Feature 3 Title": {
-    "defaultMessage": "受保护路由"
-  },
-  "Admin / Feature Multi Role Description": {
-    "defaultMessage": "使用数组语法允许多个角色"
-  },
-  "Admin / Feature Multi Role Title": {
-    "defaultMessage": "多角色支持"
-  },
-  "Admin / Feature Redirect Description": {
-    "defaultMessage": "未授权用户会被重定向到登录页或 404 页面"
-  },
-  "Admin / Feature Redirect Title": {
-    "defaultMessage": "自动重定向"
-  },
-  "Admin / Features Title": {
-    "defaultMessage": "内置安全特性"
-  },
-  "Admin / Files App Level": {
-    "defaultMessage": "应用级认证"
-  },
-  "Admin / Files Description": {
-    "defaultMessage": "用于理解和扩展基于角色的访问控制系统的重要文件"
-  },
-  "Admin / Files Tenant Level": {
-    "defaultMessage": "租户级认证"
-  },
-  "Admin / Files Title": {
-    "defaultMessage": "关键文件与位置"
-  },
-  "Admin / Hero Description": {
-    "defaultMessage": "此页面演示内置的基于角色访问控制系统。只有具有 ADMIN 角色的用户才能访问本页，普通用户会被自动重定向。"
-  },
-  "Admin / Hero Title": {
-    "defaultMessage": "基于角色的访问控制"
-  },
-  "Admin / How It Works Description": {
-    "defaultMessage": "此管理页面由配置了 Role.ADMIN 的 AuthRoute 组件进行保护。app.component.tsx 中的路由定义如下："
-  },
-  "Admin / How It Works Redirect": {
-    "defaultMessage": "当非管理员用户尝试访问 /admin 时，如果未登录会被自动重定向到登录页，如果已登录但不是管理员则会被重定向到 404 页面。"
-  },
-  "Admin / How It Works Title": {
-    "defaultMessage": "本页工作原理"
-  },
-  "Admin / Link Backend Docs": {
-    "defaultMessage": "后端 Users 文档"
-  },
-  "Admin / Link Tenancy Docs": {
-    "defaultMessage": "多租户文档"
-  },
-  "Admin / Pro Tip Description": {
-    "defaultMessage": "务必在后端也进行权限校验。前端检查只为提升体验，而不是安全边界。"
-  },
-  "Admin / Pro Tip Title": {
-    "defaultMessage": "专业提示"
-  },
-  "Admin / Route Protection Description": {
-    "defaultMessage": "使用 AuthRoute 包裹路由，根据用户角色限制访问"
-  },
-  "Admin / Route Protection Title": {
-    "defaultMessage": "路由保护"
-  },
-  "Admin / page title": {
-    "defaultMessage": "管理面板"
-  },
   "Allocations / Add": {
     "defaultMessage": "添加分配"
   },
@@ -3424,9 +3310,6 @@
   },
   "Home / Subscriptions / Title": {
     "defaultMessage": "订阅"
-  },
-  "Home / admin link": {
-    "defaultMessage": "管理面板"
   },
   "Home / close sidebar icon label": {
     "defaultMessage": "关闭菜单"

@@ -8,6 +8,8 @@ export const ENV = {
   ENVIRONMENT_NAME: process.env.VITE_ENVIRONMENT_NAME,
   SENTRY_DSN: process.env.VITE_SENTRY_DSN,
   WEB_APP_URL: process.env.VITE_WEB_APP_URL ?? '',
+  // Public website. Its legal pages replace those of the app when it is set
+  WEBSITE_URL: process.env.VITE_WEBSITE_URL ?? '',
   EMAIL_ASSETS_URL: process.env.VITE_EMAIL_ASSETS_URL ?? '/email-assets',
   PUBLIC_URL: process.env.PUBLIC_URL,
   CONTENTFUL_SPACE: process.env.VITE_CONTENTFUL_SPACE,

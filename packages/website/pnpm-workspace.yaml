@@ -1,0 +1,2 @@
+# Makes this folder independent from the workspace of the repository: see ../../pnpm-workspace.yaml
+packages: []

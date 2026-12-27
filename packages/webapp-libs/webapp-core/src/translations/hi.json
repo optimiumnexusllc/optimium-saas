@@ -404,120 +404,6 @@
   "AddCrudDemoItem / page title": {
     "defaultMessage": "CRUD उदाहरण आइटम जोड़ें"
   },
-  "Admin / Access Verified": {
-    "defaultMessage": "एक्सेस सत्यापित"
-  },
-  "Admin / Admin Privileges": {
-    "defaultMessage": "आपके पास admin विशेषाधिकार हैं"
-  },
-  "Admin / Badge": {
-    "defaultMessage": "केवल Admin"
-  },
-  "Admin / Conditional Description": {
-    "defaultMessage": "यूज़र permissions के आधार पर UI एलिमेंट दिखाएँ या छुपाएँ"
-  },
-  "Admin / Conditional Title": {
-    "defaultMessage": "कंडीशनल रेंडरिंग"
-  },
-  "Admin / Extending App Roles Description": {
-    "defaultMessage": "नया application-level role (जैसे MODERATOR) जोड़ने के लिए, इन फ़ाइलों को अपडेट करें:"
-  },
-  "Admin / Extending App Roles Title": {
-    "defaultMessage": "Application-Level Roles"
-  },
-  "Admin / Extending Description": {
-    "defaultMessage": "सिस्टम में कस्टम roles कैसे जोड़ें"
-  },
-  "Admin / Extending Tenant Roles Description": {
-    "defaultMessage": "नया tenant role (जैसे VIEWER) जोड़ने के लिए, इन फ़ाइलों को अपडेट करें:"
-  },
-  "Admin / Extending Tenant Roles Title": {
-    "defaultMessage": "Tenant-Level Roles"
-  },
-  "Admin / Extending Title": {
-    "defaultMessage": "Roles का विस्तार"
-  },
-  "Admin / Feature 1 Description": {
-    "defaultMessage": "पूरे प्लेटफ़ॉर्म पर ग्लोबल एक्सेस कंट्रोल के लिए एप्लिकेशन-स्तरीय roles (USER/ADMIN)।"
-  },
-  "Admin / Feature 1 Title": {
-    "defaultMessage": "टू-टियर Role सिस्टम"
-  },
-  "Admin / Feature 2 Description": {
-    "defaultMessage": "हर organization के भीतर सूक्ष्म एक्सेस कंट्रोल के लिए मल्टी-टेनेंट roles (OWNER/ADMIN/MEMBER)।"
-  },
-  "Admin / Feature 2 Title": {
-    "defaultMessage": "टेनेंट-स्तरीय Roles"
-  },
-  "Admin / Feature 3 Description": {
-    "defaultMessage": "डिक्लेरेटिव route प्रोटेक्शन, ऑटोमैटिक रीडायरेक्ट्स और role-आधारित component rendering।"
-  },
-  "Admin / Feature 3 Title": {
-    "defaultMessage": "प्रोटेक्टेड Routes"
-  },
-  "Admin / Feature Multi Role Description": {
-    "defaultMessage": "Array syntax के साथ कई roles की अनुमति दें"
-  },
-  "Admin / Feature Multi Role Title": {
-    "defaultMessage": "Multiple Role सपोर्ट"
-  },
-  "Admin / Feature Redirect Description": {
-    "defaultMessage": "अनधिकृत उपयोगकर्ताओं को login या 404 पेज पर रीडायरेक्ट किया जाता है"
-  },
-  "Admin / Feature Redirect Title": {
-    "defaultMessage": "ऑटोमैटिक रीडायरेक्ट्स"
-  },
-  "Admin / Features Title": {
-    "defaultMessage": "बिल्ट-इन सिक्योरिटी फ़ीचर्स"
-  },
-  "Admin / Files App Level": {
-    "defaultMessage": "एप्लिकेशन-स्तरीय Auth"
-  },
-  "Admin / Files Description": {
-    "defaultMessage": "Role-based access control सिस्टम को समझने और बढ़ाने के लिए महत्वपूर्ण फ़ाइलें"
-  },
-  "Admin / Files Tenant Level": {
-    "defaultMessage": "टेनेंट-स्तरीय Auth"
-  },
-  "Admin / Files Title": {
-    "defaultMessage": "मुख्य फ़ाइलें और लोकेशंस"
-  },
-  "Admin / Hero Description": {
-    "defaultMessage": "यह पेज बिल्ट-इन role-based access control सिस्टम को दर्शाता है। केवल ADMIN role वाले उपयोगकर्ता ही इस पेज तक पहुंच सकते हैं। सामान्य उपयोगकर्ताओं को अपने-आप रीडायरेक्ट कर दिया जाता है।"
-  },
-  "Admin / Hero Title": {
-    "defaultMessage": "Role-Based Access Control"
-  },
-  "Admin / How It Works Description": {
-    "defaultMessage": "यह admin पेज AuthRoute component द्वारा प्रोटेक्टेड है, जिसे Role.ADMIN के साथ कॉन्फ़िगर किया गया है। app.component.tsx में route डिफ़िनिशन इस तरह दिखती है:"
-  },
-  "Admin / How It Works Redirect": {
-    "defaultMessage": "जब कोई non-admin उपयोगकर्ता /admin एक्सेस करने की कोशिश करता है, तो उसे अपने-आप login पेज (अगर लॉगिन नहीं है) या 404 पेज (अगर लॉगिन है लेकिन admin नहीं है) पर रीडायरेक्ट कर दिया जाता है।"
-  },
-  "Admin / How It Works Title": {
-    "defaultMessage": "यह पेज कैसे काम करता है"
-  },
-  "Admin / Link Backend Docs": {
-    "defaultMessage": "Backend Users Docs"
-  },
-  "Admin / Link Tenancy Docs": {
-    "defaultMessage": "Multi-Tenancy Docs"
-  },
-  "Admin / Pro Tip Description": {
-    "defaultMessage": "हमेशा backend पर भी permissions वेरिफ़ाई करें। Frontend चेक UX के लिए हैं, सिक्योरिटी के लिए नहीं।"
-  },
-  "Admin / Pro Tip Title": {
-    "defaultMessage": "Pro Tip"
-  },
-  "Admin / Route Protection Description": {
-    "defaultMessage": "उपयोगकर्ता भूमिकाओं के आधार पर पहुँच सीमित करने के लिए अपनी routes को AuthRoute से wrap करें"
-  },
-  "Admin / Route Protection Title": {
-    "defaultMessage": "Routes की सुरक्षा"
-  },
-  "Admin / page title": {
-    "defaultMessage": "Admin Panel"
-  },
   "Allocations / Add": {
     "defaultMessage": "आवंटन जोड़ें"
   },
@@ -3424,9 +3310,6 @@
   },
   "Home / Subscriptions / Title": {
     "defaultMessage": "Subscriptions"
-  },
-  "Home / admin link": {
-    "defaultMessage": "Admin panel"
   },
   "Home / close sidebar icon label": {
     "defaultMessage": "मेनू बंद करें"

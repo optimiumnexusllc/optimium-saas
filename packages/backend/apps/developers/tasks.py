@@ -16,7 +16,9 @@ def deliver_webhook(delivery_id: str):
 def send_due_webhooks():
     """Every minute: retries, and deliveries whose first task was lost."""
     due = models.WebhookDelivery.objects.filter(
-        status=constants.DeliveryStatus.PENDING, next_attempt_at__lte=timezone.now()
+        status=constants.DeliveryStatus.PENDING,
+        next_attempt_at__lte=timezone.now(),
+        endpoint__tenant__suspended_at=None,
     )
     for pk in due.order_by("next_attempt_at").values_list("pk", flat=True)[:500]:
         deliver_webhook.delay(str(pk))

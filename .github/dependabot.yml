@@ -6,7 +6,7 @@ updates:
     groups:
       python: { update-types: [minor, patch] }
   - package-ecosystem: npm
-    directory: /
+    directories: [/, /packages/website]
     schedule: { interval: weekly }
     groups:
       javascript: { update-types: [minor, patch] }
@@ -16,7 +16,7 @@ updates:
     groups:
       actions: { patterns: ["*"] }
   - package-ecosystem: docker
-    directories: [/packages/backend, /packages/webapp]
+    directories: [/packages/backend, /packages/webapp, /packages/website]
     schedule: { interval: monthly }
     # A new Python or Node version is a migration: change it by hand, together with CI and the documentation
     ignore:

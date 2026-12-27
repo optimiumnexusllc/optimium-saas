@@ -43,9 +43,9 @@ def create_backup(self, tenant_id: str, config_id: str = None, scheduled_at: str
     logger.info(f"Starting backup for tenant {tenant_id}")
 
     try:
-        tenant = Tenant.objects.get(pk=tenant_id)
+        tenant = Tenant.objects.active().get(pk=tenant_id)
     except Tenant.DoesNotExist:
-        logger.error(f"Tenant {tenant_id} not found")
+        logger.error(f"Tenant {tenant_id} not found or suspended")
         return {"error": "Tenant not found", "success": False}
 
     # Load backup config if provided
@@ -317,7 +317,7 @@ def restore_backup(self, backup_record_id: str, restore_record_id: str, conflict
         return {"error": "Restore record not found", "success": False}
 
     try:
-        backup_record = BackupRecord.objects.get(pk=backup_record_id)
+        backup_record = BackupRecord.objects.get(pk=backup_record_id, tenant__suspended_at=None)
     except BackupRecord.DoesNotExist:
         logger.error(f"BackupRecord {backup_record_id} not found")
         restore_record.status = RestoreRecord.Status.FAILED

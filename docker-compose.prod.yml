@@ -22,7 +22,7 @@ x-backend: &backend
 
 x-backend-environment: &backend-environment
   DJANGO_DEBUG: "False"
-  DJANGO_ALLOWED_HOSTS: ${DOMAIN:?run ./scripts/vps/init.sh},localhost,backend
+  DJANGO_ALLOWED_HOSTS: ${DOMAIN:?run ./scripts/vps/init.sh},app.${DOMAIN},localhost,backend
   ENVIRONMENT_NAME: production
   PARENT_HOST: ${DOMAIN}
   PORT: "5001"
@@ -38,12 +38,13 @@ x-backend-environment: &backend-environment
   STORAGE_BACKEND: ${STORAGE_BACKEND:-local}
   MEDIA_ROOT: /app/media
   MEDIA_URL: /media/
-  WEB_APP_URL: https://${DOMAIN}
-  API_URL: https://${DOMAIN}
-  VITE_WEB_APP_URL: https://${DOMAIN}
-  VITE_EMAIL_ASSETS_URL: https://${DOMAIN}/email-assets
-  CSRF_TRUSTED_ORIGINS: https://${DOMAIN}
-  SOCIAL_AUTH_ALLOWED_REDIRECT_HOSTS: ${DOMAIN}
+  # The website is on DOMAIN, the app on app.DOMAIN
+  WEB_APP_URL: https://app.${DOMAIN}
+  API_URL: https://app.${DOMAIN}
+  VITE_WEB_APP_URL: https://app.${DOMAIN}
+  VITE_EMAIL_ASSETS_URL: https://app.${DOMAIN}/email-assets
+  CSRF_TRUSTED_ORIGINS: https://app.${DOMAIN}
+  SOCIAL_AUTH_ALLOWED_REDIRECT_HOSTS: app.${DOMAIN}
   MCP_SERVER_URL: ${MCP_SERVER_URL:-}
   STRIPE_CHECKS_ENABLED: ${STRIPE_CHECKS_ENABLED:-False}
 
@@ -58,6 +59,7 @@ services:
       ACME_EMAIL: ${ACME_EMAIL:?}
       BACKEND_UPSTREAM: backend:5001
       WEBAPP_UPSTREAM: webapp:80
+      WEBSITE_UPSTREAM: website:8080
     volumes:
       - ./deploy/caddy/Caddyfile:/etc/caddy/Caddyfile:ro
       - caddy_data:/data
@@ -69,6 +71,7 @@ services:
     depends_on:
       backend: { condition: service_healthy }
       webapp: { condition: service_started }
+      website: { condition: service_started }
 
   webapp:
     <<: *service
@@ -79,13 +82,30 @@ services:
       args:
         # Same origin as the web app: no CORS, first-party cookies
         VITE_BASE_API_URL: /api
-        VITE_WEB_APP_URL: https://${DOMAIN}
+        VITE_WEB_APP_URL: https://app.${DOMAIN}
+        VITE_WEBSITE_URL: https://${DOMAIN}
         VITE_STRIPE_PUBLISHABLE_KEY: ${VITE_STRIPE_PUBLISHABLE_KEY:-}
         VITE_SENTRY_DSN: ${VITE_SENTRY_DSN:-}
         # A login button is only shown when its provider is configured
         VITE_ENABLE_GOOGLE_LOGIN: ${SOCIAL_AUTH_GOOGLE_OAUTH2_KEY:+true}
         VITE_ENABLE_FACEBOOK_LOGIN: ${SOCIAL_AUTH_FACEBOOK_KEY:+true}
     networks: [egress]
+
+  # Static files only: it holds no secret
+  website:
+    <<: *service
+    image: saas-website:local
+    build:
+      context: .
+      dockerfile: packages/website/Dockerfile
+      args:
+        SITE_URL: https://${DOMAIN}
+        APP_URL: https://app.${DOMAIN}
+    networks: [egress]
+    read_only: true
+    cap_drop: [ALL]
+    # Its port does not need it, but the program of the Caddy image cannot start without it
+    cap_add: [NET_BIND_SERVICE]
 
   backend:
     <<: *backend

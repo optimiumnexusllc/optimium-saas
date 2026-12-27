@@ -404,120 +404,6 @@
   "AddCrudDemoItem / page title": {
     "defaultMessage": "Dodaj przykładowy element CRUD"
   },
-  "Admin / Access Verified": {
-    "defaultMessage": "Dostęp zweryfikowany"
-  },
-  "Admin / Admin Privileges": {
-    "defaultMessage": "Masz uprawnienia administratora"
-  },
-  "Admin / Badge": {
-    "defaultMessage": "Tylko dla administratora"
-  },
-  "Admin / Conditional Description": {
-    "defaultMessage": "Pokazuj lub ukrywaj elementy interfejsu na podstawie uprawnień użytkownika"
-  },
-  "Admin / Conditional Title": {
-    "defaultMessage": "Renderowanie warunkowe"
-  },
-  "Admin / Extending App Roles Description": {
-    "defaultMessage": "Aby dodać nową rolę na poziomie aplikacji (np. MODERATOR), zaktualizuj te pliki:"
-  },
-  "Admin / Extending App Roles Title": {
-    "defaultMessage": "Role na poziomie aplikacji"
-  },
-  "Admin / Extending Description": {
-    "defaultMessage": "Jak dodać własne role do systemu"
-  },
-  "Admin / Extending Tenant Roles Description": {
-    "defaultMessage": "Aby dodać nową rolę najemcy (np. VIEWER), zaktualizuj te pliki:"
-  },
-  "Admin / Extending Tenant Roles Title": {
-    "defaultMessage": "Role na poziomie najemcy"
-  },
-  "Admin / Extending Title": {
-    "defaultMessage": "Rozszerzanie ról"
-  },
-  "Admin / Feature 1 Description": {
-    "defaultMessage": "Role na poziomie aplikacji (USER/ADMIN) do globalnego zarządzania dostępem w całej platformie."
-  },
-  "Admin / Feature 1 Title": {
-    "defaultMessage": "Dwupoziomowy system ról"
-  },
-  "Admin / Feature 2 Description": {
-    "defaultMessage": "Role wielodostępowe (OWNER/ADMIN/MEMBER) do szczegółowego zarządzania dostępem w każdej organizacji."
-  },
-  "Admin / Feature 2 Title": {
-    "defaultMessage": "Role na poziomie tenantów"
-  },
-  "Admin / Feature 3 Description": {
-    "defaultMessage": "Deklaratywna ochrona tras z automatycznymi przekierowaniami i renderowaniem komponentów na podstawie ról."
-  },
-  "Admin / Feature 3 Title": {
-    "defaultMessage": "Chronione trasy"
-  },
-  "Admin / Feature Multi Role Description": {
-    "defaultMessage": "Zezwalaj na wiele ról z użyciem składni tablicowej"
-  },
-  "Admin / Feature Multi Role Title": {
-    "defaultMessage": "Obsługa wielu ról"
-  },
-  "Admin / Feature Redirect Description": {
-    "defaultMessage": "Nieautoryzowani użytkownicy są przekierowywani na stronę logowania lub 404"
-  },
-  "Admin / Feature Redirect Title": {
-    "defaultMessage": "Automatyczne przekierowania"
-  },
-  "Admin / Features Title": {
-    "defaultMessage": "Wbudowane funkcje bezpieczeństwa"
-  },
-  "Admin / Files App Level": {
-    "defaultMessage": "Uwierzytelnianie na poziomie aplikacji"
-  },
-  "Admin / Files Description": {
-    "defaultMessage": "Kluczowe pliki do zrozumienia i rozszerzania systemu kontroli dostępu opartego na rolach"
-  },
-  "Admin / Files Tenant Level": {
-    "defaultMessage": "Uwierzytelnianie na poziomie tenantów"
-  },
-  "Admin / Files Title": {
-    "defaultMessage": "Kluczowe pliki i lokalizacje"
-  },
-  "Admin / Hero Description": {
-    "defaultMessage": "Ta strona demonstruje wbudowany system kontroli dostępu opartej na rolach. Tylko użytkownicy z rolą ADMIN mają do niej dostęp. Zwykli użytkownicy są automatycznie przekierowywani."
-  },
-  "Admin / Hero Title": {
-    "defaultMessage": "Kontrola dostępu oparta na rolach"
-  },
-  "Admin / How It Works Description": {
-    "defaultMessage": "Ta strona administracyjna jest chroniona przez komponent AuthRoute skonfigurowany z Role.ADMIN. Definicja trasy w app.component.tsx wygląda tak:"
-  },
-  "Admin / How It Works Redirect": {
-    "defaultMessage": "Gdy użytkownik bez uprawnień administratora próbuje wejść na /admin, jest automatycznie przekierowywany na stronę logowania (jeśli nie jest zalogowany) lub stronę 404 (jeśli jest zalogowany, ale nie jest administratorem)."
-  },
-  "Admin / How It Works Title": {
-    "defaultMessage": "Jak działa ta strona"
-  },
-  "Admin / Link Backend Docs": {
-    "defaultMessage": "Dokumentacja Backend Users"
-  },
-  "Admin / Link Tenancy Docs": {
-    "defaultMessage": "Dokumentacja Multi-Tenancy"
-  },
-  "Admin / Pro Tip Description": {
-    "defaultMessage": "Zawsze weryfikuj uprawnienia także w backendzie. Sprawdzenia w frontendzie służą UX, a nie bezpieczeństwu."
-  },
-  "Admin / Pro Tip Title": {
-    "defaultMessage": "Wskazówka"
-  },
-  "Admin / Route Protection Description": {
-    "defaultMessage": "Owiń swoje trasy komponentem AuthRoute, aby ograniczyć dostęp na podstawie ról użytkowników"
-  },
-  "Admin / Route Protection Title": {
-    "defaultMessage": "Ochrona tras"
-  },
-  "Admin / page title": {
-    "defaultMessage": "Panel administracyjny"
-  },
   "Allocations / Add": {
     "defaultMessage": "Dodaj przydział"
   },
@@ -3424,9 +3310,6 @@
   },
   "Home / Subscriptions / Title": {
     "defaultMessage": "Subskrypcje"
-  },
-  "Home / admin link": {
-    "defaultMessage": "Panel administracyjny"
   },
   "Home / close sidebar icon label": {
     "defaultMessage": "Zamknij menu"

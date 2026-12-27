@@ -485,119 +485,311 @@
   "AddCrudDemoItem / page title": {
     "defaultMessage": "Add CRUD Example Item"
   },
-  "Admin / Access Verified": {
-    "defaultMessage": "Access Verified"
+  "Admin / Action column": {
+    "defaultMessage": "Action"
   },
-  "Admin / Admin Privileges": {
-    "defaultMessage": "You have admin privileges"
+  "Admin / Action grant operator": {
+    "defaultMessage": "Operator added"
   },
-  "Admin / Badge": {
-    "defaultMessage": "Admin Only"
+  "Admin / Action log tab": {
+    "defaultMessage": "Action log"
   },
-  "Admin / Conditional Description": {
-    "defaultMessage": "Show or hide UI elements based on user permissions"
+  "Admin / Action reactivate organization": {
+    "defaultMessage": "Organization reactivated"
   },
-  "Admin / Conditional Title": {
-    "defaultMessage": "Conditional Rendering"
+  "Admin / Action reactivate user": {
+    "defaultMessage": "User reactivated"
   },
-  "Admin / Extending App Roles Description": {
-    "defaultMessage": "To add a new application-level role (like MODERATOR), update these files:"
+  "Admin / Action revoke operator": {
+    "defaultMessage": "Operator removed"
   },
-  "Admin / Extending App Roles Title": {
-    "defaultMessage": "Application-Level Roles"
+  "Admin / Action suspend organization": {
+    "defaultMessage": "Organization suspended"
   },
-  "Admin / Extending Description": {
-    "defaultMessage": "How to add custom roles to the system"
+  "Admin / Action suspend user": {
+    "defaultMessage": "User suspended"
   },
-  "Admin / Extending Tenant Roles Description": {
-    "defaultMessage": "To add a new tenant role (like VIEWER), update these files:"
+  "Admin / Actions column": {
+    "defaultMessage": "Actions"
   },
-  "Admin / Extending Tenant Roles Title": {
-    "defaultMessage": "Tenant-Level Roles"
+  "Admin / Active status": {
+    "defaultMessage": "Active"
   },
-  "Admin / Extending Title": {
-    "defaultMessage": "Extending Roles"
+  "Admin / Answer message": {
+    "defaultMessage": "Write to {email}"
   },
-  "Admin / Feature 1 Description": {
-    "defaultMessage": "Application-level roles (USER/ADMIN) for global access control across the entire platform."
+  "Admin / Back to organizations": {
+    "defaultMessage": "Back to the organizations"
   },
-  "Admin / Feature 1 Title": {
-    "defaultMessage": "Two-Tier Role System"
+  "Admin / By column": {
+    "defaultMessage": "By"
   },
-  "Admin / Feature 2 Description": {
-    "defaultMessage": "Multi-tenant roles (OWNER/ADMIN/MEMBER) for granular access within each organization."
+  "Admin / Cancel": {
+    "defaultMessage": "Cancel"
   },
-  "Admin / Feature 2 Title": {
-    "defaultMessage": "Tenant-Level Roles"
+  "Admin / Created column": {
+    "defaultMessage": "Created"
   },
-  "Admin / Feature 3 Description": {
-    "defaultMessage": "Declarative route protection with automatic redirects and role-based component rendering."
+  "Admin / Date column": {
+    "defaultMessage": "Date"
   },
-  "Admin / Feature 3 Title": {
-    "defaultMessage": "Protected Routes"
+  "Admin / Directory status": {
+    "defaultMessage": "Disabled by its directory"
   },
-  "Admin / Feature Multi Role Description": {
-    "defaultMessage": "Allow multiple roles with array syntax"
+  "Admin / Email column": {
+    "defaultMessage": "E-mail"
   },
-  "Admin / Feature Multi Role Title": {
-    "defaultMessage": "Multiple Role Support"
+  "Admin / Handle message": {
+    "defaultMessage": "Mark as handled"
   },
-  "Admin / Feature Redirect Description": {
-    "defaultMessage": "Unauthorized users are redirected to login or 404 page"
+  "Admin / Load again": {
+    "defaultMessage": "Try again"
   },
-  "Admin / Feature Redirect Title": {
-    "defaultMessage": "Automatic Redirects"
+  "Admin / Load error": {
+    "defaultMessage": "The data could not be loaded."
   },
-  "Admin / Features Title": {
-    "defaultMessage": "Built-in Security Features"
+  "Admin / Member count": {
+    "defaultMessage": "{count, plural, one {# member} other {# members}}"
   },
-  "Admin / Files App Level": {
-    "defaultMessage": "Application-Level Auth"
+  "Admin / Members column": {
+    "defaultMessage": "Members"
   },
-  "Admin / Files Description": {
-    "defaultMessage": "Important files for understanding and extending the role-based access control system"
+  "Admin / Members cut": {
+    "defaultMessage": "Only the first {count} members are shown."
   },
-  "Admin / Files Tenant Level": {
-    "defaultMessage": "Tenant-Level Auth"
+  "Admin / Message error": {
+    "defaultMessage": "The message was not updated. Try again."
   },
-  "Admin / Files Title": {
-    "defaultMessage": "Key Files & Locations"
+  "Admin / Messages figure": {
+    "defaultMessage": "Messages to handle"
   },
-  "Admin / Hero Description": {
-    "defaultMessage": "This page demonstrates the built-in role-based access control system. Only users with the ADMIN role can access this page. Regular users are automatically redirected."
+  "Admin / Messages tab": {
+    "defaultMessage": "Messages"
   },
-  "Admin / Hero Title": {
-    "defaultMessage": "Role-Based Access Control"
+  "Admin / Navigation label": {
+    "defaultMessage": "Console sections"
   },
-  "Admin / How It Works Description": {
-    "defaultMessage": "This admin page is protected by the AuthRoute component configured with Role.ADMIN. The route definition in app.component.tsx looks like this:"
+  "Admin / Next page": {
+    "defaultMessage": "Next"
   },
-  "Admin / How It Works Redirect": {
-    "defaultMessage": "When a non-admin user tries to access /admin, they are automatically redirected to the login page (if not logged in) or the 404 page (if logged in but not an admin)."
+  "Admin / No action": {
+    "defaultMessage": "No action yet. Suspensions and changes of operators are recorded here, with their reason."
   },
-  "Admin / How It Works Title": {
-    "defaultMessage": "How This Page Works"
+  "Admin / No message": {
+    "defaultMessage": "No message. Those sent with the contact form of the website arrive here."
   },
-  "Admin / Link Backend Docs": {
-    "defaultMessage": "Backend Users Docs"
+  "Admin / No organization": {
+    "defaultMessage": "No organization matches this search."
   },
-  "Admin / Link Tenancy Docs": {
-    "defaultMessage": "Multi-Tenancy Docs"
+  "Admin / No sign-up": {
+    "defaultMessage": "Nobody has signed up in the last 30 days."
   },
-  "Admin / Pro Tip Description": {
-    "defaultMessage": "Always verify permissions on the backend too. Frontend checks are for UX, not security."
+  "Admin / No subscription": {
+    "defaultMessage": "No subscription yet. They appear here once Stripe is connected."
   },
-  "Admin / Pro Tip Title": {
-    "defaultMessage": "Pro Tip"
+  "Admin / No user": {
+    "defaultMessage": "No user matches this search."
   },
-  "Admin / Route Protection Description": {
-    "defaultMessage": "Wrap your routes with AuthRoute to restrict access based on user roles"
+  "Admin / Operator status": {
+    "defaultMessage": "Operator"
   },
-  "Admin / Route Protection Title": {
-    "defaultMessage": "Protecting Routes"
+  "Admin / Organization column": {
+    "defaultMessage": "Organization"
   },
-  "Admin / page title": {
-    "defaultMessage": "Admin Panel"
+  "Admin / Organization missing": {
+    "defaultMessage": "This organization does not exist any more."
+  },
+  "Admin / Organizations figure": {
+    "defaultMessage": "Organizations"
+  },
+  "Admin / Organizations tab": {
+    "defaultMessage": "Organizations"
+  },
+  "Admin / Overview tab": {
+    "defaultMessage": "Overview"
+  },
+  "Admin / Owner column": {
+    "defaultMessage": "Owner"
+  },
+  "Admin / Page description": {
+    "defaultMessage": "Every organization of the platform. Reserved to your team: suspensions are recorded in the action log."
+  },
+  "Admin / Page number": {
+    "defaultMessage": "Page {page} of {pageCount}"
+  },
+  "Admin / Page title": {
+    "defaultMessage": "Operator console"
+  },
+  "Admin / Personal organization": {
+    "defaultMessage": "Personal space"
+  },
+  "Admin / Plan column": {
+    "defaultMessage": "Plan"
+  },
+  "Admin / Previous page": {
+    "defaultMessage": "Previous"
+  },
+  "Admin / Reactivate": {
+    "defaultMessage": "Reactivate"
+  },
+  "Admin / Reactivate description": {
+    "defaultMessage": "Access comes back at once, with the same data and the same rights."
+  },
+  "Admin / Reactivate title": {
+    "defaultMessage": "Reactivate {name}"
+  },
+  "Admin / Reactivated": {
+    "defaultMessage": "{name} reactivated."
+  },
+  "Admin / Reason": {
+    "defaultMessage": "Reason, kept in the action log"
+  },
+  "Admin / Reason column": {
+    "defaultMessage": "Reason"
+  },
+  "Admin / Recent users": {
+    "defaultMessage": "{count} in 30 days"
+  },
+  "Admin / Reopen message": {
+    "defaultMessage": "Mark as to handle"
+  },
+  "Admin / Result count": {
+    "defaultMessage": "{total, plural, =0 {No result} one {# result} other {# results}}"
+  },
+  "Admin / Role column": {
+    "defaultMessage": "Role"
+  },
+  "Admin / Search": {
+    "defaultMessage": "Search"
+  },
+  "Admin / Search organizations": {
+    "defaultMessage": "Name of the organization or e-mail of its owner"
+  },
+  "Admin / Search users": {
+    "defaultMessage": "Name or e-mail"
+  },
+  "Admin / Server actor": {
+    "defaultMessage": "Command on the server"
+  },
+  "Admin / Service cache": {
+    "defaultMessage": "Cache"
+  },
+  "Admin / Service configured": {
+    "defaultMessage": "Configured"
+  },
+  "Admin / Service database": {
+    "defaultMessage": "Database"
+  },
+  "Admin / Service down": {
+    "defaultMessage": "Does not answer"
+  },
+  "Admin / Service email": {
+    "defaultMessage": "E-mail sending"
+  },
+  "Admin / Service latency": {
+    "defaultMessage": "Answers in {value} ms"
+  },
+  "Admin / Service not configured": {
+    "defaultMessage": "No mail server configured"
+  },
+  "Admin / Service webhook failures": {
+    "defaultMessage": "{count, plural, =0 {No failure in 24 hours} one {# failure in 24 hours} other {# failures in 24 hours}}"
+  },
+  "Admin / Service webhooks": {
+    "defaultMessage": "Webhooks"
+  },
+  "Admin / Service worker count": {
+    "defaultMessage": "{count, plural, one {# process answers} other {# processes answer}}"
+  },
+  "Admin / Service workers": {
+    "defaultMessage": "Background tasks"
+  },
+  "Admin / Services title": {
+    "defaultMessage": "Services"
+  },
+  "Admin / Sign-ups": {
+    "defaultMessage": "Sign-ups"
+  },
+  "Admin / Sign-ups title": {
+    "defaultMessage": "Sign-ups in the last 30 days"
+  },
+  "Admin / Signed up column": {
+    "defaultMessage": "Signed up"
+  },
+  "Admin / Status column": {
+    "defaultMessage": "Status"
+  },
+  "Admin / Strong session description": {
+    "defaultMessage": "The console gives access to all the organizations. It only opens in a session that was started with a second factor: a code from your authenticator app, or a passkey."
+  },
+  "Admin / Strong session enable": {
+    "defaultMessage": "Turn on two-factor authentication, then sign in again"
+  },
+  "Admin / Strong session sign out": {
+    "defaultMessage": "Sign out, then sign in with a code"
+  },
+  "Admin / Strong session title": {
+    "defaultMessage": "Prove that it is you"
+  },
+  "Admin / Subscriptions title": {
+    "defaultMessage": "Active subscriptions"
+  },
+  "Admin / Suspend": {
+    "defaultMessage": "Suspend"
+  },
+  "Admin / Suspend error": {
+    "defaultMessage": "Nothing was changed for {name}: the server refused. Try again."
+  },
+  "Admin / Suspend organization consequence": {
+    "defaultMessage": "Its members lose access to its data at once. Its API keys, webhooks and directory synchronization stop. Nothing is deleted, and its Stripe subscription goes on: cancel it in Stripe if needed."
+  },
+  "Admin / Suspend title": {
+    "defaultMessage": "Suspend {name}"
+  },
+  "Admin / Suspend user consequence": {
+    "defaultMessage": "This person is signed out at once and cannot sign in again, in any organization. Nothing is deleted."
+  },
+  "Admin / Suspended": {
+    "defaultMessage": "{name} suspended."
+  },
+  "Admin / Suspended figure": {
+    "defaultMessage": "Suspended organizations"
+  },
+  "Admin / Suspended only": {
+    "defaultMessage": "Suspended only"
+  },
+  "Admin / Suspended since": {
+    "defaultMessage": "Suspended since"
+  },
+  "Admin / Suspended status": {
+    "defaultMessage": "Suspended"
+  },
+  "Admin / Target column": {
+    "defaultMessage": "Target"
+  },
+  "Admin / To handle only": {
+    "defaultMessage": "To handle only"
+  },
+  "Admin / Two factors column": {
+    "defaultMessage": "Two factors"
+  },
+  "Admin / Two factors off": {
+    "defaultMessage": "Off"
+  },
+  "Admin / Two factors on": {
+    "defaultMessage": "On"
+  },
+  "Admin / Unconfirmed status": {
+    "defaultMessage": "E-mail not confirmed"
+  },
+  "Admin / User column": {
+    "defaultMessage": "User"
+  },
+  "Admin / Users figure": {
+    "defaultMessage": "Users"
+  },
+  "Admin / Users tab": {
+    "defaultMessage": "Users"
   },
   "App / Page title": {
     "defaultMessage": "Optimium SaaS"
@@ -1018,6 +1210,9 @@
   },
   "Auth / Reset password confirm / password too similar": {
     "defaultMessage": "The password is too similar to your personal information."
+  },
+  "Auth / Sign in again to change": {
+    "defaultMessage": "Sign out, then sign in again with your two-factor authentication to change this."
   },
   "Auth / Signup / Accept checkbox / Privacy policy link": {
     "defaultMessage": "Privacy Policy"
@@ -2669,9 +2864,6 @@
   "Home / Subscriptions / Title": {
     "defaultMessage": "Subscriptions"
   },
-  "Home / admin link": {
-    "defaultMessage": "Admin panel"
-  },
   "Home / close sidebar icon label": {
     "defaultMessage": "Close menu"
   },
@@ -2689,6 +2881,9 @@
   },
   "Home / openai integration link": {
     "defaultMessage": "OpenAI Integration"
+  },
+  "Home / operator console link": {
+    "defaultMessage": "Operator console"
   },
   "Home / organization settings": {
     "defaultMessage": "Organization"
@@ -4105,6 +4300,15 @@
   },
   "Subscription plan feature / Security": {
     "defaultMessage": "Two-factor authentication and passkeys"
+  },
+  "Suspended organization / Description": {
+    "defaultMessage": "Its data is kept, but nobody can open it for now. Its owner can contact us to reactivate it."
+  },
+  "Suspended organization / Others": {
+    "defaultMessage": "Open another organization"
+  },
+  "Suspended organization / Title": {
+    "defaultMessage": "{name} is suspended"
   },
   "Table Footer / Rows per page": {
     "defaultMessage": "Rows per page"

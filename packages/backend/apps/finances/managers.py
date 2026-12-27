@@ -40,7 +40,13 @@ class ProductManager(models.Manager):
 
 class PriceManager(models.Manager):
     def get_by_plan(self, plan: SubscriptionPlanConfig):
-        return self.filter(product__name=plan.name).order_by("created").first()
+        prices = self.filter(product__name=plan.name).order_by("created")
+        return self._announced(prices, plan).first() or prices.first()
+
+    @staticmethod
+    def _announced(prices, plan: SubscriptionPlanConfig):
+        """Stripe never changes a price: a new amount in plans.json is another price of the same product."""
+        return prices.filter(unit_amount=plan.initial_price.unit_amount, currency=plan.initial_price.currency)
 
     def get_or_create_subscription_price(
         self,
@@ -49,10 +55,12 @@ class PriceManager(models.Manager):
         livemode=djstripe_settings.STRIPE_LIVE_MODE,
         stripe_account=None,
     ):
-        try:
-            return self.get(product=product), False
-        except self.model.DoesNotExist:
-            action = "create:{}".format(plan_config.name)
+        price = self._announced(self.filter(product=product), plan_config).first()
+        if price:
+            return price, False
+        else:
+            initial = plan_config.initial_price
+            action = "create:{}:{}:{}".format(plan_config.name, initial.unit_amount, initial.currency)
             idempotency_key = djstripe_settings.get_idempotency_key("plan_price", action, livemode)
             return (
                 self.model.create(

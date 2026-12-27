@@ -1,0 +1,81 @@
+---
+import Capture from '../components/Capture.astro';
+import { CONTENT } from '../content';
+import type { Language } from '../routes';
+
+type Props = { language: Language };
+const { language } = Astro.props;
+const { features } = CONTENT[language];
+---
+
+<div class="wrap page-head">
+  <h1>{features.title}</h1>
+  <p class="lead soft">{features.lead}</p>
+  <nav aria-label={features.summary}>
+    <ul>{features.items.map(({ id, title }) => <li><a href={`#${id}`}>{title}</a></li>)}</ul>
+  </nav>
+</div>
+<div class="wrap list">
+  {
+    features.items.map((item, index) => (
+      <section id={item.id}>
+        <div>
+          <h2>{item.title}</h2>
+          <p>{item.text}</p>
+          <ul>
+            {item.points.map((point) => (
+              <li>{point}</li>
+            ))}
+          </ul>
+        </div>
+        <Capture shot={item.shot} {language} alt={item.alt} eager={index === 0} />
+      </section>
+    ))
+  }
+</div>
+
+<style>
+  nav ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 1.75rem;
+  }
+
+  nav a {
+    display: inline-block;
+    padding-block: 0.35rem;
+  }
+
+  .list {
+    padding-bottom: clamp(4rem, 9vw, 7rem);
+  }
+
+  section {
+    display: grid;
+    grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+    gap: 1.75rem clamp(2rem, 5vw, 5rem);
+    align-items: start;
+    padding-block: clamp(2.25rem, 5vw, 4rem);
+    border-top: 1px solid var(--line);
+  }
+
+  section > div {
+    display: grid;
+    gap: 1rem;
+  }
+
+  h2 {
+    font-size: clamp(1.5rem, 1.2rem + 1vw, 2rem);
+  }
+
+  section li {
+    padding: 0.6rem 0;
+    border-top: 1px solid var(--line);
+  }
+
+  @media (max-width: 60rem) {
+    section {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+</style>

@@ -5,7 +5,8 @@ description: Deploy the Optimium SaaS to a single server with Docker Compose and
 
 # Deploy to a VPS with Docker Compose
 
-Everything runs on one server, on one domain: the web app at `https://example.com` and the API under `/api`.
+Everything runs on one server: the public website at `https://example.com`, the app at `https://app.example.com` and its
+API under `/api`. The two addresses are separate so that the website never has access to the sessions of your customers.
 Caddy is the only service open to the Internet and manages the HTTPS certificates.
 
 :::note
@@ -16,7 +17,7 @@ described here.
 ## Prerequisites
 
 - A Debian or Ubuntu server: 4 GB of RAM at least, 8 GB recommended (building the web app uses most of it)
-- `A` records for `example.com` and `www.example.com` to its IP address
+- `A` records for `example.com`, `app.example.com` and `www.example.com` to its IP address
 - An SMTP account: sign-up sends a confirmation e-mail
 
 ```bash
@@ -37,15 +38,31 @@ nano .env.prod                                      # fill in the EMAIL_* lines
 
 Keep a copy of `.env.prod` outside the server. Without its secrets, a restored database is partly unreadable.
 
-Then create the first administrator:
+## Website
+
+Fill in `packages/website/src/site.config.ts` (company, host, court) before you go online: the legal pages show what is
+missing, and the build lists it. Have a lawyer check their text. The prices come from
+`packages/backend/apps/finances/plans.json`, which also creates the plans in Stripe. The texts are in
+`packages/website/src/content`.
+
+Messages of the contact form appear in the operator console, and are sent to `CONTACT_EMAIL` if you set it.
+
+## Operator console
+
+Your team follows every organization and suspends the ones that need it at `https://app.example.com/en/admin`.
+Sign up in the app, confirm your e-mail address, turn on two-factor authentication in your profile, then:
 
 ```bash
-docker compose -f docker-compose.prod.yml --env-file .env.prod exec backend uv run python manage.py createsuperuser
+docker compose -f docker-compose.prod.yml --env-file .env.prod exec backend uv run python manage.py operator add you@example.com
 ```
+
+Sign out and in again with your code. `operator list` and `operator remove` complete the command. Only this command, on
+the server, can add an operator: nobody can become one from the app. Every change is kept in the action log.
 
 ## Django admin
 
-It is not reachable from the Internet. Open a tunnel, then go to http://localhost:8001/admin/:
+For raw access to the tables. Create an account with `createsuperuser` in place of `operator add` above. It is not
+reachable from the Internet. Open a tunnel, then go to http://localhost:8001/admin/:
 
 ```bash
 ssh -L 8001:localhost:8001 user@server
@@ -54,6 +71,16 @@ ssh -L 8001:localhost:8001 user@server
 ## Update
 
 Pull the new code and run `./scripts/vps/deploy.sh` again. It dumps the database first, then migrates it.
+
+### From version 1.1 or older
+
+The app was on `example.com`. Before you deploy, add the `app.example.com` DNS record. Afterwards:
+
+- change the address of the webhook in Stripe, the redirect addresses at Google, Facebook and your customers' identity
+  providers, and the address used by the clients of your public API, to `app.example.com`;
+- in Stripe, archive the former prices: if `plans.json` has other amounts than your current plans, the deployment creates
+  new prices, and the customers who already subscribed keep theirs;
+- tell users to add their passkeys again: a passkey only works on the address where it was created.
 
 ## Backups
 
@@ -78,7 +105,7 @@ RESTIC_SECRET_ACCESS_KEY=...
 ## Payments
 
 Set the Stripe keys, `VITE_STRIPE_PUBLISHABLE_KEY` and `STRIPE_CHECKS_ENABLED=True` together, then deploy. Declare
-`https://example.com/api/finances/stripe/webhook/` as a webhook in Stripe.
+`https://app.example.com/api/finances/stripe/webhook/` as a webhook in Stripe.
 
 ## AI assistant
 

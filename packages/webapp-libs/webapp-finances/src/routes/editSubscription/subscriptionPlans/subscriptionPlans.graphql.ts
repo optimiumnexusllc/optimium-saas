@@ -28,5 +28,6 @@ export const SUBSRIPTION_PRICE_ITEM_FRAGMENT = gql(/* GraphQL */ `
       name
     }
     unitAmount
+    currency
   }
 `);

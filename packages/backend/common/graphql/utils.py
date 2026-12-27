@@ -5,8 +5,9 @@ from . import acl as graphql_acl
 
 def graphql_query(queries):
     @graphql_acl.permission_classes(*graphql_acl.get_default_permission_classes())
+    # SECURITY: no `node(id:)` field. It would read any object of any organization, with no permission but a session.
     class Query(*queries, graphene.ObjectType):
-        node = graphene.relay.Node.Field()
+        pass
 
     return Query
 

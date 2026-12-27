@@ -1,0 +1,192 @@
+---
+import Questions from '../components/Questions.astro';
+import { CONTENT } from '../content';
+import { APP_URL } from '../env';
+import { formatPrice, PLANS } from '../prices';
+import type { Language } from '../routes';
+
+type Props = { language: Language };
+const { language } = Astro.props;
+const { pricing } = CONTENT[language];
+const names = ['free', 'monthly', 'yearly'] as const;
+const price = (name: (typeof names)[number]) => formatPrice(PLANS[name].unitAmount, PLANS[name].currency, language);
+// Rounded up: the page never announces less than what is charged
+const yearlyByMonth = formatPrice(Math.ceil(PLANS.yearly.unitAmount / 12), PLANS.yearly.currency, language);
+---
+
+<div class="wrap page-head">
+  <h1>{pricing.title}</h1>
+  <p class="lead soft">{pricing.lead}</p>
+</div>
+<div class="wrap">
+  <table>
+    <thead>
+      <tr>
+        <td class="corner">{pricing.noTax}</td>
+        {
+          names.map((name) => (
+            <th scope="col">
+              <span class="plan">{pricing.plans[name]}</span>
+              <span class="price">{price(name)}</span>
+              {name !== 'free' && (
+                <span class="per">{name === 'yearly' ? pricing.per.year : pricing.per.month}</span>
+              )}
+              {name === 'yearly' && <span class="per">{pricing.yearlyNote.replace('{price}', yearlyByMonth)}</span>}
+            </th>
+          ))
+        }
+      </tr>
+    </thead>
+    <tbody>
+      {
+        pricing.rows.map(({ label, free }) => (
+          <tr>
+            <th scope="row">{label}</th>
+            {names.map((name) => {
+              const isIncluded = name !== 'free' || free;
+              return (
+                <td class:list={{ absent: !isIncluded }}>
+                  <span class="on-phone">{pricing.plans[name]}</span>
+                  <span>{isIncluded ? pricing.included : pricing.notIncluded}</span>
+                </td>
+              );
+            })}
+          </tr>
+        ))
+      }
+    </tbody>
+  </table>
+  <p class="action"><a class="button" href={`${APP_URL}/${language}/auth/signup`}>{pricing.choose}</a></p>
+</div>
+<section class="wrap faq">
+  <h2>{pricing.faqTitle}</h2>
+  <Questions items={pricing.faq} level="h3" />
+</section>
+
+<style>
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+    table-layout: fixed;
+  }
+
+  th,
+  td {
+    padding: 1rem 1.5rem;
+    border-top: 1px solid var(--line);
+    vertical-align: top;
+    font-weight: 400;
+  }
+
+  th:first-child,
+  td:first-child {
+    padding-left: 0;
+    width: 32%;
+  }
+
+  thead th {
+    padding-block: 1.75rem 2rem;
+    border-top: 6px solid var(--line);
+  }
+
+  thead th:nth-child(3) {
+    border-top-color: var(--brand);
+  }
+
+  .corner {
+    border-top: 6px solid transparent;
+    vertical-align: bottom;
+    color: var(--ink-soft);
+  }
+
+  .plan,
+  .price,
+  .per {
+    display: block;
+  }
+
+  .plan {
+    font-weight: 640;
+  }
+
+  .price {
+    margin-top: 0.35rem;
+    font-size: clamp(1.9rem, 1rem + 2.6vw, 3rem);
+    font-stretch: 118%;
+    font-weight: 640;
+    line-height: 1.1;
+  }
+
+  .per,
+  .absent {
+    color: var(--ink-soft);
+  }
+
+  .on-phone {
+    display: none;
+  }
+
+  .action {
+    margin-top: 2rem;
+  }
+
+  .faq {
+    display: grid;
+    gap: 2rem;
+    padding-block: clamp(4rem, 9vw, 7rem);
+  }
+
+  @media (max-width: 48rem) {
+    /* On a phone each line becomes a short list: three columns of prices would not fit */
+    table,
+    thead,
+    tbody,
+    tr,
+    th,
+    td {
+      display: block;
+      width: auto;
+    }
+
+    thead th,
+    .corner {
+      padding: 1rem 0;
+      border-top-width: 4px;
+    }
+
+    .corner {
+      padding-top: 0;
+      border-top: 0;
+    }
+
+    tbody tr {
+      padding-block: 1rem;
+      border-top: 1px solid var(--line);
+    }
+
+    tbody th,
+    tbody td {
+      padding: 0.15rem 0;
+      border: 0;
+    }
+
+    tbody th {
+      font-weight: 640;
+    }
+
+    tbody td {
+      display: flex;
+      justify-content: space-between;
+    }
+
+    th:first-child,
+    td:first-child {
+      width: auto;
+    }
+
+    .on-phone {
+      display: inline;
+    }
+  }
+</style>

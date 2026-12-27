@@ -55,6 +55,8 @@ class User(AbstractBaseUser, PermissionsMixin):
     )
     is_confirmed = models.BooleanField(default=False)
     is_active = models.BooleanField(default=True)
+    # Set by an operator. Separate from is_active, that the directory of an organization can change with SCIM
+    suspended_at = models.DateTimeField(null=True, blank=True)
     is_superuser = models.BooleanField(default=False)
 
     otp_enabled = models.BooleanField(default=False)
@@ -72,6 +74,10 @@ class User(AbstractBaseUser, PermissionsMixin):
     @property
     def is_staff(self):
         return self.is_superuser
+
+    @property
+    def has_otp(self) -> bool:
+        return self.otp_enabled and self.otp_verified
 
     def has_group(self, name):
         return self.groups.filter(name=name).exists()

@@ -26,6 +26,7 @@ export const commonQueryTenantItemFragment = gql(/* GraphQL */ `
     name
     type
     actionLoggingEnabled
+    isSuspended
     membership {
       ...commonQueryMembershipFragment
     }

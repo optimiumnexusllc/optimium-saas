@@ -1,5 +1,50 @@
 # Changelog
 
+## 1.2.0
+
+### Security
+
+Update every installation: the first item lets a stolen password open an account protected by two-factor authentication.
+
+- The temporary token given after the password, before the code, worked as a full session. It now only serves to check
+  the code.
+- Any website open in the same browser could send requests to the GraphQL API with the session of the user. The API now
+  refuses the origins that are not its own.
+- The GraphQL field `node` read almost any object of any organization with its id. It is removed.
+- With the id of a backup, a member of another organization could download, restore or delete it.
+- A session opened without the second factor could replace the code generator or add a passkey, and so make itself a
+  second factor. It must now sign in again with the current one.
+- A passkey that checks neither fingerprint nor PIN no longer replaces the code of an account that has one.
+- Another website could open the live notifications (WebSocket) or use the assistant with the session of the user.
+- A disabled account could still obtain tokens, that would have worked once it was enabled again.
+- A right removed from a role stayed active for up to 5 minutes on some screens.
+- A GraphQL list could lose the permission check of its class when the schemas are assembled. No published field was
+  exposed. A test now fails when a field has no permission check.
+
+### Added
+
+- Public website in French and English (`packages/website`): home, features, security, pricing, contact and legal pages.
+  Its prices come from the file that creates the plans in Stripe, its colour from `brand.json`.
+- Operator console: organizations, users, suspension with a reason, messages of the contact form, state of the services
+  and action log. Reserved to the accounts added with `manage.py operator add`, in a session with a second factor.
+- Suspension of an organization: members, API keys, webhooks, SSO and SCIM stop, the data stays.
+
+### Changed
+
+- On a VPS the website takes the domain, and the app moves to `app.` followed by the domain. Read "From version 1.1 or
+  older" in the VPS guide before you update.
+- API keys, webhooks, single sign-on settings and the activity log need a paid plan once Stripe is connected, as the
+  plans announced. What already exists keeps working. See `PAID_PERMISSIONS` in `apps/finances/constants.py`.
+- `deleteBackup`, `restoreBackup` and `downloadBackupDecrypted` take a `tenantId`.
+- Changing an amount in `plans.json` creates the new price in Stripe. It was ignored.
+- The legal pages no longer need Contentful when the website is deployed.
+- The administration page of the app, which only explained the roles, is replaced by the console.
+
+### Fixed
+
+- Downloading, restoring and deleting a backup from the app were always refused.
+- Prices were shown in dollars whatever their currency, and the yearly plan as monthly in the other languages.
+
 ## 1.1.0
 
 ### Fixed

@@ -32,7 +32,16 @@ export const TwoFactorAuthForm = ({ isEnabled }: TwoFactorAuthFormProps) => {
   });
 
   const disable2FA = async () => {
-    const { data } = await commitDisableOtpMutation();
+    const { data } = await commitDisableOtpMutation().catch(() => {
+      toast({
+        description: intl.formatMessage({
+            defaultMessage: 'Sign out, then sign in again with your two-factor authentication to change this.',
+            id: 'Auth / Sign in again to change',
+          }),
+        variant: 'destructive',
+      });
+      return { data: null };
+    });
 
     const isDeleted = data?.disableOtp?.ok;
     if (!isDeleted) return;

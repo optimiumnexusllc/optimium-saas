@@ -1,0 +1,81 @@
+---
+import Fill from '../../components/Fill.astro';
+import Legal from '../../components/Legal.astro';
+import { CONTENT } from '../../content';
+import { BRAND } from '../../env';
+import { ROUTES, type Language } from '../../routes';
+import { company, court } from '../../site.config';
+
+type Props = { language: Language };
+const { language } = Astro.props;
+const { nav } = CONTENT[language];
+---
+
+<Legal {language} title={nav.terms}>
+  <h2>Objet</h2>
+  <p>
+    Ces conditions régissent l’accès à {BRAND.name}, édité par <Fill {language} value={company.name} />, et son
+    abonnement. Le service s’adresse aux professionnels. En créant un compte, vous les acceptez pour vous et pour
+    l’organisation que vous représentez.
+  </p>
+
+  <h2>Compte et organisation</h2>
+  <ul>
+    <li>Vous donnez des informations exactes et vous gardez vos moyens de connexion secrets.</li>
+    <li>La personne qui crée une organisation en est propriétaire. Elle choisit les membres et leurs droits.</li>
+    <li>L’organisation répond de ce que ses membres enregistrent et font dans le service.</li>
+  </ul>
+
+  <h2>Usage du service</h2>
+  <p>
+    Il est interdit de porter atteinte au fonctionnement ou à la sécurité du service, d’accéder aux données d’autrui et
+    d’enregistrer un contenu illicite. Une recherche de faille menée de bonne foi, sans toucher aux données d’autrui et
+    signalée sans être publiée, n’est pas une atteinte.
+  </p>
+
+  <h2>Prix et paiement</h2>
+  <p>
+    Les prix affichés sur la page <a href={ROUTES.pricing[language]}>{nav.pricing}</a> s’entendent hors taxes. L’abonnement
+    est payé d’avance, par carte, et se renouvelle pour la même durée tant qu’il n’est pas résilié. Un changement de prix
+    est annoncé par e-mail au moins 30 jours avant de s’appliquer, et jamais pendant une période déjà payée.
+  </p>
+
+  <h2>Résiliation</h2>
+  <p>
+    Vous pouvez résilier à tout moment depuis l’application. L’abonnement reste actif jusqu’à la fin de la période
+    payée, qui n’est pas remboursée, puis l’organisation repasse à l’offre gratuite.
+  </p>
+
+  <h2>Suspension</h2>
+  <p>
+    Nous pouvons suspendre une organisation ou un compte en cas d’impayé, d’usage interdit ou de risque pour la sécurité.
+    Sauf urgence, nous vous prévenons avant. La suspension bloque l’accès sans supprimer les données.
+  </p>
+
+  <h2>Vos données</h2>
+  <p>
+    Vos contenus vous appartiennent. Nous les utilisons seulement pour fournir le service. Vous pouvez en demander une
+    copie avant de partir. Le traitement des données personnelles est décrit dans la
+    <a href={ROUTES.privacy[language]}>politique de confidentialité</a>.
+  </p>
+
+  <h2>Disponibilité et responsabilité</h2>
+  <p>
+    Nous mettons en œuvre les moyens raisonnables pour que le service reste disponible et vos données intactes, sans
+    garantir une absence totale d’interruption. Notre responsabilité est limitée, toutes causes confondues, au montant
+    payé par l’organisation au cours des 12 mois précédant le dommage. Cette limite ne s’applique pas en cas de faute
+    lourde ou intentionnelle, de dommage corporel, ni quand la loi l’interdit.
+  </p>
+
+  <h2>Changement des conditions</h2>
+  <p>
+    Nous vous prévenons par e-mail au moins 30 jours avant un changement important. Si vous le refusez, vous pouvez
+    résilier avant son application.
+  </p>
+
+  <h2>Droit applicable</h2>
+  <p>
+    Ces conditions relèvent du droit français. À défaut d’accord amiable, les litiges entre professionnels sont portés
+    devant les tribunaux de <Fill {language} value={court} />.
+  </p>
+</Legal>

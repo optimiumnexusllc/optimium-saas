@@ -18,6 +18,7 @@ from common.action_logging.decorators import action_logged
 from common.action_logging.service import log_action, log_delete
 from apps.multitenancy.constants import ActionType
 from apps.users.services.users import get_user_from_resolver
+from apps.users.jwt import check_can_change_sign_in
 from . import models
 from . import serializers
 from . import constants
@@ -835,6 +836,7 @@ class RenamePasskeyMutation(graphene.Mutation):
 
     @classmethod
     def mutate(cls, root, info, id, name):
+        check_can_change_sign_in(info.context)
         _, pk = from_global_id(id)
         user = get_user_from_resolver(info)
         passkey = get_object_or_404(
@@ -857,6 +859,7 @@ class DeletePasskeyMutation(mutations.DeleteModelMutation):
 
     @classmethod
     def mutate_and_get_payload(cls, root, info, id, **kwargs):
+        check_can_change_sign_in(info.context)
         _, pk = from_global_id(id)
         user = get_user_from_resolver(info)
         passkey = get_object_or_404(
@@ -959,6 +962,7 @@ class Query(graphene.ObjectType):
         connections = (
             models.TenantSSOConnection.objects.filter(
                 status=constants.SSOConnectionStatus.ACTIVE,
+                tenant__suspended_at=None,
             )
             .filter(
                 db_models.Q(allowed_domains__contains=[domain])

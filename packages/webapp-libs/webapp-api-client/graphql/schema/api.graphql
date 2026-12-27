@@ -36,6 +36,14 @@ that will be handled by the multipart request spec
 """
 scalar Upload
 type Query {
+  operatorOverview: OperatorOverviewType
+  operatorServices: [ServiceStatusType!]
+  operatorOrganizations(offset: Int = 0, limit: Int = 20, search: String = "", onlySuspended: Boolean = false): OperatorOrganizationPage
+  operatorOrganization(organizationId: ID!): OperatorOrganizationType
+  operatorUsers(offset: Int = 0, limit: Int = 20, search: String = "", onlySuspended: Boolean = false): OperatorUserPage
+  operatorActions(offset: Int = 0, limit: Int = 20): OperatorActionPage
+  contactMessages(offset: Int = 0, limit: Int = 20, onlyNew: Boolean = false): ContactMessagePage
+  operatorAccess: OperatorAccessType!
   apiKeys(tenantId: ID!): [ApiKeyType!]!
   webhookEndpoints(tenantId: ID!): [WebhookEndpointType!]!
   "The 50 most recent deliveries"
@@ -107,10 +115,6 @@ type Query {
   allCrudDemoItems(tenantId: ID, before: String, after: String, first: Int, last: Int): CrudDemoItemConnection
   allContentfulDemoItemFavorites(before: String, after: String, first: Int, last: Int): ContentfulDemoItemFavoriteConnection
   allDocumentDemoItems(before: String, after: String, first: Int, last: Int): DocumentDemoItemConnection
-  node(
-    "The ID of the object"
-    id: ID!
-  ): Node
 }
 "GraphQL type for BackupConfig."
 type BackupConfigType implements Node {
@@ -191,8 +195,107 @@ type TenantType implements Node {
   type: String
   billingEmail: String
   actionLoggingEnabled: Boolean
+  isSuspended: Boolean!
   userMemberships: [TenantMembershipType]
   membership: TenantMembershipType!
+}
+type OperatorOverviewType {
+  organizationCount: Int!
+  suspendedOrganizationCount: Int!
+  userCount: Int!
+  "Signed up in the last 30 days"
+  recentUserCount: Int!
+  newMessageCount: Int!
+  signups: [DailyCountType!]!
+  plans: [PlanCountType!]!
+}
+type DailyCountType {
+  day: String!
+  count: Int!
+}
+type PlanCountType {
+  plan: String!
+  count: Int!
+}
+type ServiceStatusType {
+  name: String!
+  "ok, warning or error"
+  status: String!
+  value: Int!
+}
+type OperatorOrganizationPage {
+  total: Int!
+  items: [OperatorOrganizationType!]!
+}
+type OperatorOrganizationType {
+  id: ID!
+  name: String!
+  isPersonal: Boolean!
+  createdAt: DateTime!
+  suspendedAt: DateTime
+  ownerEmail: String!
+  memberCount: Int!
+  plan: String
+  members: [OperatorMemberType!]!
+}
+type OperatorMemberType {
+  userId: ID!
+  email: String!
+  role: String!
+}
+type OperatorUserPage {
+  total: Int!
+  items: [OperatorUserType!]!
+}
+type OperatorUserType {
+  id: ID!
+  email: String!
+  fullName: String!
+  createdAt: DateTime!
+  isActive: Boolean!
+  suspendedAt: DateTime
+  isConfirmed: Boolean!
+  hasTwoFactor: Boolean!
+  isOperator: Boolean!
+}
+type OperatorActionPage {
+  total: Int!
+  items: [OperatorActionEntryType!]!
+}
+type OperatorActionEntryType {
+  id: ID!
+  createdAt: DateTime!
+  actorEmail: String!
+  action: String!
+  targetLabel: String!
+  reason: String!
+}
+type ContactMessagePage {
+  total: Int!
+  items: [ContactMessageType!]!
+}
+type ContactMessageType {
+  id: ID!
+  createdAt: DateTime!
+  name: String!
+  email: String!
+  company: String!
+  message: String!
+  handledAt: DateTime
+}
+type OperatorAccessType {
+  isOperator: Boolean!
+  "The session was opened with a second factor"
+  hasStrongSession: Boolean!
+}
+type SetOrganizationSuspendedMutation {
+  organization: OperatorOrganizationType!
+}
+type SetUserSuspendedMutation {
+  user: OperatorUserType!
+}
+type SetContactMessageHandledMutation {
+  contactMessage: ContactMessageType!
 }
 type TenantMembershipType implements Node {
   id: ID!
@@ -1325,6 +1428,9 @@ type FileFieldType {
   name: String
 }
 type ApiMutation {
+  setOrganizationSuspended(isSuspended: Boolean!, organizationId: ID!, reason: String!): SetOrganizationSuspendedMutation
+  setUserSuspended(isSuspended: Boolean!, reason: String!, userId: ID!): SetUserSuspendedMutation
+  setContactMessageHandled(isHandled: Boolean!, messageId: ID!): SetContactMessageHandledMutation
   createApiKey(expiresInDays: Int, name: String!, scopes: [String!]!, tenantId: ID!): CreateApiKeyMutation
   revokeApiKey(id: ID!, tenantId: ID!): RevokeApiKeyMutation
   createWebhookEndpoint(events: [String!]!, tenantId: ID!, url: String!): CreateWebhookEndpointMutation
@@ -1335,17 +1441,18 @@ type ApiMutation {
   "Create or update backup configuration for a tenant."
   updateBackupConfig(input: BackupConfigInput!): UpdateBackupConfigMutation
   "Delete a backup record and its file."
-  deleteBackup(backupId: ID!): DeleteBackupMutation
+  deleteBackup(backupId: ID!, tenantId: ID!): DeleteBackupMutation
   "Manually trigger a backup for a tenant."
   triggerBackup(tenantId: ID!): TriggerBackupMutation
   "Download a backup file with decryption applied in-memory."
-  downloadBackupDecrypted(backupId: ID!): DownloadBackupDecryptedMutation
+  downloadBackupDecrypted(backupId: ID!, tenantId: ID!): DownloadBackupDecryptedMutation
   "Trigger a backup restoration for a tenant."
   restoreBackup(
     "ID of the backup record to restore from"
     backupId: ID!,
     "Strategy for handling conflicting records: SKIP, UPDATE, or FAIL"
-    conflictStrategy: ConflictStrategyEnum!
+    conflictStrategy: ConflictStrategyEnum!,
+    tenantId: ID!
   ): RestoreBackupMutation
   "Publish translations for a locale to S3/CDN."
   publishTranslations(input: PublishTranslationsMutationInput!): PublishTranslationsMutationPayload

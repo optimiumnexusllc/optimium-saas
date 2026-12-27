@@ -16,7 +16,7 @@ from common.graphql import mutations
 from common.graphql.acl import permission_classes, requires
 from common.action_logging.service import log_action
 from apps.multitenancy.constants import ActionType
-from . import constants
+from . import constants, models
 from . import utils, serializers
 from .services import subscriptions, customers
 
@@ -381,14 +381,9 @@ class Query(graphene.ObjectType):
     @staticmethod
     @permission_classes(AnyoneFullAccess)
     def resolve_all_subscription_plans(root, info, **kwargs):
-        return djstripe_models.Price.objects.filter(
-            product__name__in=[
-                constants.FREE_PLAN.name,
-                constants.MONTHLY_PLAN.name,
-                constants.YEARLY_PLAN.name,
-            ],
-            product__active=True,
-        )
+        # One price for each plan: the older ones only remain for those who subscribed with them
+        current = filter(None, (models.Price.objects.get_by_plan(plan) for plan in constants.ALL_PLANS))
+        return djstripe_models.Price.objects.filter(pk__in=[price.pk for price in current], product__active=True)
 
     @staticmethod
     @permission_classes(IsTenantMemberAccess, requires("billing.view"))

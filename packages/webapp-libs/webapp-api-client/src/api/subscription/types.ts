@@ -14,6 +14,7 @@ export interface SubscriptionPlan {
     name: string;
   };
   unitAmount: number;
+  currency: string;
 }
 
 export interface SubscriptionPhase {

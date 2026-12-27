@@ -36,6 +36,7 @@ urlpatterns = [
         include(
             [
                 path("graphql/", DRFAuthenticatedGraphQLView.as_view(graphiql=settings.DEBUG)),
+                path("contact/", include("apps.console.urls")),
                 path("content/", include("apps.content.urls")),
                 path("demo/", include("apps.demo.urls")),
                 path("finances/", include("apps.finances.urls")),

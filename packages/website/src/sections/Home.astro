@@ -1,0 +1,215 @@
+---
+import Capture from '../components/Capture.astro';
+import Questions from '../components/Questions.astro';
+import Register from '../components/Register.astro';
+import { CONTENT } from '../content';
+import { APP_URL } from '../env';
+import { formatPrice, PLANS } from '../prices';
+import { ROUTES, type Language } from '../routes';
+
+type Props = { language: Language };
+const { language } = Astro.props;
+const { home, nav, security, features } = CONTENT[language];
+const price = formatPrice(PLANS.monthly.unitAmount, PLANS.monthly.currency, language);
+const sso = features.items.find((item) => item.shot === 'security')!;
+---
+
+<section class="hero">
+  <div class="wrap">
+    <div class="pitch">
+      <h1>{home.title}</h1>
+      <p class="lead">{home.lead}</p>
+      <p class="actions">
+        <a class="button light" href={`${APP_URL}/${language}/auth/signup`}>{nav.signUp}</a>
+        <a href={ROUTES.pricing[language]}>{home.closing.link}</a>
+      </p>
+    </div>
+    <Register register={home.register} />
+  </div>
+</section>
+
+<section class="wrap workspace">
+  <div class="intro">
+    <h2>{home.workspace.title}</h2>
+    <p class="lead">{home.workspace.text}</p>
+  </div>
+  <Capture shot="dashboard" {language} alt={home.workspace.alt} />
+  <dl>
+    {
+      home.workspace.items.map(({ title, text }) => (
+        <div>
+          <dt>{title}</dt>
+          <dd>{text}</dd>
+        </div>
+      ))
+    }
+  </dl>
+</section>
+
+<section class="access">
+  <div class="wrap">
+    <div>
+      <h2>{home.access.title}</h2>
+      <p class="lead">{home.access.text}</p>
+      <p><a href={ROUTES.features[language]}>{home.access.link}</a></p>
+    </div>
+    <Capture shot={sso.shot} {language} alt={sso.alt} />
+  </div>
+</section>
+
+<section class="wrap block">
+  <h2>{home.questions.title}</h2>
+  <Questions items={security.items.slice(0, 4)} level="h3" />
+  <p><a href={ROUTES.security[language]}>{home.questions.link}</a></p>
+</section>
+
+<section class="wrap block closing">
+  <h2>{home.closing.title}</h2>
+  <p class="lead">{home.closing.free.replace('{price}', price)}</p>
+  <p class="actions">
+    <a class="button" href={`${APP_URL}/${language}/auth/signup`}>{nav.signUp}</a>
+    <a href={ROUTES.pricing[language]}>{home.closing.link}</a>
+  </p>
+</section>
+
+<style>
+  .hero {
+    background: var(--brand);
+    color: white;
+    padding-block: clamp(2.75rem, 7vw, 5.5rem) clamp(3rem, 7vw, 6rem);
+  }
+
+  .hero h1 {
+    font-size: clamp(2.35rem, 1.1rem + 3.6vw, 4rem);
+  }
+
+  .hero .wrap {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: center;
+    gap: 3rem clamp(2rem, 5vw, 5rem);
+  }
+
+  .pitch {
+    display: grid;
+    gap: 2rem;
+  }
+
+  .pitch .lead {
+    color: var(--on-brand-soft);
+  }
+
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1rem 1.75rem;
+    max-width: none;
+  }
+
+  .hero a:not(.button) {
+    color: white;
+  }
+
+  .button.light {
+    background: white;
+    border-color: white;
+    color: var(--ink);
+  }
+
+  .button.light:hover {
+    background: var(--on-brand-soft);
+    border-color: var(--on-brand-soft);
+  }
+
+  .workspace {
+    display: grid;
+    grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+    align-items: start;
+    gap: 2rem clamp(2rem, 5vw, 5rem);
+    padding-block: clamp(4rem, 9vw, 7.5rem);
+  }
+
+  .intro {
+    display: grid;
+    gap: 1.25rem;
+    grid-row: 1;
+    grid-column: 1;
+  }
+
+  .workspace > :global(figure) {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+  }
+
+  .workspace dl {
+    display: grid;
+    gap: 1.25rem;
+    grid-column: 1;
+  }
+
+  dl div {
+    padding-top: 1rem;
+    border-top: 1px solid var(--line);
+  }
+
+  dt {
+    font-weight: 640;
+  }
+
+  .access {
+    background: var(--tint);
+    padding-block: clamp(3.5rem, 8vw, 6.5rem);
+  }
+
+  .access .wrap {
+    display: grid;
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    align-items: center;
+    gap: 2.5rem clamp(2rem, 5vw, 5rem);
+  }
+
+  .access .wrap > div {
+    display: grid;
+    gap: 1.25rem;
+    order: 2;
+  }
+
+  .block {
+    display: grid;
+    gap: 2rem;
+    padding-block: clamp(4rem, 9vw, 7.5rem) 0;
+  }
+
+  .block h2 {
+    max-width: 22ch;
+  }
+
+  .closing {
+    gap: 1.25rem;
+    padding-bottom: clamp(4rem, 9vw, 7.5rem);
+  }
+
+  .closing .actions {
+    margin-top: 0.75rem;
+  }
+
+  @media (max-width: 60rem) {
+    .hero .wrap,
+    .workspace,
+    .access .wrap {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .workspace > *,
+    .workspace > :global(figure),
+    .workspace dl {
+      grid-column: 1;
+      grid-row: auto;
+    }
+
+    .access .wrap > div {
+      order: 0;
+    }
+  }
+</style>

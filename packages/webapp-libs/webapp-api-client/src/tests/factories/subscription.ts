@@ -10,6 +10,7 @@ export const subscriptionPlanFactory = createDeepFactory<SubscriptionPlan>(() =>
     name: SubscriptionPlanName.MONTHLY,
   },
   unitAmount: 1000,
+  currency: 'eur',
 }));
 
 export const subscriptionPhaseFactory = createDeepFactory<SubscriptionPhase>(() => ({

@@ -64,6 +64,7 @@ class CustomGrapheneClient(GrapheneClient):
         request.META = {"REMOTE_ADDR": "0.0.0.0"}  # noqa: S104
         request._request = request
         request.request = request
+        request.auth = None
 
         return request
 

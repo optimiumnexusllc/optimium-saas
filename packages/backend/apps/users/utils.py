@@ -1,5 +1,5 @@
 from django.utils import timezone
-from rest_framework_simplejwt.tokens import AccessToken
+from rest_framework_simplejwt.tokens import Token
 
 from django.conf import settings
 from django.urls import reverse
@@ -64,8 +64,19 @@ def reset_auth_cookie(response):
     response.delete_cookie(settings.REFRESH_TOKEN_LOGOUT_COOKIE, path=reverse("logout"), samesite=cookie_samesite)
 
 
+class OTPAuthToken(Token):
+    """
+    Proves that the password was right, while the one-time code is still missing.
+
+    SECURITY: its own type keeps it from being accepted as an access token, which would skip the second factor.
+    """
+
+    token_type = "otp"  # noqa: S105
+    lifetime = settings.OTP_AUTH_TOKEN_LIFETIME_MINUTES
+
+
 def generate_otp_auth_token(user):
-    otp_auth_token = AccessToken()
+    otp_auth_token = OTPAuthToken()
     otp_auth_token["user_id"] = str(user.id)
     otp_auth_token.set_exp(from_time=timezone.now(), lifetime=settings.OTP_AUTH_TOKEN_LIFETIME_MINUTES)
 

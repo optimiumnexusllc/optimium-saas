@@ -33,6 +33,7 @@ from graphql_relay import from_global_id
 from apps.multitenancy.models import Tenant, TenantMembership
 from apps.multitenancy.constants import TenantUserRole
 
+from apps.users.jwt import check_can_change_sign_in
 from .models import TenantSSOConnection, SCIMToken, SSOAuditLog
 from .renderers import SCIMRenderer, SCIMParser
 from .constants import SSOConnectionStatus, SSOAuditEventType
@@ -100,6 +101,7 @@ class SAMLMetadataView(View):
             connection = TenantSSOConnection.objects.get(
                 pk=connection_id,
                 connection_type="saml",
+                tenant__suspended_at=None,
                 status__in=[SSOConnectionStatus.ACTIVE, SSOConnectionStatus.DRAFT],
             )
         except TenantSSOConnection.DoesNotExist:
@@ -129,6 +131,7 @@ class SAMLLoginView(View):
                 pk=connection_id,
                 connection_type="saml",
                 status=SSOConnectionStatus.ACTIVE,
+                tenant__suspended_at=None,
             )
         except TenantSSOConnection.DoesNotExist:
             return HttpResponse("SSO connection not found or inactive", status=404)
@@ -182,6 +185,8 @@ class SAMLACSView(View):
             connection = TenantSSOConnection.objects.get(
                 pk=connection_id,
                 connection_type="saml",
+                status=SSOConnectionStatus.ACTIVE,
+                tenant__suspended_at=None,
             )
         except TenantSSOConnection.DoesNotExist:
             return HttpResponse("Not found", status=404)
@@ -295,6 +300,7 @@ class OIDCLoginView(View):
                 pk=connection_id,
                 connection_type="oidc",
                 status=SSOConnectionStatus.ACTIVE,
+                tenant__suspended_at=None,
             )
         except TenantSSOConnection.DoesNotExist:
             return HttpResponse("SSO connection not found or inactive", status=404)
@@ -354,6 +360,8 @@ class OIDCCallbackView(View):
             connection = TenantSSOConnection.objects.get(
                 pk=connection_id,
                 connection_type="oidc",
+                status=SSOConnectionStatus.ACTIVE,
+                tenant__suspended_at=None,
             )
         except TenantSSOConnection.DoesNotExist:
             return HttpResponse("Not found", status=404)
@@ -676,6 +684,7 @@ class PasskeyRegistrationOptionsView(APIView):
     permission_classes = [IsAuthenticated]
 
     def post(self, request):
+        check_can_change_sign_in(request)
         webauthn_service = WebAuthnService(request.user)
 
         options, challenge = webauthn_service.create_registration_options(
@@ -693,6 +702,7 @@ class PasskeyRegistrationVerifyView(APIView):
     permission_classes = [IsAuthenticated]
 
     def post(self, request):
+        check_can_change_sign_in(request)
         webauthn_service = WebAuthnService(request.user)
 
         try:
@@ -764,6 +774,10 @@ class PasskeyAuthenticationVerifyView(APIView):
                 ip_address=get_client_ip(request),
             )
 
+            # SECURITY: a passkey that did not check the person is a single factor
+            if user.has_otp and not webauthn_service.is_user_verified:
+                raise ValueError("Unlock your passkey with your fingerprint, your face or your PIN.")
+
             # Create JWT tokens and set auth cookies (same as regular login)
             from apps.users.jwt import create_jwt_tokens
             from apps.users.utils import set_auth_cookie
@@ -776,7 +790,7 @@ class PasskeyAuthenticationVerifyView(APIView):
             except Exception:
                 session_id = None
 
-            tokens = create_jwt_tokens(user, auth_method='passkey')
+            tokens = create_jwt_tokens(user, auth_method='passkey', is_mfa=webauthn_service.is_user_verified)
 
             # Return tokens in body for localStorage (Safari/mobile fallback when cookies blocked)
             response = Response(
@@ -805,6 +819,7 @@ class PasskeyListView(APIView):
     permission_classes = [IsAuthenticated]
 
     def get(self, request):
+        check_can_change_sign_in(request)
         webauthn_service = WebAuthnService(request.user)
         passkeys = webauthn_service.list_passkeys()
 
@@ -829,6 +844,7 @@ class PasskeyDeleteView(APIView):
     permission_classes = [IsAuthenticated]
 
     def delete(self, request, passkey_id):
+        check_can_change_sign_in(request)
         webauthn_service = WebAuthnService(request.user)
 
         try:
@@ -930,7 +946,7 @@ class AuditLogListView(APIView):
             pass
 
         try:
-            tenant = Tenant.objects.get(pk=tenant_id)
+            tenant = Tenant.objects.active().get(pk=tenant_id)
         except Tenant.DoesNotExist:
             return Response({"error": "Tenant not found"}, status=status.HTTP_404_NOT_FOUND)
 
@@ -1100,7 +1116,7 @@ class SCIMTokenListView(APIView):
             pass
 
         try:
-            tenant = Tenant.objects.get(pk=tenant_id)
+            tenant = Tenant.objects.active().get(pk=tenant_id)
         except Tenant.DoesNotExist:
             return Response({"error": "Tenant not found"}, status=status.HTTP_404_NOT_FOUND)
 
@@ -1148,7 +1164,7 @@ class SCIMTokenListView(APIView):
             pass
 
         try:
-            tenant = Tenant.objects.get(pk=tenant_id)
+            tenant = Tenant.objects.active().get(pk=tenant_id)
         except Tenant.DoesNotExist:
             return Response({"error": "Tenant not found"}, status=status.HTTP_404_NOT_FOUND)
 
@@ -1223,7 +1239,7 @@ class SCIMTokenDetailView(APIView):
             pass
 
         try:
-            tenant = Tenant.objects.get(pk=tenant_id)
+            tenant = Tenant.objects.active().get(pk=tenant_id)
         except Tenant.DoesNotExist:
             return Response({"error": "Tenant not found"}, status=status.HTTP_404_NOT_FOUND)
 

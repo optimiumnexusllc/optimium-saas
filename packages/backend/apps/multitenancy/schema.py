@@ -8,6 +8,8 @@ from django.db import transaction
 from django.db import close_old_connections
 from rest_framework.exceptions import PermissionDenied
 
+from apps.finances.constants import PAID_PERMISSIONS
+from apps.finances.services.subscriptions import is_on_free_plan
 from apps.users.services.users import get_user_from_resolver, get_user_avatar_url
 from common.acl import policies
 from common.graphql import mutations, exceptions
@@ -248,6 +250,7 @@ class TenantType(DjangoObjectType):
     type = graphene.String()
     billing_email = graphene.String()
     action_logging_enabled = graphene.Boolean()
+    is_suspended = graphene.Boolean(required=True)
     membership = graphene.NonNull(of_type=TenantMembershipType)
     user_memberships = graphene.List(of_type=TenantMembershipType)
 
@@ -260,10 +263,15 @@ class TenantType(DjangoObjectType):
             "billing_email",
             "type",
             "action_logging_enabled",
+            "is_suspended",
             "membership",
             "user_memberships",
         )
         interfaces = (relay.Node,)
+
+    @staticmethod
+    def resolve_billing_email(parent, info):
+        return None if parent.is_suspended else parent.billing_email
 
     @staticmethod
     def resolve_membership(parent, info):
@@ -1260,7 +1268,7 @@ class Query(graphene.ObjectType):
     @staticmethod
     def resolve_tenant(root, info, id):
         _, pk = from_global_id(id)
-        return models.Tenant.objects.filter(pk=pk, user_memberships__user=info.context.user).first()
+        return models.Tenant.objects.active().filter(pk=pk, user_memberships__user=info.context.user).first()
 
     @staticmethod
     @permission_classes(policies.IsTenantMemberAccess, requires("security.logs.view"))
@@ -1332,6 +1340,9 @@ class Query(graphene.ObjectType):
             return []
         user = info.context.user
         permissions = models.get_user_permissions_for_tenant(user, tenant)
+        # The app hides what the plan does not include
+        if is_on_free_plan(tenant):
+            permissions = permissions - PAID_PERMISSIONS
         return list(permissions)
 
     @staticmethod

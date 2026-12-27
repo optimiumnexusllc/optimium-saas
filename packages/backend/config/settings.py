@@ -91,6 +91,7 @@ LOCAL_APPS = [
     "apps.translations",
     "apps.backup",
     "apps.developers",
+    "apps.console",
 ]
 
 INSTALLED_APPS = (
@@ -113,6 +114,7 @@ MIDDLEWARE = [
     "django.middleware.security.SecurityMiddleware",
     "whitenoise.middleware.WhiteNoiseMiddleware",
     "corsheaders.middleware.CorsMiddleware",  # Must be before CommonMiddleware
+    "common.middleware.OriginMiddleware",
     "django.contrib.sessions.middleware.SessionMiddleware",
     "django.middleware.common.CommonMiddleware",
     "django.middleware.csrf.CsrfViewMiddleware",
@@ -376,6 +378,7 @@ REST_FRAMEWORK = {
         "mcp_proxy": env("RATE_LIMIT_MCP_PROXY", default="30/min"),
         "mcp_chat": env("RATE_LIMIT_MCP_CHAT", default="10/min"),
         "public_api": env("RATE_LIMIT_PUBLIC_API", default="600/min"),
+        "contact": env("RATE_LIMIT_CONTACT", default="5/hour"),
     },
 }
 
@@ -650,6 +653,8 @@ MCP_SERVER_URL = env("MCP_SERVER_URL", default="http://mcp-server:4000")
 SSO_REQUIRE_VERIFIED_DOMAIN = env.bool("SSO_REQUIRE_VERIFIED_DOMAIN", default=True)
 SSO_SP_ENTITY_ID_BASE = env("SSO_SP_ENTITY_ID_BASE", default="")  # e.g., https://api.yourdomain.com
 WEB_APP_URL = env("WEB_APP_URL", default="http://localhost:3000")
+# Receives the messages of the contact form of the website, which are also in the operator console
+CONTACT_EMAIL = env("CONTACT_EMAIL", default="")
 API_URL = env("API_URL", default="http://localhost:5001")
 
 # WebAuthn/Passkey Settings
@@ -708,6 +713,10 @@ CONTENTFUL_SPACE_ID = env("VITE_CONTENTFUL_SPACE", default=None)
 # 2. Contentful is actually configured
 # This prevents running a task every 5 minutes that does nothing
 if TASK_BACKEND == "celery":
+    CELERY_BEAT_SCHEDULE["delete-old-contact-messages-daily"] = {
+        "task": "apps.console.tasks.delete_old_messages",
+        "schedule": 86400.0,
+    }
     CELERY_BEAT_SCHEDULE["send-due-webhooks-every-minute"] = {
         "task": "apps.developers.tasks.send_due_webhooks",
         "schedule": 60,

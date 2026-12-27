@@ -1,10 +1,12 @@
 import os
+import re
 import time
+from urllib.parse import urlsplit
 
 from config import settings
 from django.db import connections, DEFAULT_DB_ALIAS, close_old_connections
 from django.db.migrations.executor import MigrationExecutor
-from django.http import HttpResponse
+from django.http import HttpResponse, JsonResponse
 from django.utils.deprecation import MiddlewareMixin
 from graphql import GraphQLResolveInfo
 from promise import is_thenable
@@ -132,6 +134,58 @@ class HealthCheckMiddleware(MiddlewareMixin):
                 xray_recorder.end_segment()
 
             return response
+
+
+def is_allowed_origin(origin, host) -> bool:
+    allowed = {*settings.CORS_ALLOWED_ORIGINS, *settings.CSRF_TRUSTED_ORIGINS, settings.WEB_APP_URL.rstrip("/")}
+    # The host alone: behind a proxy that ends HTTPS, Django may see another scheme
+    return origin in allowed or urlsplit(origin).netloc == host
+
+
+class OriginMiddleware:
+    """
+    SECURITY: Refuse the requests that another website makes with the session of the user.
+
+    SameSite does not separate the subdomains of a domain: without this check, a page of the public website, or of any
+    other subdomain, could act in the app for its visitor. Programs send no Origin header, and are not concerned.
+    """
+
+    GRAPHQL_PATH = "/api/graphql/"
+    # The identity provider of an organization sends its answer here, from its own website
+    SAML_ANSWER = re.compile(r"^/api/sso/saml/[^/]+/acs/?$")
+
+    def __init__(self, get_response):
+        self.get_response = get_response
+
+    def __call__(self, request):
+        origin = request.headers.get("Origin")
+        if origin and self._is_protected(request) and not is_allowed_origin(origin, request.get_host()):
+            return JsonResponse({"errors": [{"message": "Origin not allowed."}]}, status=status.HTTP_403_FORBIDDEN)
+        return self.get_response(request)
+
+    def _is_protected(self, request):
+        if request.path.startswith(self.GRAPHQL_PATH):
+            return True
+        has_session = (
+            settings.ACCESS_TOKEN_COOKIE in request.COOKIES or settings.REFRESH_TOKEN_COOKIE in request.COOKIES
+        )
+        is_reading = request.method in ("GET", "HEAD", "OPTIONS")
+        return has_session and not is_reading and not self.SAML_ANSWER.match(request.path)
+
+
+class WebSocketOriginMiddleware:
+    """SECURITY: the same rule for the WebSocket, that browsers open for any website with the cookies of the user."""
+
+    def __init__(self, application):
+        self.application = application
+
+    async def __call__(self, scope, receive, send):
+        headers = {name: value.decode("latin-1") for name, value in scope["headers"]}
+        origin = headers.get(b"origin")
+        if origin and not is_allowed_origin(origin, headers.get(b"host", "")):
+            await send({"type": "websocket.close", "code": 4403})
+            return
+        await self.application(scope, receive, send)
 
 
 class SetAuthTokenCookieMiddleware:

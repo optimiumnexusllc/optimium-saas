@@ -1,0 +1,42 @@
+---
+import type { Question } from '../content/types';
+
+type Props = { items: Question[]; level?: 'h2' | 'h3' };
+const { items, level: Heading = 'h2' } = Astro.props;
+---
+
+<div class="questions">
+  {
+    items.map(({ question, answer }) => (
+      <section>
+        <Heading>{question}</Heading>
+        <p>{answer}</p>
+      </section>
+    ))
+  }
+</div>
+
+<style>
+  section {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    gap: 0.6rem 3rem;
+    padding-block: 1.75rem;
+    border-top: 1px solid var(--line);
+  }
+
+  section:last-child {
+    border-bottom: 1px solid var(--line);
+  }
+
+  section > :first-child {
+    font-size: 1.2rem;
+    line-height: 1.3;
+  }
+
+  @media (max-width: 48rem) {
+    section {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+</style>

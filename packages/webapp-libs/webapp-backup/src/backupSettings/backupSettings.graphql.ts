@@ -81,8 +81,8 @@ export const updateBackupConfigMutation = gql(/* GraphQL */ `
 `);
 
 export const deleteBackupMutation = gql(/* GraphQL */ `
-  mutation deleteBackupMutation($backupId: ID!) {
-    deleteBackup(backupId: $backupId) {
+  mutation deleteBackupMutation($tenantId: ID!, $backupId: ID!) {
+    deleteBackup(tenantId: $tenantId, backupId: $backupId) {
       ok
       error
     }
@@ -100,8 +100,8 @@ export const triggerBackupMutation = gql(/* GraphQL */ `
 `);
 
 export const downloadBackupDecryptedMutation = gql(/* GraphQL */ `
-  mutation downloadBackupDecryptedMutation($backupId: ID!) {
-    downloadBackupDecrypted(backupId: $backupId) {
+  mutation downloadBackupDecryptedMutation($tenantId: ID!, $backupId: ID!) {
+    downloadBackupDecrypted(tenantId: $tenantId, backupId: $backupId) {
       ok
       content
       error
@@ -110,8 +110,8 @@ export const downloadBackupDecryptedMutation = gql(/* GraphQL */ `
 `);
 
 export const restoreBackupMutation = gql(/* GraphQL */ `
-  mutation restoreBackupMutation($backupId: ID!, $conflictStrategy: ConflictStrategyEnum!) {
-    restoreBackup(backupId: $backupId, conflictStrategy: $conflictStrategy) {
+  mutation restoreBackupMutation($tenantId: ID!, $backupId: ID!, $conflictStrategy: ConflictStrategyEnum!) {
+    restoreBackup(tenantId: $tenantId, backupId: $backupId, conflictStrategy: $conflictStrategy) {
       ok
       error
       restoreId

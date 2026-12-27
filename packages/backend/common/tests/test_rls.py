@@ -5,6 +5,7 @@ from graphql_relay import to_global_id
 
 from apps.demo.models import CrudDemoItem
 from apps.multitenancy.constants import TenantUserRole
+from apps.multitenancy.models import invalidate_user_permissions_cache
 from apps.multitenancy.models import Tenant
 from common.rls import tenant_guard
 
@@ -85,3 +86,13 @@ class TestGraphQL:
         a, b = two_tenants
         tenant_membership_factory(tenant=a, user=user, role=TenantUserRole.OWNER, is_accepted=True)
         assert self.run(graphene_client, user, b)["errors"][0]["message"] == "permission_denied"
+
+    def test_removed_rights_stop_at_once(self, two_tenants, graphene_client, user, tenant_membership_factory):
+        a, _ = two_tenants
+        membership = tenant_membership_factory(tenant=a, user=user, role=TenantUserRole.OWNER, is_accepted=True)
+        assert "errors" not in self.run(graphene_client, user, a)
+
+        membership.membership_roles.all().delete()
+        invalidate_user_permissions_cache(user.id, a.pk)
+
+        assert self.run(graphene_client, user, a)["errors"]

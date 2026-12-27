@@ -14,7 +14,7 @@ from PIL import Image
 from rest_framework_simplejwt.settings import api_settings as jwt_api_settings
 from rest_framework_simplejwt.tokens import RefreshToken, BlacklistedToken, AccessToken
 from .. import models, tokens
-from ..utils import generate_otp_auth_token
+from ..utils import OTPAuthToken, generate_otp_auth_token
 from apps.multitenancy.constants import TenantType
 
 pytestmark = pytest.mark.django_db
@@ -144,7 +144,7 @@ class TestObtainToken:
 
         assert otp_auth_token
         assert response.cookies[settings.OTP_AUTH_TOKEN_COOKIE].value == otp_auth_token
-        assert AccessToken(otp_auth_token)["user_id"] == str(user.id)
+        assert OTPAuthToken(otp_auth_token)["user_id"] == str(user.id)
         assert response.json()["data"]["tokenAuth"]["access"] is None
         assert response.json()["data"]["tokenAuth"]["refresh"] is None
 

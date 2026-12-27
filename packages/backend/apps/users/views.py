@@ -1,5 +1,6 @@
 from config import settings
 from django.contrib.auth import REDIRECT_FIELD_NAME
+from django.core.exceptions import PermissionDenied
 from django.views.decorators.cache import never_cache
 from django.views.decorators.csrf import csrf_exempt
 from rest_framework import status
@@ -94,6 +95,8 @@ def complete(request, backend, *args, **kwargs):
             otp_auth_token = utils.generate_otp_auth_token(user)
             backend.strategy.set_otp_auth_token(otp_auth_token)
         else:
+            if not user.is_active:
+                raise PermissionDenied
             token = jwt_tokens.RefreshToken.for_user(user)
             backend.strategy.set_jwt(token)
 

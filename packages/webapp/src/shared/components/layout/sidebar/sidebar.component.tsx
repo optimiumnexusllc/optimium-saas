@@ -164,7 +164,7 @@ export const Sidebar = (props: HTMLAttributes<HTMLDivElement>) => {
     }
     // Every tab of the organization settings belongs to the same menu item
     if (path === RoutesConfig.tenant.settings.members) return pathname.includes(path.replace(/[^/]+$/, ''));
-    return pathname.includes(path);
+    return pathname.includes(path.replace(/\/\*$/, ''));
   };
 
   const menuSections: MenuSection[] = [
@@ -253,12 +253,12 @@ export const Sidebar = (props: HTMLAttributes<HTMLDivElement>) => {
       label: <FormattedMessage defaultMessage="Administration" id="Sidebar / Administration section" />,
       items: [
         {
-          path: RoutesConfig.admin,
-          label: intl.formatMessage({ defaultMessage: 'Admin panel', id: 'Home / admin link' }),
+          path: RoutesConfig.admin.index,
+          label: intl.formatMessage({ defaultMessage: 'Operator console', id: 'Home / operator console link' }),
           icon: Shield,
           roles: [Role.ADMIN],
           tenantRoles: [],
-          generatePath: () => generateLocalePath(RoutesConfig.admin),
+          generatePath: () => generateLocalePath(RoutesConfig.admin.index),
         },
         {
           path: RoutesConfig.tenant.settings.members,

@@ -14,6 +14,8 @@ from apps.multitenancy.schema import TenantType
 from apps.sso.enforcement import filter_tenants_for_password_session
 from . import models
 from . import serializers
+from .jwt import check_can_change_sign_in
+from .utils import OTPAuthToken
 from .services.users import get_user_from_resolver, get_role_names, get_user_avatar_url
 
 
@@ -142,10 +144,20 @@ class GenerateOTPMutation(mutations.SerializerMutation):
     class Meta:
         serializer_class = serializers.GenerateOTPSerializer
 
+    @classmethod
+    def mutate_and_get_payload(cls, root, info, **input):
+        check_can_change_sign_in(info.context)
+        return super().mutate_and_get_payload(root, info, **input)
+
 
 class VerifyOTPMutation(mutations.SerializerMutation):
     class Meta:
         serializer_class = serializers.VerifyOTPSerializer
+
+    @classmethod
+    def mutate_and_get_payload(cls, root, info, **input):
+        check_can_change_sign_in(info.context)
+        return super().mutate_and_get_payload(root, info, **input)
 
 
 class ValidateOTPMutation(mutations.SerializerMutation):
@@ -187,7 +199,7 @@ class ValidateOTPMutation(mutations.SerializerMutation):
     @classmethod
     def _get_user_from_otp_token(cls, info, input):
         """Extract user from OTP auth token."""
-        from rest_framework_simplejwt import tokens as jwt_tokens, exceptions as jwt_exceptions
+        from rest_framework_simplejwt import exceptions as jwt_exceptions
 
         request = info.context._request
         raw_otp_auth_token = request.COOKIES.get(settings.OTP_AUTH_TOKEN_COOKIE) or input.get("otp_auth_token")
@@ -196,7 +208,7 @@ class ValidateOTPMutation(mutations.SerializerMutation):
             return None
 
         try:
-            otp_auth_token = jwt_tokens.AccessToken(raw_otp_auth_token)
+            otp_auth_token = OTPAuthToken(raw_otp_auth_token)
             user_id = otp_auth_token.get("user_id")
             if user_id:
                 return models.User.objects.get(id=user_id)
@@ -209,6 +221,11 @@ class ValidateOTPMutation(mutations.SerializerMutation):
 class DisableOTPMutation(mutations.SerializerMutation):
     class Meta:
         serializer_class = serializers.DisableOTPSerializer
+
+    @classmethod
+    def mutate_and_get_payload(cls, root, info, **input):
+        check_can_change_sign_in(info.context)
+        return super().mutate_and_get_payload(root, info, **input)
 
 
 @permission_classes(policies.AnyoneFullAccess)

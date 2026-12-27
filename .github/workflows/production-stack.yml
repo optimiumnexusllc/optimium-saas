@@ -14,6 +14,7 @@ on:
       - packages/backend/**
       - packages/webapp/Dockerfile.prod
       - packages/webapp/nginx.conf
+      - packages/website/**
       - pnpm-lock.yaml
       - .github/workflows/production-stack.yml
 
@@ -32,7 +33,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - name: Deploy
         run: |
-          echo "127.0.0.1 optimium.test www.optimium.test" | sudo tee -a /etc/hosts
+          echo "127.0.0.1 optimium.test app.optimium.test www.optimium.test" | sudo tee -a /etc/hosts
           ./scripts/vps/init.sh optimium.test internal
           ./scripts/vps/deploy.sh
       - name: Check
@@ -40,12 +41,21 @@ jobs:
           # Caddy gets its certificate just after the containers are up
           get() { curl -ksS --retry 10 --retry-delay 2 --retry-all-errors -o /dev/null -w '%{http_code}' "$@"; }
           expect() { [ "$1" = "$2" ] && echo "ok   $3" || { echo "FAIL $3: $1 instead of $2"; exit 1; }; }
-          expect "$(get https://optimium.test/)" 200 "web app"
-          expect "$(get https://optimium.test/api/v1/items)" 401 "public API without a key"
+          expect "$(get https://optimium.test/)" 200 "website"
+          expect "$(get https://optimium.test/en/terms)" 200 "legal page that the app links to"
+          expect "$(get https://optimium.test/nothing-here)" 404 "unknown page"
+          expect "$(get https://optimium.test/en/auth/login)" 302 "old address of the app"
+          expect "$(get https://app.optimium.test/)" 200 "app"
+          expect "$(get https://app.optimium.test/api/v1/items)" 401 "public API without a key"
+          expect "$(get https://optimium.test/api/contact/ -H 'Content-Type: application/json' \
+            -d '{"name":"CI","email":"ci@example.com","message":"Hello"}')" 201 "contact form"
+          expect "$(get https://optimium.test/api/graphql)" 404 "the API is not on the address of the website"
+          expect "$(get https://app.optimium.test/api/graphql/ -H 'Origin: https://optimium.test' \
+            -H 'Content-Type: application/json' -d '{"query":"{ currentUser { id } }"}')" 403 "API called by another website"
           expect "$(get https://www.optimium.test/)" 302 "www redirects"
           expect "$(get http://localhost:8001/admin/login/)" 200 "admin, from the server"
-          curl -ksS https://optimium.test/admin/login/ | grep -q 'id="root"' && echo "ok   admin is not public"
-          curl -ksS https://optimium.test/api/graphql/ -H 'Content-Type: application/json' \
+          curl -ksS https://app.optimium.test/admin/login/ | grep -q 'id="root"' && echo "ok   admin is not public"
+          curl -ksS https://app.optimium.test/api/graphql/ -H 'Content-Type: application/json' \
             -d '{"query":"{ currentUser { id } }"}' | tee /dev/stderr | grep -q '"currentUser"'
       - name: Back up and restore
         run: |

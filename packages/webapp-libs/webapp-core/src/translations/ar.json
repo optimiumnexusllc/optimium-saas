@@ -404,120 +404,6 @@
   "AddCrudDemoItem / page title": {
     "defaultMessage": "إضافة عنصر مثال CRUD"
   },
-  "Admin / Access Verified": {
-    "defaultMessage": "تم التحقق من الوصول"
-  },
-  "Admin / Admin Privileges": {
-    "defaultMessage": "لديك صلاحيات مشرف"
-  },
-  "Admin / Badge": {
-    "defaultMessage": "للمشرف فقط"
-  },
-  "Admin / Conditional Description": {
-    "defaultMessage": "إظهار أو إخفاء عناصر الواجهة بناءً على صلاحيات المستخدم"
-  },
-  "Admin / Conditional Title": {
-    "defaultMessage": "عرض مشروط"
-  },
-  "Admin / Extending App Roles Description": {
-    "defaultMessage": "لإضافة دور جديد على مستوى التطبيق (مثل MODERATOR)، حدّث هذه الملفات:"
-  },
-  "Admin / Extending App Roles Title": {
-    "defaultMessage": "الأدوار على مستوى التطبيق"
-  },
-  "Admin / Extending Description": {
-    "defaultMessage": "كيفية إضافة أدوار مخصصة إلى النظام"
-  },
-  "Admin / Extending Tenant Roles Description": {
-    "defaultMessage": "لإضافة دور مستأجر جديد (مثل VIEWER)، حدّث هذه الملفات:"
-  },
-  "Admin / Extending Tenant Roles Title": {
-    "defaultMessage": "الأدوار على مستوى المستأجر"
-  },
-  "Admin / Extending Title": {
-    "defaultMessage": "توسيع الأدوار"
-  },
-  "Admin / Feature 1 Description": {
-    "defaultMessage": "أدوار على مستوى التطبيق (USER/ADMIN) للتحكم في الوصول على مستوى المنصة بالكامل."
-  },
-  "Admin / Feature 1 Title": {
-    "defaultMessage": "نظام أدوار ثنائي المستوى"
-  },
-  "Admin / Feature 2 Description": {
-    "defaultMessage": "أدوار متعددة المستأجرين (OWNER/ADMIN/MEMBER) للتحكم الدقيق في الوصول داخل كل مؤسسة."
-  },
-  "Admin / Feature 2 Title": {
-    "defaultMessage": "أدوار على مستوى المستأجر"
-  },
-  "Admin / Feature 3 Description": {
-    "defaultMessage": "حماية تصريحية للمسارات مع إعادة توجيه تلقائية وعرض مكوّنات حسب الدور."
-  },
-  "Admin / Feature 3 Title": {
-    "defaultMessage": "مسارات محمية"
-  },
-  "Admin / Feature Multi Role Description": {
-    "defaultMessage": "السماح بعدة أدوار باستخدام صيغة المصفوفة"
-  },
-  "Admin / Feature Multi Role Title": {
-    "defaultMessage": "دعم الأدوار المتعددة"
-  },
-  "Admin / Feature Redirect Description": {
-    "defaultMessage": "يتم إعادة توجيه المستخدمين غير المصرح لهم إلى صفحة تسجيل الدخول أو صفحة 404"
-  },
-  "Admin / Feature Redirect Title": {
-    "defaultMessage": "إعادة توجيه تلقائية"
-  },
-  "Admin / Features Title": {
-    "defaultMessage": "ميزات أمان مدمجة"
-  },
-  "Admin / Files App Level": {
-    "defaultMessage": "مصادقة على مستوى التطبيق"
-  },
-  "Admin / Files Description": {
-    "defaultMessage": "ملفات مهمة لفهم نظام التحكم في الوصول المعتمد على الأدوار وتوسيعه"
-  },
-  "Admin / Files Tenant Level": {
-    "defaultMessage": "مصادقة على مستوى المستأجر"
-  },
-  "Admin / Files Title": {
-    "defaultMessage": "الملفات والمواقع الأساسية"
-  },
-  "Admin / Hero Description": {
-    "defaultMessage": "توضح هذه الصفحة نظام التحكم في الوصول المعتمد على الأدوار المدمج. يمكن للمستخدمين الذين لديهم دور ADMIN فقط الوصول إلى هذه الصفحة. يتم إعادة توجيه المستخدمين العاديين تلقائيًا."
-  },
-  "Admin / Hero Title": {
-    "defaultMessage": "التحكم في الوصول المعتمد على الأدوار"
-  },
-  "Admin / How It Works Description": {
-    "defaultMessage": "هذه صفحة إدارة محمية بمكوّن AuthRoute المُعد باستخدام Role.ADMIN. تعريف المسار في app.component.tsx يبدو كالتالي:"
-  },
-  "Admin / How It Works Redirect": {
-    "defaultMessage": "عندما يحاول مستخدم غير إداري الوصول إلى ‎/admin، يتم توجيهه تلقائيًا إلى صفحة تسجيل الدخول (إذا لم يكن مسجلاً للدخول) أو إلى صفحة 404 (إذا كان مسجلاً للدخول لكنه ليس إداريًا)."
-  },
-  "Admin / How It Works Title": {
-    "defaultMessage": "كيفية عمل هذه الصفحة"
-  },
-  "Admin / Link Backend Docs": {
-    "defaultMessage": "توثيق Backend Users"
-  },
-  "Admin / Link Tenancy Docs": {
-    "defaultMessage": "توثيق Multi-Tenancy"
-  },
-  "Admin / Pro Tip Description": {
-    "defaultMessage": "تحقق دائمًا من الصلاحيات في الـ backend أيضًا. فحص الواجهة الأمامية مخصص لتحسين تجربة الاستخدام، وليس للأمان."
-  },
-  "Admin / Pro Tip Title": {
-    "defaultMessage": "نصيحة احترافية"
-  },
-  "Admin / Route Protection Description": {
-    "defaultMessage": "قم بتغليف المسارات بـ AuthRoute لتقييد الوصول بناءً على أدوار المستخدمين"
-  },
-  "Admin / Route Protection Title": {
-    "defaultMessage": "حماية المسارات"
-  },
-  "Admin / page title": {
-    "defaultMessage": "لوحة الإدارة"
-  },
   "Allocations / Add": {
     "defaultMessage": "إضافة تخصيص"
   },
@@ -3424,9 +3310,6 @@
   },
   "Home / Subscriptions / Title": {
     "defaultMessage": "الاشتراكات"
-  },
-  "Home / admin link": {
-    "defaultMessage": "لوحة الإدارة"
   },
   "Home / close sidebar icon label": {
     "defaultMessage": "إغلاق القائمة"

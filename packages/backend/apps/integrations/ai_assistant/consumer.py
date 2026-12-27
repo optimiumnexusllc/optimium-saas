@@ -124,7 +124,9 @@ class AiAssistantConsumer(AsyncJsonWebsocketConsumer):
             except Exception:
                 raw_tenant_id = self.tenant_id
 
-            return TenantMembership.objects.filter(user=self.user, tenant_id=raw_tenant_id, is_accepted=True).exists()
+            return TenantMembership.objects.filter(
+                user=self.user, tenant_id=raw_tenant_id, tenant__suspended_at=None, is_accepted=True
+            ).exists()
         except Exception as e:
             logger.error(f"Error validating tenant access: {e}")
             return False

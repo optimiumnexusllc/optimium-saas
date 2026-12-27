@@ -25,13 +25,11 @@ export const SubscriptionPlanItem = ({
   loading,
 }: SubscriptionPlanItemProps) => {
   const data = getFragmentData(SUBSRIPTION_PRICE_ITEM_FRAGMENT, plan);
-  const { name, price, features, isFree } = useSubscriptionPlanDetails(data);
+  const { name, formattedPrice, features, isFree, isMonthly, isYearly: isPremium } = useSubscriptionPlanDetails(data);
   const { isTrialEligible, activeSubscriptionIsCancelled, activeSubscriptionPlan, nextSubscriptionPlanDetails } =
     useActiveSubscriptionDetailsData(activeSubscription);
   const isActive = Boolean(name) && activeSubscriptionPlan?.name === name && !activeSubscriptionIsCancelled;
   const isScheduledForNextPeriod = nextSubscriptionPlanDetails?.name === name;
-  const isPremium = name?.toLowerCase().includes('yearly');
-  const isMonthly = name?.toLowerCase().includes('monthly');
 
   const handleSelect = () => onSelect(data?.pk ?? null);
 
@@ -164,11 +162,11 @@ export const SubscriptionPlanItem = ({
                   'text-amber-600 dark:text-amber-400': isPremium && !isActive,
                 })}
               >
-                ${price?.toFixed(2) || '0.00'}
+                {formattedPrice}
               </span>
               <span className="text-muted-foreground text-sm">
                 /{' '}
-                {name?.toLowerCase().includes('yearly') ? (
+                {isPremium ? (
                   <FormattedMessage defaultMessage="year" id="Change plan item / year" />
                 ) : (
                   <FormattedMessage defaultMessage="month" id="Change plan item / month" />

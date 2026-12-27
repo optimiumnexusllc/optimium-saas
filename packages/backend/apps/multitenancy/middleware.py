@@ -54,6 +54,9 @@ def get_current_tenant_with_membership_check(tenant_id, user, request=None):
     except (Tenant.DoesNotExist, TypeError, ValueError):
         return None
 
+    if tenant.is_suspended:
+        return None
+
     # SECURITY: Verify user has accepted membership in this tenant
     if not TenantMembership.objects.filter(user=user, tenant=tenant, is_accepted=True).exists():
         return None
@@ -179,7 +182,9 @@ class TenantUserRoleMiddleware(object):
         tenant_id_from_args = self._get_tenant_id_from_arguments(args)
         if tenant_id_from_args is not None:
             info.context.tenant_id = tenant_id_from_args
-        elif not hasattr(info.context, "tenant_id"):
+        elif info.path.prev is None or not hasattr(info.context, "tenant_id"):
+            # SECURITY: one request can hold several root fields. The organization of the previous one, that the user
+            # chose, must not give rights over what this one names.
             info.context.tenant_id = None
 
         # SECURITY: Use membership-verified tenant retrieval

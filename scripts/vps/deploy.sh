@@ -12,4 +12,4 @@ if [ -n "$(dc ps -q --status running backup)" ]; then
 fi
 # Caddy waits for the backend, which waits for the migrations: this returns once the app answers
 dc up -d --remove-orphans
-echo "Online: https://$(env_get DOMAIN)"
+echo "Online: https://$(env_get DOMAIN) (website) and https://app.$(env_get DOMAIN) (app)"

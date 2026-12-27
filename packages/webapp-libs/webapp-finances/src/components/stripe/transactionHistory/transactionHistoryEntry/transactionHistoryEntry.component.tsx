@@ -41,7 +41,7 @@ export const TransactionHistoryEntry = ({ entry, className }: TransactionHistory
       <TableCell>{data.created && <FormattedDate value={data.created.toString()} />}</TableCell>
       <TableCell>{entryProductName ? subscriptionPaymentDescription : noInvoiceDescription}</TableCell>
       <TableCell>{data.paymentMethod && <StripePaymentMethodInfo method={data.paymentMethod} />}</TableCell>
-      <TableCell>{data.amount} USD</TableCell>
+      <TableCell>{intl.formatNumber(Number(data.amount), { style: 'currency', currency: data.currency })}</TableCell>
     </TableRow>
   );
 };

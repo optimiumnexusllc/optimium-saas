@@ -49,6 +49,12 @@ def export_action_logs(self, export_id: str):
         logger.info(f"Export {export_id} already {export_job.status}, skipping")
         return {"status": export_job.status}
 
+    if export_job.tenant.is_suspended:
+        export_job.status = ActionLogExport.Status.FAILED
+        export_job.error_message = "The organization is suspended."
+        export_job.save()
+        return {"status": export_job.status}
+
     # Mark as processing
     export_job.status = ActionLogExport.Status.PROCESSING
     export_job.started_at = timezone.now()

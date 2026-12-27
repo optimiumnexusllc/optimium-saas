@@ -1,0 +1,67 @@
+---
+import '@fontsource-variable/archivo/wdth.css';
+import '../styles/base.css';
+import '../styles/brand.css';
+
+import { CONTENT } from '../content';
+import { BRAND } from '../env';
+import { LANGUAGES, ROUTES } from '../routes';
+import favicon from '../../../webapp/public/icons/favicon.ico?url';
+import logo from '../../../webapp/src/images/icons/headerLogo.svg?url';
+---
+
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title>{CONTENT.fr.notFound.title} – {BRAND.name}</title>
+    <link rel="icon" href={favicon} />
+  </head>
+  <body>
+    <main class="wrap">
+      <a href="/"><img src={logo} alt={BRAND.name} height="34" /></a>
+      {
+        // The server cannot know the language of an unknown address
+        LANGUAGES.map((language, index) => {
+          const { title, text, link } = CONTENT[language].notFound;
+          const Heading = index === 0 ? 'h1' : 'h2';
+          return (
+            <section lang={language}>
+              <Heading>{title}</Heading>
+              <p>{text}</p>
+              <p>
+                <a href={ROUTES.home[language]}>{link}</a>
+              </p>
+            </section>
+          );
+        })
+      }
+    </main>
+  </body>
+</html>
+
+<style>
+  main {
+    display: grid;
+    align-content: start;
+    gap: 3.5rem;
+    padding-block: 2rem 5rem;
+  }
+
+  img {
+    height: 34px;
+    width: auto;
+  }
+
+  section {
+    display: grid;
+    gap: 0.75rem;
+  }
+
+  h1,
+  h2 {
+    font-size: clamp(1.8rem, 1.3rem + 2vw, 2.75rem);
+  }
+</style>

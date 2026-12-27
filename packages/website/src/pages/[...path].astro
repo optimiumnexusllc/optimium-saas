@@ -1,0 +1,44 @@
+---
+import type { GetStaticPaths } from 'astro';
+
+import Page from '../layouts/Page.astro';
+import { LANGUAGES, ROUTES, type Language, type RouteName } from '../routes';
+import Contact from '../sections/Contact.astro';
+import Features from '../sections/Features.astro';
+import Home from '../sections/Home.astro';
+import LegalNoticeEn from '../sections/legal/LegalNotice.en.astro';
+import LegalNoticeFr from '../sections/legal/LegalNotice.fr.astro';
+import PrivacyEn from '../sections/legal/Privacy.en.astro';
+import PrivacyFr from '../sections/legal/Privacy.fr.astro';
+import TermsEn from '../sections/legal/Terms.en.astro';
+import TermsFr from '../sections/legal/Terms.fr.astro';
+import Pricing from '../sections/Pricing.astro';
+import Security from '../sections/Security.astro';
+
+export const getStaticPaths = (() =>
+  (Object.keys(ROUTES) as RouteName[]).flatMap((route) =>
+    LANGUAGES.map((language) => ({
+      params: { path: ROUTES[route][language].slice(1) || undefined },
+      props: { route, language },
+    }))
+  )) satisfies GetStaticPaths;
+
+type Props = { route: RouteName; language: Language };
+const { route, language } = Astro.props;
+
+const SECTIONS = {
+  home: Home,
+  features: Features,
+  security: Security,
+  pricing: Pricing,
+  contact: Contact,
+  legal: language === 'fr' ? LegalNoticeFr : LegalNoticeEn,
+  privacy: language === 'fr' ? PrivacyFr : PrivacyEn,
+  terms: language === 'fr' ? TermsFr : TermsEn,
+};
+const Section = SECTIONS[route];
+---
+
+<Page {language} {route}>
+  <Section {language} />
+</Page>

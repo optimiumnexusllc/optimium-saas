@@ -3,6 +3,7 @@ import graphene
 # The patch normalizes floating-point precision issues at the GraphQL parsing level
 from common.graphql import scalars  # noqa: F401
 
+from apps.console import schema as console_schema
 from apps.demo import schema as demo_schema
 from apps.finances import schema as finances_schema
 from apps.notifications import schema as notifications_schema
@@ -29,6 +30,8 @@ schema = graphene.Schema(
             translations_schema.TranslationsQuery,
             backup_schema.BackupQuery,
             developers_schema.Query,
+            console_schema.Query,
+            console_schema.OperatorQuery,
         ]
     ),
     mutation=graphql_mutation(
@@ -49,6 +52,7 @@ schema = graphene.Schema(
             translations_schema.TranslationsMutation,
             backup_schema.BackupMutation,
             developers_schema.Mutation,
+            console_schema.OperatorMutation,
         ]
     ),
     subscription=graphql_subscription(

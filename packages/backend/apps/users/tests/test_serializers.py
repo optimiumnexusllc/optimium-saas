@@ -3,7 +3,8 @@ from typing import Optional
 
 from apps.users.exceptions import OTPVerificationFailure
 from django.utils import timezone
-from rest_framework_simplejwt.tokens import AccessToken
+
+from ..utils import OTPAuthToken
 
 from config import settings
 from rest_framework.exceptions import ValidationError, ErrorDetail
@@ -28,8 +29,8 @@ class TestValidateOTPSerializer:
 
     @pytest.fixture
     def otp_token_factory(self):
-        def _factory(**kwargs) -> AccessToken:
-            token = AccessToken()
+        def _factory(**kwargs) -> OTPAuthToken:
+            token = OTPAuthToken()
             for k, v in kwargs.items():
                 token[k] = v
             token.set_exp(from_time=timezone.now(), lifetime=settings.OTP_AUTH_TOKEN_LIFETIME_MINUTES)

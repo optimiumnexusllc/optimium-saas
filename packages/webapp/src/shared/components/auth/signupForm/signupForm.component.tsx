@@ -177,7 +177,7 @@ export const SignupForm = () => {
                     {
                       termsLink: (
                         <Button key="terms" variant="link" className="inline h-auto p-0 text-sm underline" asChild>
-                          <Link to={generateLocalePath(RoutesConfig.termsAndConditions)}>
+                          <Link to={generateLocalePath(RoutesConfig.termsAndConditions)} target="_blank">
                             <FormattedMessage
                               id="Auth / Signup / Accept checkbox / T&C link"
                               defaultMessage="Terms of Use"
@@ -187,7 +187,7 @@ export const SignupForm = () => {
                       ),
                       policyLink: (
                         <Button key="policy" variant="link" className="inline h-auto p-0 text-sm underline" asChild>
-                          <Link to={generateLocalePath(RoutesConfig.privacyPolicy)}>
+                          <Link to={generateLocalePath(RoutesConfig.privacyPolicy)} target="_blank">
                             <FormattedMessage
                               id="Auth / Signup / Accept checkbox / Privacy policy link"
                               defaultMessage="Privacy Policy"

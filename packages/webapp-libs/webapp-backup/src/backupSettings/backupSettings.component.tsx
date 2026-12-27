@@ -357,8 +357,8 @@ export const BackupSettings = () => {
   };
 
   const handleRestore = () => {
-    if (!restoreBackupId) return;
-    restoreBackup({ variables: { backupId: restoreBackupId, conflictStrategy } });
+    if (!restoreBackupId || !tenantId) return;
+    restoreBackup({ variables: { tenantId, backupId: restoreBackupId, conflictStrategy } });
   };
 
   const restoreRecords = restoreData?.restoreRecords?.edges?.map((edge: any) => edge?.node).filter(Boolean) || [];
@@ -395,7 +395,8 @@ export const BackupSettings = () => {
   };
 
   const handleDeleteBackup = (backupId: string) => {
-    deleteBackup({ variables: { backupId } });
+    if (!tenantId) return;
+    deleteBackup({ variables: { tenantId, backupId } });
   };
 
   const toggleUser = (userId: string) => {
@@ -765,7 +766,7 @@ export const BackupSettings = () => {
                                 <Button
                                   size="sm"
                                   variant="outline"
-                                  onClick={() => downloadBackup({ variables: { backupId: backup.id } })}
+                                  onClick={() => downloadBackup({ variables: { tenantId, backupId: backup.id } })}
                                   disabled={downloading}
                                   title={intl.formatMessage({ defaultMessage: 'Download backup', id: 'Backup Settings / Download Tooltip' })}
                                 >

@@ -1,0 +1,181 @@
+---
+import type { Content } from '../content/types';
+
+type Props = { register: Content['home']['register'] };
+const { register } = Astro.props;
+---
+
+<div class="register">
+  <fieldset>
+    <legend>{register.choose}</legend>
+    <div class="choices">
+      {
+        register.organizations.map((name, index) => (
+          <label>
+            <input type="radio" name="organization" value={index} checked={index === 0} />
+            <span>{name}</span>
+          </label>
+        ))
+      }
+    </div>
+  </fieldset>
+  <table>
+    <caption>{register.caption}</caption>
+    <thead>
+      <tr>{register.columns.map((column) => <th scope="col">{column}</th>)}</tr>
+    </thead>
+    <tbody>
+      {
+        register.rows.map(([organization, document, date]) => (
+          <tr data-organization={organization}>
+            <td>
+              <span class="value">{register.organizations[organization]}</span>
+              <span class="bar" />
+            </td>
+            <td>
+              <span class="value">{document}</span>
+              <span class="bar" />
+            </td>
+            <td>
+              <span class="value">{date}</span>
+              <span class="bar" />
+            </td>
+          </tr>
+        ))
+      }
+    </tbody>
+  </table>
+  <p>{register.note}</p>
+</div>
+
+<style>
+  .register {
+    background: white;
+    color: var(--ink);
+    border-radius: 6px;
+    padding: clamp(1rem, 2.5vw, 1.75rem);
+  }
+
+  fieldset {
+    border: 0;
+    min-width: 0;
+  }
+
+  legend {
+    padding: 0;
+    font-weight: 620;
+  }
+
+  .choices {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-top: 0.6rem;
+  }
+
+  label {
+    position: relative;
+    cursor: pointer;
+  }
+
+  input {
+    position: absolute;
+    inset: 0;
+    margin: 0;
+    opacity: 0;
+    cursor: pointer;
+  }
+
+  label span {
+    display: block;
+    padding: 0.5rem 0.9rem;
+    border: 2px solid var(--line);
+    border-radius: 4px;
+  }
+
+  label:hover span {
+    border-color: var(--brand);
+  }
+
+  input:checked + span {
+    border-color: var(--brand);
+    background: var(--brand);
+    color: white;
+  }
+
+  input:focus-visible + span {
+    outline: 3px solid var(--ink);
+    outline-offset: 2px;
+  }
+
+  table {
+    width: 100%;
+    margin-top: 1.4rem;
+    border-collapse: collapse;
+    font-size: 0.98rem;
+    font-variant-numeric: tabular-nums;
+  }
+
+  caption {
+    padding-bottom: 0.5rem;
+    text-align: left;
+    color: var(--ink-soft);
+  }
+
+  th,
+  td {
+    position: relative;
+    height: 2.9rem;
+    padding: 0.4rem 0.9rem 0.4rem 0;
+    border-top: 1px solid var(--line);
+    text-align: left;
+    line-height: 1.3;
+  }
+
+  th {
+    font-weight: 620;
+  }
+
+  th:last-child,
+  td:last-child {
+    padding-right: 0;
+    white-space: nowrap;
+  }
+
+  p {
+    margin-top: 0.8rem;
+    font-size: 0.9rem;
+    color: var(--ink-soft);
+  }
+
+  .bar {
+    position: absolute;
+    left: 0;
+    top: calc(50% - 0.5rem);
+    height: 1rem;
+    width: calc(100% - 0.9rem);
+    border-radius: 2px;
+    background: var(--line);
+    transform: scaleX(0);
+    transform-origin: left;
+  }
+
+  /* The rows of the other organizations: nothing of them is left, for a screen reader either */
+  .register:has([value='0']:checked) tr:is([data-organization='1'], [data-organization='2']) .value,
+  .register:has([value='1']:checked) tr:is([data-organization='0'], [data-organization='2']) .value,
+  .register:has([value='2']:checked) tr:is([data-organization='0'], [data-organization='1']) .value {
+    visibility: hidden;
+  }
+
+  .register:has([value='0']:checked) tr:is([data-organization='1'], [data-organization='2']) .bar,
+  .register:has([value='1']:checked) tr:is([data-organization='0'], [data-organization='2']) .bar,
+  .register:has([value='2']:checked) tr:is([data-organization='0'], [data-organization='1']) .bar {
+    transform: none;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .bar {
+      transition: transform 0.28s cubic-bezier(0.2, 0.7, 0.2, 1);
+    }
+  }
+</style>

@@ -1,6 +1,31 @@
 ---
-title: Admin panel
+title: Operator console and Django admin
 ---
+
+## Operator console
+
+Your team follows the platform from the app, at `/admin`: number of organizations and users, state of the services,
+messages of the contact form, suspension of an organization or a user, and a log of who did what and why.
+
+Only an operator can open it, in a session started with a second factor: the code of an authenticator app, or a passkey
+that checks the fingerprint or the PIN. The account must have two-factor authentication on. Add one from the server, after the person has signed up and turned on two-factor
+authentication:
+
+```bash
+./manage.py operator add you@example.com
+./manage.py operator list
+./manage.py operator remove you@example.com
+```
+
+A suspended organization keeps its data, but its members, API keys, webhooks and directory synchronization stop at once.
+Pending webhooks wait for its reactivation.
+Its Stripe subscription goes on: cancel it in Stripe if needed.
+
+The console is in `packages/webapp/src/routes/admin` and `packages/backend/apps/console`. Give a new field the
+`IsOperator` permission by adding it to `OperatorQuery` or `OperatorMutation`. Never name an argument `tenantId` there:
+that name makes the API look for a membership of the operator.
+
+## Django admin
 
 The Optimium SaaS provides an admin feature that allows developers to manage data and perform administrative tasks
 using the [Django admin site](https://docs.djangoproject.com/en/5.0/ref/contrib/admin/). The admin feature is designed

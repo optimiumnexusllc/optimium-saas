@@ -1,0 +1,124 @@
+---
+import logo from '../../../webapp/src/images/icons/headerLogo.svg?url';
+import { CONTENT } from '../content';
+import { APP_URL, BRAND } from '../env';
+import { ROUTES, type Language, type RouteName } from '../routes';
+
+type Props = { language: Language; route?: RouteName };
+const { language, route } = Astro.props;
+const { nav } = CONTENT[language];
+const other = language === 'fr' ? 'en' : 'fr';
+const links = ['features', 'security', 'pricing', 'contact'] as const;
+---
+
+<a class="skip" href="#content">{nav.skip}</a>
+<header>
+  <div class="wrap bar">
+    <a class="logo" href={ROUTES.home[language]}><img src={logo} alt={BRAND.name} height="34" /></a>
+    <nav aria-label={nav.label}>
+      <ul>
+        {
+          links.map((name) => (
+            <li>
+              <a href={ROUTES[name][language]} aria-current={name === route ? 'page' : undefined}>
+                {nav[name]}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+    <div class="account">
+      <a href={ROUTES[route ?? 'home'][other]} hreflang={other} lang={other}>{nav.otherLanguage}</a>
+      <a class="sign-in" href={`${APP_URL}/${language}/auth/login`}>{nav.signIn}</a>
+    </div>
+  </div>
+</header>
+
+<style>
+  .skip {
+    position: absolute;
+    left: var(--gutter);
+    top: -4rem;
+    z-index: 2;
+    padding: 0.6rem 1rem;
+    background: white;
+  }
+
+  .skip:focus {
+    top: 0.5rem;
+  }
+
+  .bar {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    align-items: center;
+    gap: 0.25rem 2.5rem;
+    padding-block: 1.1rem;
+  }
+
+  .logo img {
+    height: 34px;
+    width: auto;
+  }
+
+  ul,
+  .account {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0 1.6rem;
+  }
+
+  nav a,
+  .account a {
+    display: inline-block;
+    padding-block: 0.6rem;
+    color: var(--ink);
+    text-decoration: none;
+  }
+
+  nav a:hover,
+  .account a:hover,
+  nav a[aria-current] {
+    text-decoration: underline;
+    text-decoration-color: var(--brand);
+    text-decoration-thickness: 0.14em;
+    text-underline-offset: 0.45em;
+  }
+
+  .account .sign-in {
+    font-weight: 620;
+  }
+
+  @media (max-width: 60rem) {
+    .bar {
+      grid-template-columns: 1fr auto;
+    }
+
+    nav {
+      grid-row: 2;
+      grid-column: 1 / -1;
+    }
+  }
+
+  @media (max-width: 34rem) {
+    .logo img {
+      height: 28px;
+    }
+
+    ul {
+      justify-content: space-between;
+      gap: 0 0.75rem;
+    }
+
+    .account {
+      gap: 0 1rem;
+    }
+
+    nav a,
+    .account a {
+      font-size: 0.95rem;
+    }
+  }
+</style>

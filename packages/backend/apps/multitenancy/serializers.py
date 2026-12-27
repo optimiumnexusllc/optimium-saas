@@ -78,7 +78,11 @@ class TenantInvitationActionSerializer(serializers.Serializer):
     def validate(self, attrs):
         membership_id = attrs["id"]
         user = self.context["request"].user
-        membership = models.TenantMembership.objects.get_not_accepted().filter(pk=membership_id, user=user).first()
+        membership = (
+            models.TenantMembership.objects.get_not_accepted()
+            .filter(pk=membership_id, user=user, tenant__suspended_at=None)
+            .first()
+        )
 
         if not membership:
             raise exceptions.NotFound("Invitation not found.")

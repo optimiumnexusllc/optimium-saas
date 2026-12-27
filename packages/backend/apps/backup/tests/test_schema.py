@@ -4,10 +4,12 @@ Integration tests for backup GraphQL schema with encryption/decryption.
 
 import base64
 import pytest
+from graphql_relay import to_global_id
 from unittest.mock import Mock, patch, MagicMock, PropertyMock
 
 from apps.backup.models import BackupConfig, BackupRecord
 from apps.backup.schema import DownloadBackupDecryptedMutation
+from apps.multitenancy.constants import TenantUserRole
 from apps.multitenancy.models import Tenant
 
 pytestmark = pytest.mark.django_db
@@ -109,12 +111,13 @@ class TestDownloadBackupDecryptedMutation:
 
             info = MagicMock()
             info.context = MockContext(user)
+            info.context.tenant = tenant
 
             # Execute mutation (need to use global ID)
             from graphql_relay import to_global_id
 
             backup_global_id = to_global_id('BackupRecordType', str(backup_record.id))
-            result = DownloadBackupDecryptedMutation.mutate(None, info, backup_id=backup_global_id)
+            result = DownloadBackupDecryptedMutation.mutate(None, info, tenant_id=None, backup_id=backup_global_id)
 
             # Verify result
             assert result.ok is True
@@ -156,12 +159,13 @@ class TestDownloadBackupDecryptedMutation:
 
             info = MagicMock()
             info.context = MockContext(user)
+            info.context.tenant = tenant
 
             # Execute mutation (need to use global ID)
             from graphql_relay import to_global_id
 
             backup_global_id = to_global_id('BackupRecordType', str(backup_record.id))
-            result = DownloadBackupDecryptedMutation.mutate(None, info, backup_id=backup_global_id)
+            result = DownloadBackupDecryptedMutation.mutate(None, info, tenant_id=None, backup_id=backup_global_id)
 
             # Verify result (should return as-is for unencrypted)
             assert result.ok is True
@@ -191,12 +195,13 @@ class TestDownloadBackupDecryptedMutation:
 
             info = MagicMock()
             info.context = MockContext(user)
+            info.context.tenant = tenant
 
         # Execute mutation (need to use global ID)
         from graphql_relay import to_global_id
 
         backup_global_id = to_global_id('BackupRecordType', str(backup_record.id))
-        result = DownloadBackupDecryptedMutation.mutate(None, info, backup_id=backup_global_id)
+        result = DownloadBackupDecryptedMutation.mutate(None, info, tenant_id=None, backup_id=backup_global_id)
 
         # Verify error
         assert result.ok is False
@@ -240,12 +245,13 @@ class TestDownloadBackupDecryptedMutation:
 
             info = MagicMock()
             info.context = MockContext(user)
+            info.context.tenant = tenant
 
         # Execute mutation (need to use global ID)
         from graphql_relay import to_global_id
 
         backup_global_id = to_global_id('BackupRecordType', str(backup_record.id))
-        result = DownloadBackupDecryptedMutation.mutate(None, info, backup_id=backup_global_id)
+        result = DownloadBackupDecryptedMutation.mutate(None, info, tenant_id=None, backup_id=backup_global_id)
 
         # Verify error
         assert result.ok is False
@@ -268,6 +274,7 @@ class TestDownloadBackupDecryptedMutation:
 
         info = MagicMock()
         info.context = MockContext()
+        info.context.tenant = tenant
 
         # Execute mutation - it catches GraphQLError and returns error result
         from apps.backup.schema import DownloadBackupDecryptedMutation
@@ -275,7 +282,7 @@ class TestDownloadBackupDecryptedMutation:
 
         backup_id = to_global_id('BackupRecordType', str(backup_record.id))
         # The mutation catches GraphQLError and returns it as an error result
-        result = DownloadBackupDecryptedMutation.mutate(None, info, backup_id=backup_id)
+        result = DownloadBackupDecryptedMutation.mutate(None, info, tenant_id=None, backup_id=backup_id)
 
         # Verify error result
         assert result.ok is False
@@ -294,13 +301,53 @@ class TestDownloadBackupDecryptedMutation:
 
             info = MagicMock()
             info.context = MockContext(user)
+            info.context.tenant = None
 
         # Execute mutation with invalid ID (use global ID format)
         from graphql_relay import to_global_id
 
         invalid_global_id = to_global_id('BackupRecordType', '999999')
-        result = DownloadBackupDecryptedMutation.mutate(None, info, backup_id=invalid_global_id)
+        result = DownloadBackupDecryptedMutation.mutate(None, info, tenant_id=None, backup_id=invalid_global_id)
 
         # Verify error
         assert result.ok is False
         assert "not found" in result.error.lower()
+
+
+DOWNLOAD = "mutation($t: ID!, $b: ID!) { downloadBackupDecrypted(tenantId: $t, backupId: $b) { ok error } }"
+DELETE = "mutation($t: ID!, $b: ID!) { deleteBackup(tenantId: $t, backupId: $b) { ok error } }"
+RESTORE = """mutation($t: ID!, $b: ID!) {
+    restoreBackup(tenantId: $t, backupId: $b, conflictStrategy: SKIP) { ok error }
+}"""
+
+
+@pytest.mark.parametrize("mutation", [DOWNLOAD, DELETE, RESTORE])
+def test_backup_of_another_organization_does_not_exist(
+    graphene_client, user_factory, tenant_factory, tenant_membership_factory, mutation
+):
+    user, mine, other = user_factory(), tenant_factory(), tenant_factory()
+    tenant_membership_factory(user=user, tenant=mine, role=TenantUserRole.OWNER, is_accepted=True)
+    backup = BackupRecord.objects.create(tenant=other, status=BackupRecord.Status.COMPLETED, file_path="secret.xml")
+    graphene_client.force_authenticate(user)
+
+    variables = {"t": to_global_id("TenantType", mine.pk), "b": to_global_id("BackupRecordType", backup.pk)}
+    result = graphene_client.mutate(mutation, variable_values=variables)
+
+    assert next(iter(result["data"].values())) == {"ok": False, "error": "Backup not found"}
+    assert BackupRecord.objects.filter(pk=backup.pk).exists()
+
+
+def test_rights_of_one_organization_do_not_follow_in_the_same_request(
+    graphene_client, user_factory, tenant_factory, tenant_membership_factory
+):
+    user, mine = user_factory(), tenant_factory()
+    tenant_membership_factory(user=user, tenant=mine, role=TenantUserRole.OWNER, is_accepted=True)
+    graphene_client.force_authenticate(user)
+
+    result = graphene_client.query(
+        "query($t: ID!) { currentUserPermissions(tenantId: $t) currentUser { email } }",
+        variable_values={"t": to_global_id("TenantType", mine.pk)},
+    )
+
+    assert result["data"]["currentUserPermissions"]
+    assert graphene_client.execute_options["context_value"].tenant_id is None

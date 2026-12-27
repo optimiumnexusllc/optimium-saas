@@ -63,8 +63,8 @@ const SubscriptionsContent = () => {
                         <p className="text-2xl font-semibold">{activeSubscriptionPlan.name}</p>
                         {activeSubscriptionPlan?.price !== undefined && activeSubscriptionPlan.price > 0 && (
                           <p className="text-sm text-muted-foreground mt-1">
-                            ${activeSubscriptionPlan.price.toFixed(2)} /{' '}
-                            {activeSubscriptionPlan.name?.toLowerCase().includes('yearly') ? (
+                            {activeSubscriptionPlan.formattedPrice} /{' '}
+                            {activeSubscriptionPlan.isYearly ? (
                               <FormattedMessage defaultMessage="year" id="My subscription / Year" />
                             ) : (
                               <FormattedMessage defaultMessage="month" id="My subscription / Month" />

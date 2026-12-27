@@ -1,0 +1,54 @@
+{
+  "name": "website",
+  "$schema": "../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "packages/website/src",
+  "projectType": "application",
+  "targets": {
+    "setup": {
+      "executor": "nx:run-commands",
+      "options": {
+        "cwd": "packages/website",
+        "command": "pnpm install --frozen-lockfile"
+      }
+    },
+    "start": {
+      "executor": "nx:run-commands",
+      "options": {
+        "cwd": "packages/website",
+        "command": "pnpm run dev"
+      },
+      "dependsOn": ["setup"]
+    },
+    "lint": {
+      "executor": "nx:run-commands",
+      "options": {
+        "cwd": "packages/website",
+        "command": "pnpm eslint . --max-warnings=0"
+      }
+    },
+    "type-check": {
+      "executor": "nx:run-commands",
+      "options": {
+        "cwd": "packages/website",
+        "command": "pnpm run type-check"
+      },
+      "dependsOn": ["setup"]
+    },
+    "build": {
+      "executor": "nx:run-commands",
+      "options": {
+        "cwd": "packages/website",
+        "command": "pnpm run build"
+      },
+      "dependsOn": ["setup"]
+    },
+    "test": {
+      "executor": "nx:run-commands",
+      "options": {
+        "cwd": "packages/website",
+        "command": "pnpm run test"
+      },
+      "dependsOn": ["build"]
+    }
+  }
+}

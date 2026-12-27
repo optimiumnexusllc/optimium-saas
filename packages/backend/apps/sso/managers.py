@@ -32,7 +32,7 @@ class SCIMTokenManager(models.Manager):
         now = timezone.now()
 
         try:
-            token_instance = self.get(token_hash=token_hash, is_active=True)
+            token_instance = self.get(token_hash=token_hash, is_active=True, tenant__suspended_at=None)
 
             if token_instance.expires_at and token_instance.expires_at < now:
                 return None

@@ -174,6 +174,9 @@ class NotificationCreatedSubscription(channels_graphql_ws.Subscription):
         user = info.context.channels_scope.get("user")
         if not user or not user.is_authenticated:
             return None
+        # The connection may be older than the suspension of the account
+        if not await User.objects.filter(pk=user.pk, is_active=True).aexists():
+            return None
 
         return await NotificationCreatedSubscription.get_response(id=payload["id"], user_id=user.id)
 

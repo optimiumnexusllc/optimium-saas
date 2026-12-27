@@ -1,0 +1,104 @@
+---
+import Fill from '../../components/Fill.astro';
+import Legal from '../../components/Legal.astro';
+import { CONTENT } from '../../content';
+import { BRAND } from '../../env';
+import { ROUTES, type Language } from '../../routes';
+import { company, host } from '../../site.config';
+
+type Props = { language: Language };
+const { language } = Astro.props;
+const { meta } = CONTENT[language];
+---
+
+<Legal {language} title={meta.privacy.title.split(' – ')[0]!}>
+  <h2>Qui est responsable de vos données</h2>
+  <p>
+    <Fill {language} value={company.name} />, dont les coordonnées figurent dans les
+    <a href={ROUTES.legal[language]}>mentions légales</a>, décide de l’usage des données de votre compte, de votre
+    abonnement et de vos messages.
+  </p>
+  <p>
+    Pour les contenus qu’une organisation enregistre dans {BRAND.name}, c’est elle qui est responsable. Nous les
+    traitons pour son compte, sur ses instructions. Adressez-lui vos demandes en premier.
+  </p>
+
+  <h2>Les données, leur raison et leur durée</h2>
+  <table>
+    <thead>
+      <tr><th>Données</th><th>Pourquoi</th><th>Base légale</th><th>Durée</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <th scope="row">Compte : nom, e-mail, photo, langue</th>
+        <td>Vous identifier et vous écrire à propos du service</td>
+        <td>Contrat</td>
+        <td>Tant que votre compte existe</td>
+      </tr>
+      <tr>
+        <th scope="row">Connexions : adresse IP, navigateur, date</th>
+        <td>Vous montrer vos sessions et repérer un accès anormal</td>
+        <td>Intérêt légitime : la sécurité</td>
+        <td>Tant que votre compte existe</td>
+      </tr>
+      <tr>
+        <th scope="row">Journal d’activité de l’organisation</th>
+        <td>Permettre à l’organisation de savoir qui a changé quoi</td>
+        <td>Contrat</td>
+        <td>Tant que l’organisation existe</td>
+      </tr>
+      <tr>
+        <th scope="row">Abonnement et factures</th>
+        <td>Encaisser les paiements et tenir la comptabilité</td>
+        <td>Contrat, puis obligation légale</td>
+        <td>10 ans pour les pièces comptables</td>
+      </tr>
+      <tr>
+        <th scope="row">Message envoyé par le formulaire de contact</th>
+        <td>Vous répondre</td>
+        <td>Intérêt légitime : répondre aux demandes</td>
+        <td>12 mois, puis suppression automatique</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h2>Qui les reçoit</h2>
+  <p>Notre équipe, dans la limite de ses besoins, et les prestataires nécessaires au service :</p>
+  <ul>
+    <li>notre hébergeur, <Fill {language} value={host.name} /> ;</li>
+    <li>notre prestataire d’envoi d’e-mails ;</li>
+    <li>Stripe, pour les paiements. Votre numéro de carte lui est transmis directement : nous ne le recevons pas ;</li>
+    <li>Google ou Facebook, seulement si vous choisissez de vous connecter avec votre compte chez eux ;</li>
+    <li>OpenAI, seulement si vous utilisez l’assistant : il reçoit alors votre question et les données utiles à la réponse.</li>
+  </ul>
+  <p>
+    Certains de ces prestataires traitent des données aux États-Unis. Le transfert s’appuie alors sur le cadre de
+    protection des données UE–États-Unis ou sur les clauses contractuelles types de la Commission européenne. Nous ne
+    vendons aucune donnée.
+  </p>
+
+  <h2>Cookies</h2>
+  <p>
+    Ce site n’en dépose aucun et ne mesure pas votre visite. L’application utilise uniquement des cookies et un
+    stockage dans votre navigateur nécessaires à votre connexion et à vos réglages d’affichage. Ils ne demandent pas votre
+    accord. Ceux de la connexion sont effacés quand vous vous déconnectez, et au plus tard au bout de 14 jours.
+  </p>
+
+  <h2>Vos droits</h2>
+  <p>
+    Vous pouvez demander une copie de vos données, leur correction, leur suppression ou la limitation de leur usage,
+    vous opposer à un traitement, et recevoir vos données dans un format réutilisable. Écrivez-nous avec le
+    <a href={ROUTES.contact[language]}>formulaire de contact</a> ; nous répondons en un mois au plus.
+  </p>
+  <p>
+    Si la réponse ne vous convient pas, vous pouvez saisir la
+    <a href="https://www.cnil.fr/fr/plaintes" rel="noopener">CNIL</a> ou l’autorité de protection des données de votre
+    pays.
+  </p>
+
+  <h2>Sécurité</h2>
+  <p>
+    Les mesures prises sont décrites dans la page <a href={ROUTES.security[language]}>Sécurité</a>. En cas de violation
+    présentant un risque élevé pour vous, nous vous prévenons sans tarder.
+  </p>
+</Legal>

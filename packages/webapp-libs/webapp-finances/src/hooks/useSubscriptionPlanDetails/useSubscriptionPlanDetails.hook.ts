@@ -32,7 +32,8 @@ export const useSubscriptionPlanDisplayName = (productName: SubscriptionPlanName
 export const useSubscriptionPlanDetails = (plan?: ResultOf<typeof SUBSRIPTION_PRICE_ITEM_FRAGMENT>) => {
   const intl = useIntl();
 
-  // Describe what your own plans include
+  // Describe what your own plans include. PAID_PERMISSIONS in apps/finances/constants.py applies it, and the website
+  // (packages/website/src/content) announces it
   const members = intl.formatMessage({
     id: 'Subscription plan feature / Members',
     defaultMessage: 'Invite your whole team',
@@ -60,6 +61,14 @@ export const useSubscriptionPlanDetails = (plan?: ResultOf<typeof SUBSRIPTION_PR
         name: planDisplayName,
         features: planFeaturesList[plan.product?.name as SubscriptionPlanName],
         price: (plan.unitAmount ?? 0) / 100,
+        formattedPrice: intl.formatNumber((plan.unitAmount ?? 0) / 100, {
+          style: 'currency',
+          currency: plan.currency || 'eur',
+          trailingZeroDisplay: 'stripIfInteger',
+        }),
+        // Not from the name shown, which is translated
+        isMonthly: plan.product.name === SubscriptionPlanName.MONTHLY,
+        isYearly: plan.product.name === SubscriptionPlanName.YEARLY,
         isFree: plan.product.name === SubscriptionPlanName.FREE,
       }
     : {};

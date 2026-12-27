@@ -485,120 +485,108 @@
   "AddCrudDemoItem / page title": {
     "defaultMessage": "Ajouter un exemple d’élément CRUD"
   },
-  "Admin / Access Verified": {
-    "defaultMessage": "Accès vérifié"
-  },
-  "Admin / Admin Privileges": {
-    "defaultMessage": "Vous disposez des privilèges administrateur"
-  },
-  "Admin / Badge": {
-    "defaultMessage": "Admin uniquement"
-  },
-  "Admin / Conditional Description": {
-    "defaultMessage": "Afficher ou masquer des éléments d’interface selon les permissions de l’utilisateur"
-  },
-  "Admin / Conditional Title": {
-    "defaultMessage": "Rendu conditionnel"
-  },
-  "Admin / Extending App Roles Description": {
-    "defaultMessage": "Pour ajouter un nouveau rôle au niveau de l’application (comme MODERATOR), mettez à jour ces fichiers :"
-  },
-  "Admin / Extending App Roles Title": {
-    "defaultMessage": "Rôles au niveau de l’application"
-  },
-  "Admin / Extending Description": {
-    "defaultMessage": "Comment ajouter des rôles personnalisés au système"
-  },
-  "Admin / Extending Tenant Roles Description": {
-    "defaultMessage": "Pour ajouter un nouveau rôle de tenant (comme VIEWER), mettez à jour ces fichiers :"
-  },
-  "Admin / Extending Tenant Roles Title": {
-    "defaultMessage": "Rôles au niveau du tenant"
-  },
-  "Admin / Extending Title": {
-    "defaultMessage": "Extension des rôles"
-  },
-  "Admin / Feature 1 Description": {
-    "defaultMessage": "Rôles au niveau de l’application (USER/ADMIN) pour le contrôle d’accès global sur toute la plateforme."
-  },
-  "Admin / Feature 1 Title": {
-    "defaultMessage": "Système de rôles à deux niveaux"
-  },
-  "Admin / Feature 2 Description": {
-    "defaultMessage": "Rôles multi-tenant (OWNER/ADMIN/MEMBER) pour un contrôle d’accès granulaire dans chaque organisation."
-  },
-  "Admin / Feature 2 Title": {
-    "defaultMessage": "Rôles au niveau du tenant"
-  },
-  "Admin / Feature 3 Description": {
-    "defaultMessage": "Protection déclarative des routes avec redirections automatiques et rendu de composants basé sur les rôles."
-  },
-  "Admin / Feature 3 Title": {
-    "defaultMessage": "Routes protégées"
-  },
-  "Admin / Feature Multi Role Description": {
-    "defaultMessage": "Autoriser plusieurs rôles avec une syntaxe de tableau"
-  },
-  "Admin / Feature Multi Role Title": {
-    "defaultMessage": "Prise en charge de plusieurs rôles"
-  },
-  "Admin / Feature Redirect Description": {
-    "defaultMessage": "Les utilisateurs non autorisés sont redirigés vers la page de connexion ou la page 404"
-  },
-  "Admin / Feature Redirect Title": {
-    "defaultMessage": "Redirections automatiques"
-  },
-  "Admin / Features Title": {
-    "defaultMessage": "Fonctionnalités de sécurité intégrées"
-  },
-  "Admin / Files App Level": {
-    "defaultMessage": "Auth au niveau de l’application"
-  },
-  "Admin / Files Description": {
-    "defaultMessage": "Fichiers importants pour comprendre et étendre le système de contrôle d’accès basé sur les rôles"
-  },
-  "Admin / Files Tenant Level": {
-    "defaultMessage": "Auth au niveau du tenant"
-  },
-  "Admin / Files Title": {
-    "defaultMessage": "Fichiers et emplacements clés"
-  },
-  "Admin / Hero Description": {
-    "defaultMessage": "Cette page illustre le système intégré de contrôle d’accès basé sur les rôles. Seuls les utilisateurs avec le rôle ADMIN peuvent accéder à cette page. Les utilisateurs classiques sont automatiquement redirigés."
-  },
-  "Admin / Hero Title": {
-    "defaultMessage": "Contrôle d’accès basé sur les rôles"
-  },
-  "Admin / How It Works Description": {
-    "defaultMessage": "Cette page d’administration est protégée par le composant AuthRoute configuré avec Role.ADMIN. La définition de la route dans app.component.tsx ressemble à ceci :"
-  },
-  "Admin / How It Works Redirect": {
-    "defaultMessage": "Lorsqu’un utilisateur non administrateur tente d’accéder à /admin, il est automatiquement redirigé vers la page de connexion (s’il n’est pas connecté) ou vers la page 404 (s’il est connecté mais pas administrateur)."
-  },
-  "Admin / How It Works Title": {
-    "defaultMessage": "Fonctionnement de cette page"
-  },
-  "Admin / Link Backend Docs": {
-    "defaultMessage": "Docs Backend Users"
-  },
-  "Admin / Link Tenancy Docs": {
-    "defaultMessage": "Docs Multi-Tenancy"
-  },
-  "Admin / Pro Tip Description": {
-    "defaultMessage": "Vérifiez toujours les permissions aussi sur le backend. Les contrôles frontend servent à l’UX, pas à la sécurité."
-  },
-  "Admin / Pro Tip Title": {
-    "defaultMessage": "Astuce pro"
-  },
-  "Admin / Route Protection Description": {
-    "defaultMessage": "Protégez vos routes avec AuthRoute pour restreindre l’accès selon les rôles utilisateur"
-  },
-  "Admin / Route Protection Title": {
-    "defaultMessage": "Protection des routes"
-  },
-  "Admin / page title": {
-    "defaultMessage": "Panneau d’administration"
-  },
+  "Admin / Action column": "Action",
+  "Admin / Action grant operator": "Opérateur ajouté",
+  "Admin / Action log tab": "Journal des actions",
+  "Admin / Action reactivate organization": "Organisation réactivée",
+  "Admin / Action reactivate user": "Utilisateur réactivé",
+  "Admin / Action revoke operator": "Opérateur retiré",
+  "Admin / Action suspend organization": "Organisation suspendue",
+  "Admin / Action suspend user": "Utilisateur suspendu",
+  "Admin / Actions column": "Actions",
+  "Admin / Active status": "Actif",
+  "Admin / Answer message": "Écrire à {email}",
+  "Admin / Back to organizations": "Revenir aux organisations",
+  "Admin / By column": "Par",
+  "Admin / Cancel": "Annuler",
+  "Admin / Created column": "Création",
+  "Admin / Date column": "Date",
+  "Admin / Directory status": "Désactivé par son annuaire",
+  "Admin / Email column": "E-mail",
+  "Admin / Handle message": "Marquer comme traité",
+  "Admin / Load again": "Réessayer",
+  "Admin / Load error": "Les données n’ont pas pu être chargées.",
+  "Admin / Member count": "{count, plural, one {# membre} other {# membres}}",
+  "Admin / Members column": "Membres",
+  "Admin / Members cut": "Seuls les {count} premiers membres sont affichés.",
+  "Admin / Message error": "Le message n’a pas été modifié. Réessayez.",
+  "Admin / Messages figure": "Messages à traiter",
+  "Admin / Messages tab": "Messages",
+  "Admin / Navigation label": "Rubriques de la console",
+  "Admin / Next page": "Suivant",
+  "Admin / No action": "Aucune action pour le moment. Les suspensions et les changements d’opérateurs sont enregistrés ici, avec leur motif.",
+  "Admin / No message": "Aucun message. Ceux qui sont envoyés avec le formulaire de contact du site arrivent ici.",
+  "Admin / No organization": "Aucune organisation ne correspond à cette recherche.",
+  "Admin / No sign-up": "Personne ne s’est inscrit au cours des 30 derniers jours.",
+  "Admin / No subscription": "Aucun abonnement pour le moment. Ils apparaissent ici une fois Stripe connecté.",
+  "Admin / No user": "Aucun utilisateur ne correspond à cette recherche.",
+  "Admin / Operator status": "Opérateur",
+  "Admin / Organization column": "Organisation",
+  "Admin / Organization missing": "Cette organisation n’existe plus.",
+  "Admin / Organizations figure": "Organisations",
+  "Admin / Organizations tab": "Organisations",
+  "Admin / Overview tab": "Vue d’ensemble",
+  "Admin / Owner column": "Propriétaire",
+  "Admin / Page description": "Toutes les organisations de la plateforme. Réservé à votre équipe : les suspensions sont enregistrées dans le journal des actions.",
+  "Admin / Page number": "Page {page} sur {pageCount}",
+  "Admin / Page title": "Console opérateur",
+  "Admin / Personal organization": "Espace personnel",
+  "Admin / Plan column": "Offre",
+  "Admin / Previous page": "Précédent",
+  "Admin / Reactivate": "Réactiver",
+  "Admin / Reactivate description": "L’accès revient immédiatement, avec les mêmes données et les mêmes droits.",
+  "Admin / Reactivate title": "Réactiver {name}",
+  "Admin / Reactivated": "{name} : accès réactivé.",
+  "Admin / Reason": "Motif, conservé dans le journal des actions",
+  "Admin / Reason column": "Motif",
+  "Admin / Recent users": "{count} en 30 jours",
+  "Admin / Reopen message": "Marquer comme à traiter",
+  "Admin / Result count": "{total, plural, =0 {Aucun résultat} one {# résultat} other {# résultats}}",
+  "Admin / Role column": "Rôle",
+  "Admin / Search": "Rechercher",
+  "Admin / Search organizations": "Nom de l’organisation ou e-mail du propriétaire",
+  "Admin / Search users": "Nom ou e-mail",
+  "Admin / Server actor": "Commande sur le serveur",
+  "Admin / Service cache": "Cache",
+  "Admin / Service configured": "Configuré",
+  "Admin / Service database": "Base de données",
+  "Admin / Service down": "Ne répond pas",
+  "Admin / Service email": "Envoi d’e-mails",
+  "Admin / Service latency": "Répond en {value} ms",
+  "Admin / Service not configured": "Aucun serveur de messagerie configuré",
+  "Admin / Service webhook failures": "{count, plural, =0 {Aucun échec en 24 heures} one {# échec en 24 heures} other {# échecs en 24 heures}}",
+  "Admin / Service webhooks": "Webhooks",
+  "Admin / Service worker count": "{count, plural, one {# processus répond} other {# processus répondent}}",
+  "Admin / Service workers": "Tâches de fond",
+  "Admin / Services title": "Services",
+  "Admin / Sign-ups": "Inscriptions",
+  "Admin / Sign-ups title": "Inscriptions des 30 derniers jours",
+  "Admin / Signed up column": "Inscription",
+  "Admin / Status column": "État",
+  "Admin / Strong session description": "La console donne accès à toutes les organisations. Elle ne s’ouvre que dans une session commencée avec un second facteur : un code de votre application d’authentification, ou une clé d’accès.",
+  "Admin / Strong session enable": "Activez la double authentification, puis reconnectez-vous",
+  "Admin / Strong session sign out": "Se déconnecter, puis se reconnecter avec un code",
+  "Admin / Strong session title": "Prouvez que c’est bien vous",
+  "Admin / Subscriptions title": "Abonnements en cours",
+  "Admin / Suspend": "Suspendre",
+  "Admin / Suspend error": "Rien n’a changé pour {name} : le serveur a refusé. Réessayez.",
+  "Admin / Suspend organization consequence": "Ses membres perdent immédiatement l’accès à ses données. Ses clés d’API, ses webhooks et la synchronisation d’annuaire s’arrêtent. Rien n’est supprimé, et son abonnement Stripe continue : résiliez-le dans Stripe si besoin.",
+  "Admin / Suspend title": "Suspendre {name}",
+  "Admin / Suspend user consequence": "Cette personne est déconnectée immédiatement et ne peut plus se connecter, quelle que soit l’organisation. Rien n’est supprimé.",
+  "Admin / Suspended": "{name} : accès suspendu.",
+  "Admin / Suspended figure": "Organisations suspendues",
+  "Admin / Suspended only": "Suspendus uniquement",
+  "Admin / Suspended since": "Suspension",
+  "Admin / Suspended status": "Suspendu",
+  "Admin / Target column": "Concerne",
+  "Admin / To handle only": "À traiter uniquement",
+  "Admin / Two factors column": "Double authentification",
+  "Admin / Two factors off": "Non",
+  "Admin / Two factors on": "Oui",
+  "Admin / Unconfirmed status": "E-mail non confirmé",
+  "Admin / User column": "Utilisateur",
+  "Admin / Users figure": "Utilisateurs",
+  "Admin / Users tab": "Utilisateurs",
   "Allocations / Add": {
     "defaultMessage": "Ajouter une allocation"
   },
@@ -1097,6 +1085,7 @@
   "Auth / Reset password confirm / password too similar": {
     "defaultMessage": "Le mot de passe ressemble trop à vos informations personnelles."
   },
+  "Auth / Sign in again to change": "Déconnectez-vous, puis reconnectez-vous avec votre double authentification pour modifier ce réglage.",
   "Auth / Signup / Accept checkbox / Privacy policy link": {
     "defaultMessage": "Politique de confidentialité"
   },
@@ -4379,9 +4368,6 @@
   "Home / Subscriptions / Title": {
     "defaultMessage": "Abonnements"
   },
-  "Home / admin link": {
-    "defaultMessage": "Panneau d’administration"
-  },
   "Home / close sidebar icon label": {
     "defaultMessage": "Fermer le menu"
   },
@@ -4400,6 +4386,7 @@
   "Home / openai integration link": {
     "defaultMessage": "Intégration OpenAI"
   },
+  "Home / operator console link": "Console opérateur",
   "Home / organization settings": {
     "defaultMessage": "Organisation"
   },
@@ -9398,6 +9385,9 @@
   "Subscription plan feature / Security": {
     "defaultMessage": "Double authentification et clés d’accès"
   },
+  "Suspended organization / Description": "Ses données sont conservées, mais personne ne peut l’ouvrir pour le moment. Son propriétaire peut nous contacter pour la réactiver.",
+  "Suspended organization / Others": "Ouvrir une autre organisation",
+  "Suspended organization / Title": "{name} : accès suspendu",
   "Table Footer / Rows per page": {
     "defaultMessage": "Lignes par page"
   },

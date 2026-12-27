@@ -19,7 +19,11 @@ from .services import encryption
 
 class ApiKeyQuerySet(models.QuerySet):
     def usable(self):
-        return self.filter(Q(expires_at__isnull=True) | Q(expires_at__gt=timezone.now()), revoked_at__isnull=True)
+        return self.filter(
+            Q(expires_at__isnull=True) | Q(expires_at__gt=timezone.now()),
+            revoked_at__isnull=True,
+            tenant__suspended_at__isnull=True,
+        ).exclude(created_by__suspended_at__isnull=False)
 
 
 class ApiKey(TimestampedMixin, models.Model):

@@ -1,0 +1,39 @@
+# Serves the files of the website. HTTPS is handled by the Caddy at the entrance: see deploy/caddy/Caddyfile
+{
+	admin off
+	auto_https off
+	persist_config off
+}
+
+:8080 {
+	root * {$SITE_ROOT:/srv}
+	encode zstd gzip
+	header {
+		Content-Security-Policy "default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self'; connect-src 'self'; form-action 'self'; base-uri 'none'; frame-ancestors 'none'"
+		Permissions-Policy "camera=(), geolocation=(), microphone=()"
+		Referrer-Policy strict-origin-when-cross-origin
+		X-Content-Type-Options nosniff
+		X-Frame-Options DENY
+		Cache-Control "public, max-age=300"
+		-Server
+	}
+	# Their names change with their content
+	header /assets/* Cache-Control "public, max-age=31536000, immutable"
+
+	respond /health 200
+
+	# One address for each page: neither /tarifs/ nor /tarifs.html.
+	# Only for our own characters: browsers read a redirection to /\example.com as another website
+	@slash path_regexp slash ^/([a-z0-9][a-z0-9/-]*)/$
+	redir @slash /{re.slash.1} 308
+	@html path_regexp html ^/([a-z0-9][a-z0-9/-]*)\.html$
+	redir @html /{re.html.1} 308
+
+	try_files {path} {path}.html
+	file_server
+
+	handle_errors {
+		rewrite * /404.html
+		file_server
+	}
+}

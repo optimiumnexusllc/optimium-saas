@@ -1,0 +1,80 @@
+---
+import Fill from '../../components/Fill.astro';
+import Legal from '../../components/Legal.astro';
+import { CONTENT } from '../../content';
+import { BRAND } from '../../env';
+import { ROUTES, type Language } from '../../routes';
+import { company, court } from '../../site.config';
+
+type Props = { language: Language };
+const { language } = Astro.props;
+const { nav } = CONTENT[language];
+---
+
+<Legal {language} title={nav.terms}>
+  <h2>Purpose</h2>
+  <p>
+    These terms govern access to {BRAND.name}, published by <Fill {language} value={company.name} />, and its
+    subscription. The service is meant for professionals. By creating an account, you accept them for yourself and for
+    the organization that you represent.
+  </p>
+
+  <h2>Account and organization</h2>
+  <ul>
+    <li>You give accurate information and keep your means of signing in secret.</li>
+    <li>The person who creates an organization owns it, and chooses its members and their rights.</li>
+    <li>The organization answers for what its members store and do in the service.</li>
+  </ul>
+
+  <h2>Use of the service</h2>
+  <p>
+    It is forbidden to harm the operation or the security of the service, to access the data of others and to store
+    unlawful content. Research on vulnerabilities that is carried out in good faith, without touching the data of
+    others, and reported without being published, is not an infringement.
+  </p>
+
+  <h2>Price and payment</h2>
+  <p>
+    The prices on the <a href={ROUTES.pricing[language]}>{nav.pricing}</a> page exclude tax. The subscription is paid in
+    advance, by card, and renews for the same duration until it is cancelled. A price change is announced by e-mail at
+    least 30 days before it applies, and never during a period that is already paid.
+  </p>
+
+  <h2>Cancellation</h2>
+  <p>
+    You can cancel at any time from the app. The subscription stays active until the end of the paid period, which is
+    not refunded, then the organization goes back to the free plan.
+  </p>
+
+  <h2>Suspension</h2>
+  <p>
+    We may suspend an organization or an account for non-payment, forbidden use or a risk to security. Except in an
+    emergency, we warn you first. A suspension blocks access without deleting the data.
+  </p>
+
+  <h2>Your data</h2>
+  <p>
+    Your content belongs to you. We only use it to provide the service. You can ask for a copy before you leave. The
+    processing of personal data is described in the <a href={ROUTES.privacy[language]}>privacy policy</a>.
+  </p>
+
+  <h2>Availability and liability</h2>
+  <p>
+    We use reasonable means to keep the service available and your data intact, without guaranteeing that there will
+    never be an interruption. Our liability is limited, for all causes together, to the amount paid by the organization
+    during the 12 months before the damage. This limit does not apply to gross negligence or wilful misconduct, to
+    bodily injury, or where the law forbids it.
+  </p>
+
+  <h2>Changes to these terms</h2>
+  <p>
+    We inform you by e-mail at least 30 days before an important change. If you refuse it, you can cancel before it
+    applies.
+  </p>
+
+  <h2>Governing law</h2>
+  <p>
+    These terms are governed by French law. Without an amicable agreement, disputes between professionals are brought
+    before the courts of <Fill {language} value={court} />. If the two versions differ, the French one prevails.
+  </p>
+</Legal>

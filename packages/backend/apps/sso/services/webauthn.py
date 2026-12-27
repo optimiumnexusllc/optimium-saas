@@ -44,6 +44,7 @@ COSE_CRV_P256 = 1
 # Authenticator data layout: rpIdHash (32) | flags (1) | signCount (4) | attested credential data...
 AUTH_DATA_MIN_LENGTH = 37
 AUTH_DATA_FLAG_USER_PRESENT = 0x01
+AUTH_DATA_FLAG_USER_VERIFIED = 0x04
 AUTH_DATA_FLAG_ATTESTED_CREDENTIAL = 0x40
 AAGUID_LENGTH = 16
 
@@ -637,7 +638,9 @@ class WebAuthnService:
             raise ValueError(f"Invalid authenticator data or signature: {e}")
 
         # The authenticator data must be for this relying party, with the user present
-        _, new_sign_count = self._parse_authenticator_data(auth_data_bytes)
+        flags, new_sign_count = self._parse_authenticator_data(auth_data_bytes)
+        # Whether the device checked a PIN or biometrics. Only meaningful once the signature is verified below.
+        self.is_user_verified = bool(flags & AUTH_DATA_FLAG_USER_VERIFIED)
 
         # SECURITY: Verify the cryptographic signature
         # Signature is over: authenticator_data || SHA256(client_data_json)

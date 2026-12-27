@@ -792,7 +792,7 @@ class MCPProxyView(APIView):
             # Decode Relay ID if it's base64 encoded
             actual_tenant_id = decode_relay_id(tenant_id)
             membership = TenantMembership.objects.filter(
-                user=user, tenant_id=actual_tenant_id, is_accepted=True
+                user=user, tenant_id=actual_tenant_id, tenant__suspended_at=None, is_accepted=True
             ).exists()
             return membership
         except Exception as e:
@@ -918,7 +918,7 @@ class MCPChatView(APIView):
         try:
             actual_tenant_id = decode_relay_id(tenant_id)
             membership = TenantMembership.objects.filter(
-                user=user, tenant_id=actual_tenant_id, is_accepted=True
+                user=user, tenant_id=actual_tenant_id, tenant__suspended_at=None, is_accepted=True
             ).exists()
             return membership
         except Exception as e:

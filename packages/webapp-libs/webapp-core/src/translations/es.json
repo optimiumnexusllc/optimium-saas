@@ -404,120 +404,6 @@
   "AddCrudDemoItem / page title": {
     "defaultMessage": "Agregar elemento de ejemplo CRUD"
   },
-  "Admin / Access Verified": {
-    "defaultMessage": "Acceso verificado"
-  },
-  "Admin / Admin Privileges": {
-    "defaultMessage": "Tienes privilegios de administrador"
-  },
-  "Admin / Badge": {
-    "defaultMessage": "Solo administrador"
-  },
-  "Admin / Conditional Description": {
-    "defaultMessage": "Muestra u oculta elementos de la interfaz según los permisos del usuario"
-  },
-  "Admin / Conditional Title": {
-    "defaultMessage": "Renderizado condicional"
-  },
-  "Admin / Extending App Roles Description": {
-    "defaultMessage": "Para agregar un nuevo rol a nivel de aplicación (como MODERATOR), actualiza estos archivos:"
-  },
-  "Admin / Extending App Roles Title": {
-    "defaultMessage": "Roles a nivel de aplicación"
-  },
-  "Admin / Extending Description": {
-    "defaultMessage": "Cómo agregar roles personalizados al sistema"
-  },
-  "Admin / Extending Tenant Roles Description": {
-    "defaultMessage": "Para agregar un nuevo rol de tenant (como VIEWER), actualiza estos archivos:"
-  },
-  "Admin / Extending Tenant Roles Title": {
-    "defaultMessage": "Roles a nivel de tenant"
-  },
-  "Admin / Extending Title": {
-    "defaultMessage": "Ampliación de roles"
-  },
-  "Admin / Feature 1 Description": {
-    "defaultMessage": "Roles a nivel de aplicación (USER/ADMIN) para control de acceso global en toda la plataforma."
-  },
-  "Admin / Feature 1 Title": {
-    "defaultMessage": "Sistema de roles en dos niveles"
-  },
-  "Admin / Feature 2 Description": {
-    "defaultMessage": "Roles multi-tenant (OWNER/ADMIN/MEMBER) para control de acceso granular dentro de cada organización."
-  },
-  "Admin / Feature 2 Title": {
-    "defaultMessage": "Roles a nivel de tenant"
-  },
-  "Admin / Feature 3 Description": {
-    "defaultMessage": "Protección declarativa de rutas con redirecciones automáticas y renderizado de componentes según rol."
-  },
-  "Admin / Feature 3 Title": {
-    "defaultMessage": "Rutas protegidas"
-  },
-  "Admin / Feature Multi Role Description": {
-    "defaultMessage": "Permite múltiples roles con sintaxis de arreglo"
-  },
-  "Admin / Feature Multi Role Title": {
-    "defaultMessage": "Compatibilidad con múltiples roles"
-  },
-  "Admin / Feature Redirect Description": {
-    "defaultMessage": "Los usuarios no autorizados se redirigen a la página de inicio de sesión o a la página 404"
-  },
-  "Admin / Feature Redirect Title": {
-    "defaultMessage": "Redirecciones automáticas"
-  },
-  "Admin / Features Title": {
-    "defaultMessage": "Funciones de seguridad integradas"
-  },
-  "Admin / Files App Level": {
-    "defaultMessage": "Auth a nivel de aplicación"
-  },
-  "Admin / Files Description": {
-    "defaultMessage": "Archivos importantes para entender y ampliar el sistema de control de acceso basado en roles"
-  },
-  "Admin / Files Tenant Level": {
-    "defaultMessage": "Auth a nivel de tenant"
-  },
-  "Admin / Files Title": {
-    "defaultMessage": "Archivos y ubicaciones clave"
-  },
-  "Admin / Hero Description": {
-    "defaultMessage": "Esta página demuestra el sistema integrado de control de acceso basado en roles. Solo los usuarios con el rol ADMIN pueden acceder a esta página. Los usuarios normales se redirigen automáticamente."
-  },
-  "Admin / Hero Title": {
-    "defaultMessage": "Control de acceso basado en roles"
-  },
-  "Admin / How It Works Description": {
-    "defaultMessage": "Esta página de administración está protegida por el componente AuthRoute configurado con Role.ADMIN. La definición de la ruta en app.component.tsx se ve así:"
-  },
-  "Admin / How It Works Redirect": {
-    "defaultMessage": "Cuando un usuario que no es administrador intenta acceder a /admin, se le redirige automáticamente a la página de inicio de sesión (si no ha iniciado sesión) o a la página 404 (si ha iniciado sesión pero no es administrador)."
-  },
-  "Admin / How It Works Title": {
-    "defaultMessage": "Cómo funciona esta página"
-  },
-  "Admin / Link Backend Docs": {
-    "defaultMessage": "Docs de usuarios (Backend)"
-  },
-  "Admin / Link Tenancy Docs": {
-    "defaultMessage": "Docs de multi-tenancy"
-  },
-  "Admin / Pro Tip Description": {
-    "defaultMessage": "Verifica siempre los permisos también en el backend. Las comprobaciones en el frontend son para la UX, no para la seguridad."
-  },
-  "Admin / Pro Tip Title": {
-    "defaultMessage": "Consejo profesional"
-  },
-  "Admin / Route Protection Description": {
-    "defaultMessage": "Envuelve tus rutas con AuthRoute para restringir el acceso según los roles de usuario"
-  },
-  "Admin / Route Protection Title": {
-    "defaultMessage": "Protección de rutas"
-  },
-  "Admin / page title": {
-    "defaultMessage": "Panel de administración"
-  },
   "Allocations / Add": {
     "defaultMessage": "Agregar asignación"
   },
@@ -3424,9 +3310,6 @@
   },
   "Home / Subscriptions / Title": {
     "defaultMessage": "Suscripciones"
-  },
-  "Home / admin link": {
-    "defaultMessage": "Panel de administración"
   },
   "Home / close sidebar icon label": {
     "defaultMessage": "Cerrar menú"

@@ -5,6 +5,7 @@ from typing import Type, Callable
 import graphene
 from graphene.relay.node import NodeField
 from graphene.types import Field
+from graphene.types.unmountedtype import UnmountedType
 from rest_framework.exceptions import PermissionDenied
 from rest_framework.request import Request
 from . import types
@@ -72,4 +73,8 @@ def wraps_object_type(obj: Type[graphene.ObjectType], perms: types.PermissionsCl
             continue
         wraps_field(field=field, perms=perms, parent_resolver=parent_resolver)
         __wrapped_field_names.value.add(field)
+        # SECURITY: `name = graphene.List(...)` is only a description of the field, and graphene builds a new field from
+        # it in every class that inherits this one: the field above, with its permissions, would be left behind
+        if isinstance(getattr(obj, field_name, None), UnmountedType):
+            setattr(obj, field_name, field)
     return obj

@@ -1,0 +1,56 @@
+---
+import Fill from '../../components/Fill.astro';
+import Legal from '../../components/Legal.astro';
+import { CONTENT } from '../../content';
+import { BRAND } from '../../env';
+import { ROUTES, type Language } from '../../routes';
+import { company, host } from '../../site.config';
+
+type Props = { language: Language };
+const { language } = Astro.props;
+const { nav } = CONTENT[language];
+---
+
+<Legal {language} title={nav.legal}>
+  <h2>Éditeur</h2>
+  <dl>
+    <dt>Entreprise</dt>
+    <dd><Fill {language} value={company.name} /></dd>
+    <dt>Forme et capital</dt>
+    <dd><Fill {language} value={company.legalForm} /></dd>
+    <dt>Siège</dt>
+    <dd><Fill {language} value={company.address} /></dd>
+    <dt>Immatriculation</dt>
+    <dd><Fill {language} value={company.registration} /></dd>
+    <dt>TVA intracommunautaire</dt>
+    <dd><Fill {language} value={company.vatNumber} /></dd>
+    <dt>E-mail</dt>
+    <dd><Fill {language} value={company.email} /></dd>
+    <dt>Téléphone</dt>
+    <dd><Fill {language} value={company.phone} /></dd>
+    <dt>Directeur de la publication</dt>
+    <dd><Fill {language} value={company.publisher} /></dd>
+  </dl>
+
+  <h2>Hébergeur</h2>
+  <dl>
+    <dt>Entreprise</dt>
+    <dd><Fill {language} value={host.name} /></dd>
+    <dt>Adresse</dt>
+    <dd><Fill {language} value={host.address} /></dd>
+    <dt>Téléphone</dt>
+    <dd><Fill {language} value={host.phone} /></dd>
+  </dl>
+
+  <h2>Contenu</h2>
+  <p>
+    Les textes, les images et le logo de {BRAND.name} appartiennent à l’éditeur, sauf mention contraire. Leur
+    reproduction demande son accord écrit.
+  </p>
+
+  <h2>Signaler un contenu</h2>
+  <p>
+    Pour signaler un contenu illicite, écrivez-nous avec le <a href={ROUTES.contact[language]}>formulaire de contact</a>
+    en indiquant l’adresse de la page et la raison du signalement.
+  </p>
+</Legal>

@@ -1,0 +1,70 @@
+---
+import '@fontsource-variable/archivo/wdth.css';
+import '../styles/base.css';
+import '../styles/brand.css';
+
+import Footer from '../components/Footer.astro';
+import Header from '../components/Header.astro';
+import { CONTENT } from '../content';
+import { BRAND, SITE_URL } from '../env';
+import { LANGUAGES, ROUTES, type Language, type RouteName } from '../routes';
+import { company } from '../site.config';
+import socialImage from '../assets/social.png';
+import favicon from '../../../webapp/public/icons/favicon.ico?url';
+import touchIcon from '../../../webapp/public/icons/apple-touch-icon.png?url';
+
+type Props = { language: Language; route: RouteName };
+const { language, route } = Astro.props;
+const { title, description } = CONTENT[language].meta[route];
+const absolute = (path: string) => new URL(path, SITE_URL).href;
+
+const organization = {
+  '@context': 'https://schema.org',
+  '@type': 'SoftwareApplication',
+  name: BRAND.name,
+  description,
+  url: absolute(ROUTES.home[language]),
+  applicationCategory: 'BusinessApplication',
+  operatingSystem: 'Web',
+  ...(company.name && { publisher: { '@type': 'Organization', name: company.name } }),
+};
+---
+
+<!doctype html>
+<html lang={language}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={absolute(ROUTES[route][language])} />
+    {LANGUAGES.map((other) => <link rel="alternate" hreflang={other} href={absolute(ROUTES[route][other])} />)}
+    <link rel="alternate" hreflang="x-default" href={absolute(ROUTES[route].en)} />
+    <link rel="icon" href={favicon} />
+    <link rel="apple-touch-icon" href={touchIcon} />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <meta name="theme-color" content={BRAND.color} />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={BRAND.name} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={absolute(ROUTES[route][language])} />
+    <meta property="og:locale" content={language === 'fr' ? 'fr_FR' : 'en_GB'} />
+    <meta property="og:image" content={absolute(socialImage.src)} />
+    <meta property="og:image:width" content={String(socialImage.width)} />
+    <meta property="og:image:height" content={String(socialImage.height)} />
+    <meta name="twitter:card" content="summary_large_image" />
+    {
+      route === 'home' && (
+        <script is:inline type="application/ld+json" set:html={JSON.stringify(organization).replaceAll('<', '\\u003c')} />
+      )
+    }
+  </head>
+  <body>
+    <Header {language} {route} />
+    <main id="content">
+      <slot />
+    </main>
+    <Footer {language} />
+  </body>
+</html>

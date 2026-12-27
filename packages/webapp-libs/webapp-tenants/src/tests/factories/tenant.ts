@@ -17,6 +17,7 @@ export const tenantFactory = createDeepFactory<TenantType>(() => ({
   name: 'Tenant Name',
   membership: membershipFactory(),
   type: TenantTypeField.PERSONAL,
+  isSuspended: false,
   __typename: 'TenantType',
 }));
 

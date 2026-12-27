@@ -1,0 +1,103 @@
+---
+import Fill from '../../components/Fill.astro';
+import Legal from '../../components/Legal.astro';
+import { CONTENT } from '../../content';
+import { BRAND } from '../../env';
+import { ROUTES, type Language } from '../../routes';
+import { company, host } from '../../site.config';
+
+type Props = { language: Language };
+const { language } = Astro.props;
+const { meta } = CONTENT[language];
+---
+
+<Legal {language} title={meta.privacy.title.split(' – ')[0]!}>
+  <h2>Who is responsible for your data</h2>
+  <p>
+    <Fill {language} value={company.name} />, whose contact details are in the
+    <a href={ROUTES.legal[language]}>legal notice</a>, decides how the data of your account, your subscription and your
+    messages is used.
+  </p>
+  <p>
+    For the content that an organization stores in {BRAND.name}, the organization is responsible. We process it on its
+    behalf and on its instructions. Send it your requests first.
+  </p>
+
+  <h2>The data, the reason and the duration</h2>
+  <table>
+    <thead>
+      <tr><th>Data</th><th>Why</th><th>Legal basis</th><th>How long</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <th scope="row">Account: name, e-mail, picture, language</th>
+        <td>To identify you and write to you about the service</td>
+        <td>Contract</td>
+        <td>As long as your account exists</td>
+      </tr>
+      <tr>
+        <th scope="row">Sign-ins: IP address, browser, date</th>
+        <td>To show you your sessions and notice an abnormal access</td>
+        <td>Legitimate interest: security</td>
+        <td>As long as your account exists</td>
+      </tr>
+      <tr>
+        <th scope="row">Activity log of the organization</th>
+        <td>To let the organization know who changed what</td>
+        <td>Contract</td>
+        <td>As long as the organization exists</td>
+      </tr>
+      <tr>
+        <th scope="row">Subscription and invoices</th>
+        <td>To collect payments and keep accounts</td>
+        <td>Contract, then legal obligation</td>
+        <td>10 years for accounting documents</td>
+      </tr>
+      <tr>
+        <th scope="row">Message sent with the contact form</th>
+        <td>To answer you</td>
+        <td>Legitimate interest: answering requests</td>
+        <td>12 months, then automatic deletion</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h2>Who receives it</h2>
+  <p>Our team, within the limits of its needs, and the providers that the service requires:</p>
+  <ul>
+    <li>our host, <Fill {language} value={host.name} />;</li>
+    <li>our e-mail provider;</li>
+    <li>Stripe, for payments. Your card number goes to it directly: we do not receive it;</li>
+    <li>Google or Facebook, only if you choose to sign in with your account there;</li>
+    <li>OpenAI, only if you use the assistant: it then receives your question and the data needed to answer.</li>
+  </ul>
+  <p>
+    Some of these providers process data in the United States. The transfer then relies on the EU–US Data Privacy
+    Framework or on the standard contractual clauses of the European Commission. We sell no data.
+  </p>
+
+  <h2>Cookies</h2>
+  <p>
+    This website sets none and does not measure your visit. The app only uses the cookies and browser storage needed to
+    keep you signed in and to remember your display settings. They do not require your consent. Those that keep you signed
+    in are erased when you sign out, and after 14 days at the latest.
+  </p>
+
+  <h2>Your rights</h2>
+  <p>
+    You can ask for a copy of your data, its correction, its deletion or a limit on its use, object to a processing, and
+    receive your data in a reusable format. Write to us with the <a href={ROUTES.contact[language]}>contact form</a>; we
+    answer within one month.
+  </p>
+  <p>
+    If the answer does not satisfy you, you can turn to the
+    <a href="https://www.cnil.fr/en/home" rel="noopener">CNIL</a>, the French authority, or to the data protection
+    authority of your country.
+  </p>
+
+  <h2>Security</h2>
+  <p>
+    The measures taken are described on the <a href={ROUTES.security[language]}>Security</a> page. If a breach creates a
+    high risk for you, we inform you without delay.
+  </p>
+</Legal>

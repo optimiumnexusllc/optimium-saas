@@ -1,4 +1,4 @@
-{$DOMAIN} {
+(common) {
 	tls {$ACME_EMAIL}
 	encode zstd gzip
 	header {
@@ -6,6 +6,26 @@
 		X-Content-Type-Options nosniff
 		-Server
 	}
+}
+
+# The public website
+{$DOMAIN} {
+	import common
+
+	# The only part of the API that visitors need. The sessions of the app stay on its own address.
+	@contact path /api/contact/
+	reverse_proxy @contact {$BACKEND_UPSTREAM}
+
+	# Links of e-mails sent when the app was on this address
+	@app path_regexp ^/[a-z]{2}/(auth|tenant-invitation|profile)(/|$)
+	redir @app https://app.{$DOMAIN}{uri}
+
+	reverse_proxy {$WEBSITE_UPSTREAM}
+}
+
+# The app
+app.{$DOMAIN} {
+	import common
 
 	# The Django admin and the internal API docs are not routed: reach them through an SSH tunnel.
 	@backend path /api/* /static/*

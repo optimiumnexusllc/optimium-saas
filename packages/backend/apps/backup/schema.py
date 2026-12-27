@@ -260,13 +260,14 @@ class DeleteBackupMutation(graphene.Mutation):
     """Delete a backup record and its file."""
 
     class Arguments:
+        tenant_id = graphene.ID(required=True)
         backup_id = graphene.ID(required=True)
 
     ok = graphene.Boolean()
     error = graphene.String()
 
     @classmethod
-    def mutate(cls, root, info, backup_id):
+    def mutate(cls, root, info, tenant_id, backup_id):
         from graphql import GraphQLError
         from common.storages import get_exports_storage
 
@@ -275,7 +276,7 @@ class DeleteBackupMutation(graphene.Mutation):
                 raise GraphQLError("Invalid request context")
 
             _, decoded_id = from_global_id(backup_id)
-            backup = models.BackupRecord.objects.get(pk=decoded_id)
+            backup = models.BackupRecord.objects.get(pk=decoded_id, tenant=info.context.tenant)
 
             # Verify user has access to this tenant
             user = getattr(info.context, 'user', None)
@@ -364,6 +365,7 @@ class RestoreBackupMutation(graphene.Mutation):
     """Trigger a backup restoration for a tenant."""
 
     class Arguments:
+        tenant_id = graphene.ID(required=True)
         backup_id = graphene.ID(required=True, description="ID of the backup record to restore from")
         conflict_strategy = ConflictStrategyEnum(
             required=True,
@@ -375,7 +377,7 @@ class RestoreBackupMutation(graphene.Mutation):
     restore_id = graphene.ID(description="ID of the created restore record")
 
     @classmethod
-    def mutate(cls, root, info, backup_id, conflict_strategy):
+    def mutate(cls, root, info, tenant_id, backup_id, conflict_strategy):
         from graphql import GraphQLError
         from .tasks import restore_backup
 
@@ -384,7 +386,7 @@ class RestoreBackupMutation(graphene.Mutation):
                 raise GraphQLError("Invalid request context")
 
             _, decoded_id = from_global_id(backup_id)
-            backup_record = models.BackupRecord.objects.get(pk=decoded_id)
+            backup_record = models.BackupRecord.objects.get(pk=decoded_id, tenant=info.context.tenant)
 
             # Verify user has access
             user = getattr(info.context, 'user', None)
@@ -451,6 +453,7 @@ class DownloadBackupDecryptedMutation(graphene.Mutation):
     """Download a backup file with decryption applied in-memory."""
 
     class Arguments:
+        tenant_id = graphene.ID(required=True)
         backup_id = graphene.ID(required=True)
 
     content = graphene.String(description="Decrypted backup XML content")
@@ -458,7 +461,7 @@ class DownloadBackupDecryptedMutation(graphene.Mutation):
     error = graphene.String()
 
     @classmethod
-    def mutate(cls, root, info, backup_id):
+    def mutate(cls, root, info, tenant_id, backup_id):
         from graphql import GraphQLError
         from common.storages import get_exports_storage
         from .encryption import get_backup_encryption_service
@@ -468,7 +471,7 @@ class DownloadBackupDecryptedMutation(graphene.Mutation):
                 raise GraphQLError("Invalid request context")
 
             _, decoded_id = from_global_id(backup_id)
-            backup = models.BackupRecord.objects.get(pk=decoded_id)
+            backup = models.BackupRecord.objects.get(pk=decoded_id, tenant=info.context.tenant)
 
             # Verify user has access to this tenant
             user = getattr(info.context, 'user', None)

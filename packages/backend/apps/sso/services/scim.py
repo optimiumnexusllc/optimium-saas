@@ -15,6 +15,7 @@ from django.db import transaction
 from django.utils import timezone
 
 from apps.sso.services.domains import is_trusted_for_email
+from common.acl.helpers import CommonGroups
 from apps.users.models import User
 from apps.users.services.linking import take_over_unconfirmed_account
 from apps.multitenancy.models import TenantMembership, OrganizationRole, TenantMembershipRole
@@ -24,6 +25,19 @@ from apps.sso.constants import SSOAuditEventType
 from apps.sso.security import sanitize_scim_filter
 
 logger = logging.getLogger(__name__)
+
+
+def set_active_from_directory(user, is_active: bool) -> None:
+    """
+    SECURITY: an organization decides for the accounts of its directory, not against the operators of the platform.
+
+    It cannot reopen an account that they have suspended, nor close the account of one of them: this one only leaves
+    the organization.
+    """
+    if (is_active and user.suspended_at) or (not is_active and user.has_group(CommonGroups.Admin)):
+        return
+    user.is_active = is_active
+    user.save(update_fields=["is_active"])
 
 
 class SCIMError(Exception):
@@ -128,8 +142,7 @@ class SCIMService:
         email = user.email
 
         # Reactivate user
-        user.is_active = True
-        user.save(update_fields=['is_active'])
+        set_active_from_directory(user, True)
 
         # Update profile from payload
         name = scim_user.get('name', {})
@@ -309,8 +322,7 @@ class SCIMService:
         user = existing_user or User.objects.create_user(email=email)
         take_over_unconfirmed_account(user)
         if not user.is_active:
-            user.is_active = True
-            user.save(update_fields=['is_active'])
+            set_active_from_directory(user, True)
 
         # Update profile
         if hasattr(user, "profile"):
@@ -400,8 +412,7 @@ class SCIMService:
         # Update active status
         active = scim_user.get("active")
         if active is not None:
-            user.is_active = active
-            user.save(update_fields=['is_active'])
+            set_active_from_directory(user, active)
             if not active:
                 # Remove from org when deactivated (user removed from IdP SCIM app)
                 TenantMembership.objects.filter(
@@ -492,8 +503,7 @@ class SCIMService:
             if op_type == "replace":
                 if path == "active" or path == "" and "active" in value:
                     active_value = value if path == "active" else value.get("active")
-                    user.is_active = active_value
-                    user.save(update_fields=['is_active'])
+                    set_active_from_directory(user, active_value)
                     if not active_value:
                         # Remove from org when deactivated (user removed from IdP SCIM app)
                         TenantMembership.objects.filter(

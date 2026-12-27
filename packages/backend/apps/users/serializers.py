@@ -15,7 +15,8 @@ from common.decorators import context_user_required
 from . import models, tokens, jwt, notifications
 from .services.users import get_role_names
 from .services import otp as otp_services
-from .utils import generate_otp_auth_token
+from .jwt import MFA_CLAIM
+from .utils import OTPAuthToken, generate_otp_auth_token
 
 from apps.multitenancy.models import Tenant
 
@@ -283,11 +284,13 @@ class CookieTokenRefreshSerializer(jwt_serializers.TokenRefreshSerializer):
                 except AttributeError:
                     pass
 
-            user = get_user_model().objects.get(id=refresh[jwt_api_settings.USER_ID_CLAIM])
+            user = get_user_model().objects.filter(id=refresh[jwt_api_settings.USER_ID_CLAIM], is_active=True).first()
+            if user is None:
+                self.fail("invalid_token")
             auth_method = refresh.get('auth_method', 'password')
             new_refresh = jwt_tokens.RefreshToken.for_user(user)
             new_refresh['auth_method'] = auth_method
-            new_refresh.access_token['auth_method'] = auth_method
+            new_refresh[MFA_CLAIM] = refresh.get(MFA_CLAIM) is True
 
             return {"access": str(new_refresh.access_token), "refresh": str(new_refresh)}
 
@@ -370,7 +373,7 @@ class ValidateOTPSerializer(serializers.Serializer):
             self.fail("invalid_token")
 
         try:
-            otp_auth_token = jwt_tokens.AccessToken(raw_otp_auth_token)
+            otp_auth_token = OTPAuthToken(raw_otp_auth_token)
         except (jwt_exceptions.InvalidToken, jwt_exceptions.TokenError):
             self.fail("invalid_token")
 
@@ -389,7 +392,8 @@ class ValidateOTPSerializer(serializers.Serializer):
     def create(self, validated_data):
         refresh = RefreshToken.for_user(self.user)
         refresh['auth_method'] = 'password'
-        refresh.access_token['auth_method'] = 'password'
+        # simplejwt copies the claims of the refresh token to the access token
+        refresh[MFA_CLAIM] = True
         return {"refresh": str(refresh), "access": str(refresh.access_token)}
 
 

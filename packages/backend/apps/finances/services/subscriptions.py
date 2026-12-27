@@ -1,5 +1,6 @@
 import datetime
 
+from django.conf import settings
 from django.utils import timezone
 from djstripe import models as djstripe_models, enums as djstripe_enums
 
@@ -84,6 +85,22 @@ def is_current_schedule_phase_plan(
     current_price_id = current_phase["items"][0]["price"]
     current_price = djstripe_models.Price.objects.get(id=current_price_id)
     return current_price.product.name == plan_config.name
+
+
+def is_on_free_plan(tenant) -> bool:
+    """Whether the organization is known to have no paid plan. Only reads the local copy of the Stripe data."""
+    if not settings.STRIPE_ENABLED:
+        return False
+    schedule = (
+        djstripe_models.SubscriptionSchedule.objects.filter(
+            customer__subscriber=tenant, status=djstripe_enums.SubscriptionScheduleStatus.active
+        )
+        .order_by("-created")
+        .first()
+    )
+    if schedule is None or not get_valid_schedule_phases(schedule):
+        return False
+    return is_current_schedule_phase_plan(schedule, constants.FREE_PLAN)
 
 
 def is_current_schedule_phase_trialing(schedule: djstripe_models.SubscriptionSchedule):

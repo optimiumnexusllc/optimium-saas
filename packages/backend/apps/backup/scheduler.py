@@ -28,7 +28,7 @@ def check_and_trigger_backups():
     """
     from .tasks import create_backup
 
-    enabled_configs = BackupConfig.objects.filter(enabled=True).select_related('tenant')
+    enabled_configs = BackupConfig.objects.filter(enabled=True, tenant__suspended_at=None).select_related('tenant')
 
     triggered_count = 0
     skipped_count = 0

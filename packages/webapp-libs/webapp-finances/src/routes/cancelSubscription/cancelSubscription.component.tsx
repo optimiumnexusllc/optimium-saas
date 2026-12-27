@@ -147,11 +147,17 @@ export const CancelSubscription = () => {
                       />
                     </div>
                     <Paragraph className="text-base font-semibold">
-                      ${activeSubscriptionPlan.price.toFixed(2)} USD
-                      {activeSubscriptionPlan.name?.toLowerCase().includes('yearly') ? (
-                        <span className="text-sm font-normal text-muted-foreground"> / year</span>
+                      {activeSubscriptionPlan.formattedPrice}
+                      {activeSubscriptionPlan.isYearly ? (
+                        <span className="text-sm font-normal text-muted-foreground">
+                          {' '}
+                          / <FormattedMessage defaultMessage="year" id="Change plan item / year" />
+                        </span>
                       ) : (
-                        <span className="text-sm font-normal text-muted-foreground"> / month</span>
+                        <span className="text-sm font-normal text-muted-foreground">
+                          {' '}
+                          / <FormattedMessage defaultMessage="month" id="Change plan item / month" />
+                        </span>
                       )}
                     </Paragraph>
                   </div>

@@ -19,15 +19,18 @@ django_asgi_app = get_asgi_application()
 
 from apps.users.authentication import JSONWebTokenCookieMiddleware  # noqa
 from apps.websockets.consumers import DefaultGraphqlWsConsumer  # noqa
+from common.middleware import WebSocketOriginMiddleware  # noqa
 
 application = ProtocolTypeRouter(
     {
         "http": django_asgi_app,
-        "websocket": JSONWebTokenCookieMiddleware(
-            URLRouter(
-                [
-                    path("api/graphql/", DefaultGraphqlWsConsumer.as_asgi()),
-                ]
+        "websocket": WebSocketOriginMiddleware(
+            JSONWebTokenCookieMiddleware(
+                URLRouter(
+                    [
+                        path("api/graphql/", DefaultGraphqlWsConsumer.as_asgi()),
+                    ]
+                )
             )
         ),
     }

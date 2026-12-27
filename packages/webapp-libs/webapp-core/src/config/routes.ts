@@ -8,7 +8,13 @@ export const RoutesConfig = {
   validateOtp: 'auth/validate-otp',
   notFound: '404',
   profile: 'profile',
-  admin: 'admin',
+  admin: nestedPath('admin', {
+    organizations: 'organizations',
+    organization: 'organizations/:organizationId',
+    users: 'users',
+    messages: 'messages',
+    activity: 'activity',
+  }),
   confirmEmail: 'auth/confirm/:user/:token',
   passwordReset: nestedPath('auth/reset-password', {
     confirm: 'confirm/:user/:token',
