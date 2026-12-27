@@ -24,7 +24,8 @@
       "options": {
         "cwd": "packages/website",
         "command": "pnpm eslint . --max-warnings=0"
-      }
+      },
+      "dependsOn": ["setup"]
     },
     "type-check": {
       "executor": "nx:run-commands",
