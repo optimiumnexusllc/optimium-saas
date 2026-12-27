@@ -9,7 +9,8 @@
       "options": {
         "cwd": "packages/website",
         "command": "pnpm install --frozen-lockfile"
-      }
+      },
+      "cache": false
     },
     "start": {
       "executor": "nx:run-commands",
@@ -17,7 +18,8 @@
         "cwd": "packages/website",
         "command": "pnpm run dev"
       },
-      "dependsOn": ["setup"]
+      "dependsOn": ["setup"],
+      "cache": false
     },
     "lint": {
       "executor": "nx:run-commands",
@@ -25,7 +27,8 @@
         "cwd": "packages/website",
         "command": "pnpm eslint . --max-warnings=0"
       },
-      "dependsOn": ["setup"]
+      "dependsOn": ["setup"],
+      "cache": false
     },
     "type-check": {
       "executor": "nx:run-commands",
@@ -33,7 +36,8 @@
         "cwd": "packages/website",
         "command": "pnpm run type-check"
       },
-      "dependsOn": ["setup"]
+      "dependsOn": ["setup"],
+      "cache": false
     },
     "build": {
       "executor": "nx:run-commands",
@@ -41,7 +45,8 @@
         "cwd": "packages/website",
         "command": "pnpm run build"
       },
-      "dependsOn": ["setup"]
+      "dependsOn": ["setup"],
+      "cache": false
     },
     "test": {
       "executor": "nx:run-commands",
@@ -49,7 +54,8 @@
         "cwd": "packages/website",
         "command": "pnpm run test"
       },
-      "dependsOn": ["build"]
+      "dependsOn": ["build"],
+      "cache": false
     }
   }
 }
